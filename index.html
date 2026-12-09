@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=1796804846">
+<link rel="stylesheet" href="css/style.css?v=1796805900">
 </head>
 <body>
 <canvas id="sky"></canvas>
@@ -30,6 +30,7 @@
     <button class="tab" data-tab="cast">Cast</button>
     <button class="tab" data-tab="world">The World</button>
     <button class="tab" data-tab="endings">Endings</button>
+    <button class="tab" data-tab="afterhours">After Hours</button>
   </nav>
 </header>
 
@@ -120,11 +121,26 @@
     </div>
     <div id="endGrid" class="end-grid"></div>
   </section>
+
+  <!-- AFTER HOURS -->
+  <section id="afterhours" class="panel">
+    <div class="intro-card">
+      <h2>After Hours</h2>
+      <p>Website-only extras: the cast off duty. Fan service, 18+. Tap to reveal.</p>
+    </div>
+    <div class="ah-grid">
+      <div class="ah" id="ahViv">
+        <img src="extras/vivienne-after-hours.jpg" alt="">
+        <video src="extras/vivienne-after-hours.mp4" poster="extras/vivienne-after-hours.jpg" playsinline loop controls preload="none"></video>
+        <span>Vivienne Sorel<small>Ice queen, off duty · 18+ · tap to reveal</small></span>
+      </div>
+    </div>
+  </section>
 </main>
 
 <div id="lightbox" class="lightbox"><img alt=""><button class="lb-close">✕</button></div>
 <audio id="audio" preload="metadata" crossorigin="anonymous"></audio>
 <footer class="foot">Encore Academy · a story on ooc.ai · music made with Gemini, art made with Grok</footer>
-<script src="js/app.js?v=1796804846"></script>
+<script src="js/app.js?v=1796805900"></script>
 </body>
 </html>

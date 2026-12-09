@@ -176,3 +176,14 @@ main{max-width:1400px;margin:0 auto;padding:26px 24px 40px}
 .lyric-overlay[data-v="R"] .ov-cur{text-shadow:0 0 18px #000,0 0 30px var(--sky)}
 .lgap.vR{justify-content:flex-end;transform-origin:right center}.lgap.vC{justify-content:center;transform-origin:center}
 .lyric.unsung{opacity:.45;font-style:italic}
+
+/* after hours */
+.ah-grid{display:grid;grid-template-columns:1fr;gap:16px;max-width:1100px;margin:0 auto}
+.ah{position:relative;border-radius:20px;overflow:hidden;cursor:pointer;border:1px solid var(--line);aspect-ratio:1280/704;background:#0006}
+.ah img,.ah video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ah img{filter:blur(22px) brightness(.6);transform:scale(1.1);transition:opacity .6s}
+.ah video{opacity:0;pointer-events:none;transition:opacity .6s}
+.ah span{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-family:var(--serif);font-size:30px;font-weight:700;text-shadow:0 0 14px #000;transition:opacity .4s}
+.ah span small{display:block;font:500 14px var(--sans);opacity:.85;margin-top:6px}
+.ah.shown img,.ah.shown span{opacity:0;pointer-events:none}
+.ah.shown video{opacity:1;pointer-events:auto}

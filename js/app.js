@@ -293,3 +293,12 @@ fetch('data/site.json?v=' + Date.now()).then(r => r.json()).then(d => {
   if (q.get('t')) { audio.addEventListener('loadedmetadata', () => { audio.currentTime = +q.get('t'); if (q.has('play')) play(); }, { once: true }); }
 });
 })();
+
+/* ---------- after hours ---------- */
+document.querySelectorAll('.ah').forEach(c => c.addEventListener('click', () => {
+  if (c.classList.contains('shown')) return;
+  c.classList.add('shown');
+  const v = c.querySelector('video'); const a = document.querySelector('audio');
+  if (a && !a.paused) a.pause();
+  v.play().catch(() => {});
+}));
