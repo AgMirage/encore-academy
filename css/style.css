@@ -152,3 +152,14 @@ main{max-width:1400px;margin:0 auto;padding:26px 24px 40px}
   .now h2{font-size:30px}
   .card-grid,.world-grid{grid-template-columns:1fr}
 }
+
+.lgap{display:flex;gap:9px;padding:10px 10px;opacity:.35;transition:opacity .4s,transform .4s;transform-origin:left center}
+.lgap i,.ovgap i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.45);display:inline-block;transition:background .4s,box-shadow .4s,transform .4s}
+.lgap.cur{opacity:1;transform:scale(1.15)}
+.lgap.cur i{animation:breathe 1.6s ease-in-out infinite}
+.lgap i.on,.ovgap i.on{background:#fff;box-shadow:0 0 12px var(--accent)}
+.lgap i:nth-child(2){animation-delay:.2s}.lgap i:nth-child(3){animation-delay:.4s}
+@keyframes breathe{50%{transform:scale(1.35)}}
+.ovgap{display:inline-flex;gap:14px}
+.ovgap i{width:14px;height:14px;animation:breathe 1.6s ease-in-out infinite}
+.ovgap i:nth-child(2){animation-delay:.2s}.ovgap i:nth-child(3){animation-delay:.4s}
