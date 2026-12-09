@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=1796851000">
+<link rel="stylesheet" href="css/style.css?v=1796853000">
 </head>
 <body>
 <canvas id="sky"></canvas>
@@ -52,6 +52,7 @@
           </div>
           <button id="lvBtn" class="stage-btn" title="Lyric video mode">Lyric video</button>
           <button id="fsBtn" class="stage-btn fs" title="Full screen">⤢</button>
+          <button id="animBtn" class="stage-btn anim" title="Pause or play the animation">❚❚ Animation</button>
         </div>
 
         <div class="now">
@@ -71,7 +72,7 @@
           <span id="tCur" class="time">0:00</span>
           <div id="seek" class="seek"><div id="seekFill" class="seek-fill"></div><div id="seekKnob" class="seek-knob"></div></div>
           <span id="tDur" class="time">0:00</span>
-          <button id="loopBtn" class="ctl small" title="Repeat song">↻</button>
+          <button id="loopBtn" class="ctl small" title="Repeat: off">↻<span id="loopOne" class="loop-one">1</span></button>
           <button id="shufBtn" class="ctl small" title="Shuffle">⤮</button>
         </div>
       </div>
@@ -151,6 +152,6 @@
 <div id="lightbox" class="lightbox"><img alt=""><button class="lb-close">✕</button><button id="lbPrev" class="lb-nav prev" aria-label="Previous">‹</button><button id="lbNext" class="lb-nav next" aria-label="Next">›</button><span id="lbCount" class="lb-count"></span></div>
 <audio id="audio" preload="metadata" crossorigin="anonymous"></audio>
 <footer class="foot">Encore Academy · a story on ooc.ai · music made with Gemini, art made with Grok</footer>
-<script src="js/app.js?v=1796851000"></script>
+<script src="js/app.js?v=1796853000"></script>
 </body>
 </html>

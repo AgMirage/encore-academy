@@ -106,6 +106,19 @@ function initAudioGraph() {
 /* ---------- player ---------- */
 const fmt = s => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '0:00';
 const stage = $('#stage'), art = $('#stageArt'), vid = $('#stageVid');
+let animOff = localStorage.getItem('encAnimOff') === '1';
+function setAnim() {
+  stage.classList.toggle('anim-off', animOff);
+  $('#animBtn').textContent = animOff ? '▶ Animation' : '❚❚ Animation';
+  $('#animBtn').classList.toggle('on', animOff);
+  if (animOff) vid.pause(); else if (vid.src) vid.play().catch(() => {});
+}
+$('#animBtn').onclick = e => { e.stopPropagation(); animOff = !animOff; localStorage.setItem('encAnimOff', animOff ? '1' : '0'); setAnim(); };
+setAnim();
+let FAVS = new Set(JSON.parse(localStorage.getItem('encFavs') || '[]'));
+const saveFavs = () => localStorage.setItem('encFavs', JSON.stringify([...FAVS]));
+let VIEW = [];
+let repeat = localStorage.getItem('encRepeat') || 'off';
 
 function load(i, autoplay) {
   cur = (i + SONGS.length) % SONGS.length;
@@ -113,7 +126,7 @@ function load(i, autoplay) {
   audio.src = `audio/${s.id}.mp3`;
   art.src = `img/${s.art}.jpg`;
   $('#ambient').style.backgroundImage = `url(img/${s.art}.jpg)`;
-  if (s.video) { vid.src = `video/${s.video}.mp4`; vid.load(); stage.classList.add('has-video'); vid.play().catch(() => {}); }
+  if (s.video) { vid.src = `video/${s.video}.mp4`; vid.load(); stage.classList.add('has-video'); if (!animOff) vid.play().catch(() => {}); }
   else { vid.removeAttribute('src'); vid.load(); stage.classList.remove('has-video'); }
   $('#nowTitle').textContent = s.title;
   $('#nowSinger').textContent = s.singer;
@@ -133,10 +146,24 @@ audio.onplay = () => { $('#playBtn').textContent = '❚❚'; };
 audio.onpause = () => { $('#playBtn').textContent = '▶'; };
 $('#prevBtn').onclick = () => audio.currentTime > 4 ? (audio.currentTime = 0) : (() => { const g = grpIdx(); const p = g.indexOf(cur); load(g[(p - 1 + g.length) % g.length], true); })();
 $('#nextBtn').onclick = () => next();
-function grpIdx() { const sp = !!(SONGS[cur] && SONGS[cur].spare); return SONGS.map((s, i) => i).filter(i => !!SONGS[i].spare === sp); }
-function next() { const g = grpIdx(); const p = g.indexOf(cur); load(shuffle ? g[Math.floor(Math.random() * g.length)] : g[(p + 1) % g.length], true); }
-audio.onended = () => { if (!audio.loop) next(); };
-$('#loopBtn').onclick = e => { audio.loop = !audio.loop; e.currentTarget.classList.toggle('on', audio.loop); };
+function grpIdx() {
+  if (VIEW.includes(cur)) return VIEW;
+  const sp = !!(SONGS[cur] && SONGS[cur].spare); return SONGS.map((s, i) => i).filter(i => !!SONGS[i].spare === sp);
+}
+function next(auto) {
+  const g = grpIdx(), p = g.indexOf(cur);
+  if (shuffle) { const o = g.filter(i => i !== cur); load(o.length ? o[Math.floor(Math.random() * o.length)] : cur, true); return; }
+  if (auto && repeat === 'off' && p === g.length - 1) { audio.currentTime = 0; return; }
+  load(g[(p + 1) % g.length], true);
+}
+audio.onended = () => { if (repeat !== 'one') next(true); };
+function setRepeat() {
+  const b = $('#loopBtn'); audio.loop = repeat === 'one';
+  b.classList.toggle('on', repeat !== 'off'); b.classList.toggle('one', repeat === 'one');
+  b.title = repeat === 'off' ? 'Repeat: off' : repeat === 'all' ? 'Repeat: whole list' : 'Repeat: this song';
+}
+$('#loopBtn').onclick = () => { repeat = repeat === 'off' ? 'all' : repeat === 'all' ? 'one' : 'off'; localStorage.setItem('encRepeat', repeat); setRepeat(); };
+setRepeat();
 $('#shufBtn').onclick = e => { shuffle = !shuffle; e.currentTarget.classList.toggle('on', shuffle); };
 $('#secretBtn').onclick = () => $('#secretBox').classList.toggle('open');
 audio.onloadedmetadata = () => { $('#tDur').textContent = fmt(audio.duration); estimateTimes(); };
@@ -292,18 +319,20 @@ function buildTracks() {
       <span class="num">${String(n).padStart(2, '0')}</span>
       ${s.video ? '<span class="badge">ANIMATED</span>' : ''}
       <div class="meta"><div class="tt">${esc(s.title)}</div><div class="ts">${esc(s.singer)} · ${esc(s.genre)}</div></div>
+      <button class="fav${FAVS.has(s.id) ? ' on' : ''}" data-id="${s.id}" title="${FAVS.has(s.id) ? 'Remove from My playlist' : 'Add to My playlist'}">${FAVS.has(s.id) ? '★' : '☆'}</button>
     </div>`;
-  const f = FILT, sp = f.type === 'Spares';
+  const f = FILT, sp = f.type === 'Spares', mine = f.type === 'My playlist';
   const all = SONGS.map((s, i) => ({ s, i }));
   const main = all.filter(x => !x.s.spare), spares = all.filter(x => x.s.spare);
   main.forEach((x, k) => x.n = k + 1); spares.forEach((x, k) => x.n = k + 1);
-  const pool = sp ? spares : main;
+  const pool = sp ? spares : mine ? all.filter(x => FAVS.has(x.s.id)) : main;
   const types = ['All', 'Themes', 'Characters', 'Instrumentals'].filter(t => t === 'All' || main.some(x => songType(x.s) === t));
   if (spares.length) types.push('Spares');
+  types.push('My playlist');
   const styles = ['All', 'Rock', 'Pop & more', 'Quiet & ballads', 'Electronic', 'Epic'].filter(t => t === 'All' || pool.some(x => songStyle(x.s) === t));
   if (!styles.includes(f.style)) f.style = 'All';
   const chips = (arr, key) => arr.map(t => `<button data-k="${key}" data-v="${t}" class="${f[key] === t ? 'on' : ''}">${t === 'All' ? (key === 'type' ? 'All songs' : 'Any style') : t}</button>`).join('');
-  const shown = pool.filter(x => (sp || f.type === 'All' || songType(x.s) === f.type) && (f.style === 'All' || songStyle(x.s) === f.style));
+  const shown = pool.filter(x => (sp || mine || f.type === 'All' || songType(x.s) === f.type) && (f.style === 'All' || songStyle(x.s) === f.style));
   if (f.sort === 'az') shown.sort((a, b) => a.s.title.localeCompare(b.s.title));
   else if (f.sort === 'singer') shown.sort((a, b) => a.s.singer.localeCompare(b.s.singer) || a.n - b.n);
   const box = $('.song-filters');
@@ -316,7 +345,9 @@ function buildTracks() {
   sel.onchange = () => { f.sort = sel.value; buildTracks(); };
   box.querySelectorAll('button').forEach(b => b.onclick = () => { f[b.dataset.k] = b.dataset.v; buildTracks(); });
   $('#sparesNote').hidden = !sp;
-  $('#tracks').innerHTML = shown.length ? shown.map(x => card(x.s, x.i, x.n)).join('') : '<div class="empty">No songs match these filters.</div>';
+  VIEW = shown.map(x => x.i);
+  $('#tracks').innerHTML = shown.length ? shown.map(x => card(x.s, x.i, x.n)).join('') : `<div class="empty">${mine && !pool.length ? 'Your playlist is empty. Tap the ☆ on any song to add it here.' : 'No songs match these filters.'}</div>`;
+  document.querySelectorAll('.track .fav').forEach(b => b.onclick = e => { e.stopPropagation(); const id = b.dataset.id; FAVS.has(id) ? FAVS.delete(id) : FAVS.add(id); saveFavs(); buildTracks(); });
   document.querySelectorAll('.track').forEach(t => t.onclick = () => { load(+t.dataset.i, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   document.querySelectorAll('.track').forEach(t => t.classList.toggle('playing', +t.dataset.i === cur));
 }

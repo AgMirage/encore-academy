@@ -224,3 +224,15 @@ main{max-width:1400px;margin:0 auto;padding:26px 24px 40px}
 .song-filters select option{color:#2a1747}
 .song-filters .count{font:500 12px var(--sans);color:var(--soft);opacity:.75;margin-left:auto}
 .tracks .empty{grid-column:1/-1;color:var(--soft);opacity:.8;padding:20px 4px}
+
+.stage-btn.anim{top:auto;bottom:12px;right:12px;display:none}
+.stage.has-video .stage-btn.anim{display:block}
+.stage.anim-off video{display:none}
+.ctl.small{position:relative}
+.loop-one{display:none;position:absolute;right:-2px;top:-2px;font:700 9px var(--sans);background:var(--gold);color:#2a1747;border-radius:999px;padding:0 4px;line-height:13px;text-shadow:none}
+#loopBtn.one .loop-one{display:block}
+.track .fav{position:absolute;right:10px;bottom:10px;background:none;border:0;font-size:20px;line-height:1;color:var(--soft);opacity:.55;cursor:pointer;padding:4px}
+.track .fav.on{color:var(--gold);opacity:1;text-shadow:0 0 10px var(--gold)}
+.track .fav:hover{opacity:1}
+.track .meta{padding-right:38px}
+.stage.has-video.anim-off img{display:block}
