@@ -170,24 +170,27 @@ function buildLyrics(s) {
     d.innerHTML = words.map(w => `<span class="w">${esc(w)}</span> `).join('');
     const idx = lineData.length;
     d.onclick = () => { if (lineData[idx].t != null) { audio.currentTime = Math.max(0, lineData[idx].t - .15); if (audio.paused) play(); } };
+    if (ln.skip) d.classList.add('unsung');
     box.appendChild(d); lineEls.push(d); lineData.push({ ...ln, n: words.length, sec: sawTag }); sawTag = false;
   }
   $('#syncNote').textContent = s.synced ? '· follows the song' : '· timing is approximate';
   if (s.synced) buildGaps();
 }
-const GAP = 3, HOLD = 0.6;
+const GAP = 3, HOLD = 0.6, LAG = 0;
 function gapEl(v) { const d = document.createElement('div'); d.className = 'lgap' + (v ? ' v' + v : ''); d.innerHTML = '<i></i><i></i><i></i>'; return d; }
 function buildGaps() {
   gaps = []; activeGap = -1;
-  const first = lineData[0];
-  if (first.t > GAP) { const el = gapEl(first.v); lineEls[0].before(el); gaps.push({ start: 0, end: first.t, el }); }
-  for (let i = 0; i < lineData.length; i++) {
-    const L = lineData[i], N = lineData[i + 1];
+  const idx = lineData.map((l, i) => i).filter(i => lineData[i].t != null);
+  if (!idx.length) return;
+  const first = lineData[idx[0]];
+  if (first.t > GAP) { const el = gapEl(first.v); let at = lineEls[idx[0]]; while (at.previousElementSibling && at.previousElementSibling.classList.contains('ltag')) at = at.previousElementSibling; at.before(el); gaps.push({ start: 0, end: first.t, el }); }
+  for (let q = 0; q < idx.length; q++) {
+    const i = idx[q], L = lineData[i], N = lineData[idx[q + 1]];
     const end = (L.e ?? L.t + 2) + HOLD;
     if (!N) { const el = gapEl(L.v); lineEls[i].after(el); gaps.push({ start: end, end: 1e9, el }); continue; }
     const gap = N.t - end;
     // dots only for real music breaks: a long pause, or a pause where a new section starts
-    if (gap > 7 || (N.sec && gap > 3)) { const el = gapEl(N.v); let at = lineEls[i + 1]; while (at.previousElementSibling && at.previousElementSibling.classList.contains('ltag')) at = at.previousElementSibling; at.before(el); gaps.push({ start: end, end: N.t, el }); }
+    if (gap > 7 || (N.sec && gap > 3)) { const el = gapEl(N.v); let at = lineEls[idx[q + 1]]; while (at.previousElementSibling && at.previousElementSibling.classList.contains('ltag')) at = at.previousElementSibling; at.before(el); gaps.push({ start: end, end: N.t, el }); }
   }
 }
 // fallback when a song has no measured timings
@@ -199,7 +202,7 @@ function estimateTimes() {
 }
 function syncLyrics() {
   if (!lineData.length) return;
-  const t = audio.currentTime;
+  const t = audio.currentTime - (SONGS[cur].synced ? LAG : 0);
   const g = gaps.findIndex(x => t >= x.start && t < x.end);
   if (g !== activeGap) {
     if (activeGap >= 0) gaps[activeGap].el.classList.remove('cur');
