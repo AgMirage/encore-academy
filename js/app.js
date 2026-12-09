@@ -14,7 +14,7 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   window.scrollTo({top: 0, behavior: 'smooth'});
 });
 let startTab = location.hash.slice(1);
-const FILT = { type: startTab === 'spares' ? 'Spares' : 'All', style: 'All', sort: 'order' };
+const FILT = { type: startTab === 'spares' ? 'Spares' : 'All', style: 'All', sort: 'order', view: localStorage.getItem('encView') || 'list' };
 if (startTab === 'spares') { startTab = 'music'; history.replaceState(null, '', '#music'); }
 if (startTab) { const b = document.querySelector(`.tab[data-tab="${startTab}"]`); if (b) b.click(); }
 
@@ -366,11 +366,13 @@ function buildTracks() {
     <div class="row filters"><span class="lbl">Type</span>${chips(types, 'type')}</div>
     <div class="row filters"><span class="lbl">Style</span>${chips(styles, 'style')}
       <select aria-label="Sort"><option value="order">${mine ? 'My order' : 'Playlist order'}</option><option value="az">A to Z</option><option value="singer">By singer</option></select>
+      <span class="viewsw"><button data-k="view" data-v="list" class="${f.view === 'list' ? 'on' : ''}" title="List view">☰ List</button><button data-k="view" data-v="grid" class="${f.view === 'grid' ? 'on' : ''}" title="Grid view">▦ Grid</button></span>
       <span class="count">${shown.length} of ${pool.length} ${sp ? 'spares' : 'songs'}</span></div>
     ${mine && pool.length > 1 ? `<div class="drag-hint">${dragOn ? 'Drag the ⠿ handle on a song to change what plays next.' : 'Set the sort to "My order" and style to "Any style" to drag songs around.'}</div>` : ''}`;
   const sel = box.querySelector('select'); sel.value = f.sort;
   sel.onchange = () => { f.sort = sel.value; buildTracks(); };
-  box.querySelectorAll('button').forEach(b => b.onclick = () => { f[b.dataset.k] = b.dataset.v; buildTracks(); });
+  box.querySelectorAll('button').forEach(b => b.onclick = () => { f[b.dataset.k] = b.dataset.v; if (b.dataset.k === 'view') localStorage.setItem('encView', f.view); buildTracks(); });
+  $('#tracks').classList.toggle('list', f.view === 'list');
   $('#sparesNote').hidden = !sp;
   VIEW = shown.map(x => x.i);
   $('#tracks').innerHTML = shown.length ? shown.map((x, k) => card(x.s, x.i, mine ? k + 1 : x.n)).join('') : `<div class="empty">${mine && !pool.length ? 'Your playlist is empty. Tap the ☆ on any song to add it here.' : 'No songs match these filters.'}</div>`;
