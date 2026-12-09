@@ -343,7 +343,7 @@ function buildTracks() {
       <span class="num">${String(n).padStart(2, '0')}</span>
       ${s.video ? '<span class="badge">ANIMATED</span>' : ''}
       <div class="meta"><div class="tt">${esc(s.title)}</div><div class="ts">${esc(s.singer)} · ${esc(s.genre)}</div></div>
-      <button class="fav${FAVS.has(s.id) ? ' on' : ''}" data-id="${s.id}" title="${FAVS.has(s.id) ? 'Remove from My playlist' : 'Add to My playlist'}">${FAVS.has(s.id) ? '★' : '☆'}</button>
+      ${s.spare ? '' : `<button class="fav${FAVS.has(s.id) ? ' on' : ''}" data-id="${s.id}" title="${FAVS.has(s.id) ? 'Remove from My playlist' : 'Add to My playlist'}">${FAVS.has(s.id) ? '★' : '☆'}</button>`}
     </div>`;
   const f = FILT, sp = f.type === 'Spares', mine = f.type === 'My playlist';
   const dragOn = mine && f.sort === 'order' && f.style === 'All';
@@ -351,7 +351,8 @@ function buildTracks() {
   const all = SONGS.map((s, i) => ({ s, i }));
   const main = all.filter(x => !x.s.spare), spares = all.filter(x => x.s.spare);
   main.forEach((x, k) => x.n = k + 1); spares.forEach((x, k) => x.n = k + 1);
-  const pool = sp ? spares : mine ? favList.map(id => all.find(x => x.s.id === id)).filter(Boolean) : main;
+  const pool = sp ? spares : mine ? favList.map(id => main.find(x => x.s.id === id)).filter(Boolean) : main;
+  if (sp) f.style = 'All';
   const types = ['All', 'Themes', 'Characters', 'Instrumentals'].filter(t => t === 'All' || main.some(x => songType(x.s) === t));
   if (spares.length) types.push('Spares');
   types.push('My playlist');
@@ -364,14 +365,14 @@ function buildTracks() {
   const box = $('.song-filters');
   box.innerHTML = `
     <div class="row filters"><span class="lbl">Type</span>${chips(types, 'type')}</div>
-    <div class="row filters"><span class="lbl">Style</span>${chips(styles, 'style')}
+    <div class="row filters"><span class="lbl">${sp ? 'Sort' : 'Style'}</span>${sp ? '' : chips(styles, 'style')}
       <select aria-label="Sort"><option value="order">${mine ? 'My order' : 'Playlist order'}</option><option value="az">A to Z</option><option value="singer">By singer</option></select>
       <span class="viewsw"><button data-k="view" data-v="list" class="${f.view === 'list' ? 'on' : ''}" title="List view">☰ List</button><button data-k="view" data-v="grid" class="${f.view === 'grid' ? 'on' : ''}" title="Grid view">▦ Grid</button></span>
       <span class="count">${shown.length} of ${pool.length} ${sp ? 'spares' : 'songs'}</span></div>
     ${mine && pool.length > 1 ? `<div class="drag-hint">${dragOn ? 'Drag the ⠿ handle on a song to change what plays next.' : 'Set the sort to "My order" and style to "Any style" to drag songs around.'}</div>` : ''}`;
   const sel = box.querySelector('select'); sel.value = f.sort;
   sel.onchange = () => { f.sort = sel.value; buildTracks(); };
-  box.querySelectorAll('button').forEach(b => b.onclick = () => { f[b.dataset.k] = b.dataset.v; if (b.dataset.k === 'view') localStorage.setItem('encView', f.view); buildTracks(); });
+  box.querySelectorAll('button').forEach(b => b.onclick = () => { f[b.dataset.k] = b.dataset.v; if (b.dataset.k === 'type') f.style = 'All'; if (b.dataset.k === 'view') localStorage.setItem('encView', f.view); buildTracks(); });
   $('#tracks').classList.toggle('list', f.view === 'list');
   $('#sparesNote').hidden = !sp;
   VIEW = shown.map(x => x.i);
