@@ -3,6 +3,8 @@ IDS=os.environ.get("IDS","").split(",")
 PITCH=os.environ.get("PITCH","")=="1"
 subprocess.run([sys.executable,"-m","pip","install","-q","faster-whisper","demucs","soundfile"]+(["librosa"] if PITCH else []),check=True)
 site=json.loads(urllib.request.urlopen("https://raw.githubusercontent.com/AgMirage/encore-academy/main/data/site.json").read())
+try: site["songs"]+=json.loads(urllib.request.urlopen("https://raw.githubusercontent.com/AgMirage/encore-academy/main/data/spares.json").read())["songs"]
+except Exception as e: print("no spares",e)
 os.makedirs("/tmp/a",exist_ok=True)
 P={}
 for s in site["songs"]:
