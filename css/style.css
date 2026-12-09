@@ -174,3 +174,4 @@ main{max-width:1400px;margin:0 auto;padding:26px 24px 40px}
 .lyric-overlay[data-v="L"]{text-align:left}
 .lyric-overlay[data-v="R"]{text-align:right}
 .lyric-overlay[data-v="R"] .ov-cur{text-shadow:0 0 18px #000,0 0 30px var(--sky)}
+.lgap.vR{justify-content:flex-end;transform-origin:right center}.lgap.vC{justify-content:center;transform-origin:center}

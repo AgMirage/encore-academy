@@ -161,29 +161,33 @@ function esc(s) { return s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', 
 function buildLyrics(s) {
   const box = $('#lyrics'); box.innerHTML = ''; lineEls = []; lineData = []; activeLine = -1; gaps = []; activeGap = -1;
   if (!s.lines.length) { box.innerHTML = '<div class="empty">Instrumental</div>'; $('#syncNote').textContent = ''; return; }
+  let sawTag = false;
   for (const ln of s.lines) {
+    if (ln.tag) { sawTag = true; }
     if (ln.tag) { const d = document.createElement('div'); d.className = 'ltag' + (ln.v ? ' v' + ln.v : ''); d.textContent = ln.tag; box.appendChild(d); continue; }
     const d = document.createElement('div'); d.className = 'lyric' + (ln.v ? ' v' + ln.v : '');
     const words = ln.l.split(/\s+/);
     d.innerHTML = words.map(w => `<span class="w">${esc(w)}</span> `).join('');
     const idx = lineData.length;
     d.onclick = () => { if (lineData[idx].t != null) { audio.currentTime = Math.max(0, lineData[idx].t - .15); if (audio.paused) play(); } };
-    box.appendChild(d); lineEls.push(d); lineData.push({ ...ln, n: words.length });
+    box.appendChild(d); lineEls.push(d); lineData.push({ ...ln, n: words.length, sec: sawTag }); sawTag = false;
   }
   $('#syncNote').textContent = s.synced ? '· follows the song' : '· timing is approximate';
   if (s.synced) buildGaps();
 }
 const GAP = 3, HOLD = 0.6;
-function gapEl() { const d = document.createElement('div'); d.className = 'lgap'; d.innerHTML = '<i></i><i></i><i></i>'; return d; }
+function gapEl(v) { const d = document.createElement('div'); d.className = 'lgap' + (v ? ' v' + v : ''); d.innerHTML = '<i></i><i></i><i></i>'; return d; }
 function buildGaps() {
   gaps = []; activeGap = -1;
   const first = lineData[0];
-  if (first.t > GAP) { const el = gapEl(); lineEls[0].before(el); gaps.push({ start: 0, end: first.t, el }); }
+  if (first.t > GAP) { const el = gapEl(first.v); lineEls[0].before(el); gaps.push({ start: 0, end: first.t, el }); }
   for (let i = 0; i < lineData.length; i++) {
     const L = lineData[i], N = lineData[i + 1];
     const end = (L.e ?? L.t + 2) + HOLD;
-    if (!N) { const el = gapEl(); lineEls[i].after(el); gaps.push({ start: end, end: 1e9, el }); }
-    else if (N.t - end > GAP - HOLD) { const el = gapEl(); lineEls[i].after(el); gaps.push({ start: end, end: N.t, el }); }
+    if (!N) { const el = gapEl(L.v); lineEls[i].after(el); gaps.push({ start: end, end: 1e9, el }); continue; }
+    const gap = N.t - end;
+    // dots only for real music breaks: a long pause, or a pause where a new section starts
+    if (gap > 7 || (N.sec && gap > 3)) { const el = gapEl(N.v); let at = lineEls[i + 1]; while (at.previousElementSibling && at.previousElementSibling.classList.contains('ltag')) at = at.previousElementSibling; at.before(el); gaps.push({ start: end, end: N.t, el }); }
   }
 }
 // fallback when a song has no measured timings
