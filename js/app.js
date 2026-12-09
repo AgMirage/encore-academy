@@ -244,8 +244,13 @@ function syncLyrics() {
     let sungN;
     if (L.w) sungN = L.w.filter(x => x <= t).length;
     else { const e = L.e ?? (lineData[k + 1]?.t ?? L.t + 4); const span = Math.min(e - L.t, L.n * .55 + .6); sungN = Math.ceil(((t - L.t) / span) * L.n); }
-    ws.forEach((w, i) => w.classList.toggle('sung', i < sungN));
-    ow.forEach((w, i) => w.classList.toggle('sung', i < sungN));
+    // karaoke fill: each word sweeps from left to right over the time it is sung (long notes fill slowly)
+    const prog = i => {
+      if (L.w && L.we) { const a = L.w[i], b = L.we[i]; return t <= a ? 0 : t >= b ? 1 : (t - a) / (b - a); }
+      return i < sungN ? 1 : 0;
+    };
+    const paint = (w, i) => { const p = prog(i); w.style.setProperty('--p', (p * 100).toFixed(1) + '%'); w.classList.toggle('sung', p > 0); };
+    ws.forEach(paint); ow.forEach(paint);
   }
 }
 

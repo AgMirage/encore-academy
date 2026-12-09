@@ -187,3 +187,9 @@ main{max-width:1400px;margin:0 auto;padding:26px 24px 40px}
 .ah span small{display:block;font:500 14px var(--sans);opacity:.85;margin-top:6px}
 .ah.shown img,.ah.shown span{opacity:0;pointer-events:none}
 .ah.shown video{opacity:1;pointer-events:auto}
+
+/* karaoke fill */
+.lyric.cur .w,.ov-cur .w{--p:0%;background:linear-gradient(90deg,#fff calc(var(--p) - 6%),rgba(255,255,255,.55) calc(var(--p) + 6%));-webkit-background-clip:text;background-clip:text;color:transparent!important;transition:none}
+.ov-cur .w.sung{text-shadow:0 0 14px color-mix(in srgb,var(--accent) 60%,transparent)}
+.lyric.cur .w{text-shadow:none!important}
+.lyric.vR.cur .w{background-image:linear-gradient(90deg,#fff calc(var(--p) - 6%),rgba(180,220,255,.6) calc(var(--p) + 6%))}
