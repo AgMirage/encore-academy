@@ -8,7 +8,11 @@ let actx, analyser, freq, srcNode;
 /* ---------- tabs ---------- */
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b));
-  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === b.dataset.tab));
+  const tid = b.dataset.tab === 'spares' ? 'spares-tab' : b.dataset.tab;
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === tid));
+  if (tid === 'spares-tab') $('#sparesPlayerSlot').after($('#player')); else if (tid === 'music') $('#musicPlayerSlot').after($('#player'));
+  if (tid === 'spares-tab' && SONGS.length && !(SONGS[cur] && SONGS[cur].spare) && audio.paused) { const f = SONGS.findIndex(x => x.spare); if (f >= 0) load(f, false); }
+  if (tid === 'music' && SONGS[cur] && SONGS[cur].spare && audio.paused) load(0, false);
   history.replaceState(null, '', '#' + b.dataset.tab);
   window.scrollTo({top: 0, behavior: 'smooth'});
 });
@@ -277,8 +281,7 @@ function buildTracks() {
     </div>`;
   let a = 0, b = 0;
   $('#tracks').innerHTML = SONGS.map((s, i) => s.spare ? '' : card(s, i, ++a)).join('');
-  $('#spares').innerHTML = SONGS.map((s, i) => s.spare ? card(s, i, ++b) : '').join('');
-  $('#sparesWrap').style.display = b ? '' : 'none';
+  $('#sparesGrid').innerHTML = SONGS.map((s, i) => s.spare ? card(s, i, ++b) : '').join('');
   document.querySelectorAll('.track').forEach(t => t.onclick = () => { load(+t.dataset.i, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 }
 
@@ -309,7 +312,8 @@ function buildEndings(list) {
 Promise.all([fetch('data/site.json?v=' + Date.now()).then(r => r.json()), fetch('data/spares.json?v=' + Date.now()).then(r => r.json()).catch(() => ({ songs: [] }))]).then(([d, sp]) => {
   SONGS = d.songs.filter(s => !s.spare).concat(sp.songs.map(s => Object.assign(s, { spare: true }))); buildTracks(); buildCast(d.cast); buildEndings(d.endings);
   const q = new URLSearchParams(location.search), qi = SONGS.findIndex(s => s.id === q.get('song'));
-  load(qi >= 0 ? qi : 0, false);
+  const onSp = $('#spares-tab').classList.contains('active'), fsp = SONGS.findIndex(x => x.spare);
+  load(qi >= 0 ? qi : (onSp && fsp >= 0 ? fsp : 0), false);
   if (q.get('t')) { audio.addEventListener('loadedmetadata', () => { audio.currentTime = +q.get('t'); if (q.has('play')) play(); }, { once: true }); }
 });
 })();

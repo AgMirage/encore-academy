@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=1796820300">
+<link rel="stylesheet" href="css/style.css?v=1796820600">
 </head>
 <body>
 <canvas id="sky"></canvas>
@@ -30,6 +30,7 @@
     <button class="tab" data-tab="cast">Cast</button>
     <button class="tab" data-tab="world">The World</button>
     <button class="tab" data-tab="endings">Endings</button>
+    <button class="tab" data-tab="spares">Spares</button>
     <button class="tab" data-tab="afterhours">After Hours</button>
   </nav>
 </header>
@@ -37,7 +38,8 @@
 <main>
   <!-- SOUNDTRACK -->
   <section id="music" class="panel active">
-    <div class="player">
+    <div id="musicPlayerSlot"></div>
+    <div class="player" id="player">
       <div class="stage-wrap">
         <div id="stage" class="stage">
           <img id="stageArt" alt="">
@@ -82,11 +84,16 @@
 
     <h3 class="section-title">The Playlist</h3>
     <div id="tracks" class="tracks"></div>
-    <div id="sparesWrap" style="display:none">
-      <h3 class="section-title">Spares</h3>
-      <p class="spares-note">Songs that didn't make the main soundtrack: other versions, cut tracks and B-sides. Kept here in case one of them is your favorite.</p>
-      <div id="spares" class="tracks"></div>
+  </section>
+
+  <!-- SPARES -->
+  <section id="spares-tab" class="panel">
+    <div id="sparesPlayerSlot"></div>
+    <div class="intro-card">
+      <h2>Spares</h2>
+      <p>Songs that didn't make the main soundtrack: other versions, cut tracks and B-sides. Kept here in case one of them is your favorite.</p>
     </div>
+    <div id="sparesGrid" class="tracks"></div>
   </section>
 
   <!-- CAST -->
@@ -151,6 +158,6 @@
 <div id="lightbox" class="lightbox"><img alt=""><button class="lb-close">✕</button></div>
 <audio id="audio" preload="metadata" crossorigin="anonymous"></audio>
 <footer class="foot">Encore Academy · a story on ooc.ai · music made with Gemini, art made with Grok</footer>
-<script src="js/app.js?v=1796820300"></script>
+<script src="js/app.js?v=1796820600"></script>
 </body>
 </html>
