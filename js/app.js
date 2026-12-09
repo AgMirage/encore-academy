@@ -171,6 +171,7 @@ function buildLyrics(s) {
     const idx = lineData.length;
     d.onclick = () => { if (lineData[idx].t != null) { audio.currentTime = Math.max(0, lineData[idx].t - .15); if (audio.paused) play(); } };
     if (ln.skip) d.classList.add('unsung');
+    if (ln.ov) d.classList.add('ov');
     box.appendChild(d); lineEls.push(d); lineData.push({ ...ln, n: words.length, sec: sawTag }); sawTag = false;
   }
   $('#syncNote').textContent = s.synced ? '· follows the song' : '· timing is approximate';
@@ -209,7 +210,7 @@ function syncLyrics() {
     activeGap = g;
     if (g >= 0) {
       const el = gaps[g].el; el.classList.add('cur');
-      if (activeLine >= 0) { lineEls[activeLine].classList.remove('cur'); lineEls[activeLine].classList.add('past'); lineEls[activeLine].querySelectorAll('.w').forEach(w => w.classList.add('sung')); }
+      lineEls.forEach(e => { if (e.classList.contains('cur')) { e.classList.remove('cur'); e.classList.add('past'); e.querySelectorAll('.w').forEach(w => w.classList.add('sung')); } });
       const box = $('#lyrics'); box.scrollTop = el.offsetTop - box.clientHeight * .4;
       $('#ovCur').innerHTML = '<span class="ovgap"><i></i><i></i><i></i></span>';
       $('#lyricOverlay').dataset.v = '';
@@ -225,22 +226,27 @@ function syncLyrics() {
     return;
   }
   let k = -1;
-  for (let i = 0; i < lineData.length; i++) { if (lineData[i].t != null && lineData[i].t <= t + .05) k = i; else if (lineData[i].t > t) break; }
+  for (let i = 0; i < lineData.length; i++) { if (lineData[i].ov) continue; if (lineData[i].t != null && lineData[i].t <= t + .05) k = i; else if (lineData[i].t > t) break; }
+  // lines sung at the same time as line k (echoes / second voice) light up together with it
+  const grp = []; if (k >= 0) { grp.push(k); for (let j = k + 1; j < lineData.length && lineData[j].ov; j++) grp.push(j); }
   if (k !== activeLine) {
-    if (activeLine >= 0) { lineEls[activeLine].classList.remove('cur'); lineEls[activeLine].classList.add('past'); lineEls[activeLine].querySelectorAll('.w').forEach(w => w.classList.add('sung')); }
-    lineEls.forEach((el, i) => { el.classList.toggle('past', i < k); if (i > k) { el.classList.remove('cur'); el.querySelectorAll('.w').forEach(w => w.classList.remove('sung')); } });
+    lineEls.forEach(el => { if (el.classList.contains('cur')) { el.classList.remove('cur'); el.classList.add('past'); el.querySelectorAll('.w').forEach(w => w.classList.add('sung')); } });
+    const last = grp.length ? grp[grp.length - 1] : k;
+    lineEls.forEach((el, i) => { el.classList.toggle('past', i < k); if (i > last) { el.classList.remove('cur'); el.querySelectorAll('.w').forEach(w => w.classList.remove('sung')); } });
     activeLine = k;
     if (k >= 0) {
-      const el = lineEls[k]; el.classList.add('cur'); el.classList.remove('past');
+      grp.forEach(j => { lineEls[j].classList.add('cur'); lineEls[j].classList.remove('past'); });
+      const el = lineEls[k];
       const box = $('#lyrics'); box.scrollTop = el.offsetTop - box.clientHeight * .4;
     }
-    $('#ovCur').innerHTML = k >= 0 ? lineEls[k].innerHTML : '';
+    $('#ovCur').innerHTML = k >= 0 ? grp.map(j => `<div class="ovl${lineData[j].v ? ' v' + lineData[j].v : ''}">${lineEls[j].innerHTML}</div>`).join('') : '';
     $('#lyricOverlay').dataset.v = (k >= 0 && lineData[k].v) || '';
-    $('#ovNext').textContent = lineData[k + 1] ? lineData[k + 1].l : '';
+    { const nx = lineData.slice(k + 1).find(l => !l.ov); $('#ovNext').textContent = nx ? nx.l : ''; }
   }
-  if (k >= 0) {
-    const L = lineData[k];
-    const ws = lineEls[k].querySelectorAll('.w'), ow = $('#ovCur').querySelectorAll('.w');
+  const ovl = $('#ovCur').querySelectorAll('.ovl');
+  grp.forEach((kk, gi) => {
+    const L = lineData[kk];
+    const ws = lineEls[kk].querySelectorAll('.w'), ow = ovl[gi] ? ovl[gi].querySelectorAll('.w') : [];
     let sungN;
     if (L.w) sungN = L.w.filter(x => x <= t).length;
     else { const e = L.e ?? (lineData[k + 1]?.t ?? L.t + 4); const span = Math.min(e - L.t, L.n * .55 + .6); sungN = Math.ceil(((t - L.t) / span) * L.n); }
@@ -251,7 +257,7 @@ function syncLyrics() {
     };
     const paint = (w, i) => { const p = prog(i); w.style.setProperty('--p', (p * 100).toFixed(1) + '%'); w.classList.toggle('sung', p > 0); };
     ws.forEach(paint); ow.forEach(paint);
-  }
+  });
 }
 
 /* ---------- tracklist ---------- */

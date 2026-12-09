@@ -193,3 +193,9 @@ main{max-width:1400px;margin:0 auto;padding:26px 24px 40px}
 .ov-cur .w.sung{text-shadow:0 0 14px color-mix(in srgb,var(--accent) 60%,transparent)}
 .lyric.cur .w{text-shadow:none!important}
 .lyric.vR.cur .w{background-image:linear-gradient(90deg,#fff calc(var(--p) - 6%),rgba(180,220,255,.6) calc(var(--p) + 6%))}
+
+/* two lines at once */
+.lyric.ov{font-size:.88em;font-style:italic;margin-top:-4px}
+.ov-cur .ovl{display:block}
+.ov-cur .ovl + .ovl{font-size:.8em;font-style:italic;margin-top:.2em}
+.ov-cur .ovl.vL{text-align:left}.ov-cur .ovl.vR{text-align:right}.ov-cur .ovl.vC{text-align:center}
