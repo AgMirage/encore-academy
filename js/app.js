@@ -270,6 +270,8 @@ function syncLyrics() {
   });
 }
 
+document.querySelectorAll('[data-go]').forEach(a => a.onclick = e => { e.preventDefault(); document.querySelector(`.tab[data-tab="${a.dataset.go}"]`).click(); window.scrollTo({ top: 0 }); });
+
 /* ---------- tracklist ---------- */
 function buildTracks() {
   const card = (s, i, n) => `
