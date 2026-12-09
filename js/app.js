@@ -162,8 +162,8 @@ function buildLyrics(s) {
   const box = $('#lyrics'); box.innerHTML = ''; lineEls = []; lineData = []; activeLine = -1; gaps = []; activeGap = -1;
   if (!s.lines.length) { box.innerHTML = '<div class="empty">Instrumental</div>'; $('#syncNote').textContent = ''; return; }
   for (const ln of s.lines) {
-    if (ln.tag) { const d = document.createElement('div'); d.className = 'ltag'; d.textContent = ln.tag; box.appendChild(d); continue; }
-    const d = document.createElement('div'); d.className = 'lyric';
+    if (ln.tag) { const d = document.createElement('div'); d.className = 'ltag' + (ln.v ? ' v' + ln.v : ''); d.textContent = ln.tag; box.appendChild(d); continue; }
+    const d = document.createElement('div'); d.className = 'lyric' + (ln.v ? ' v' + ln.v : '');
     const words = ln.l.split(/\s+/);
     d.innerHTML = words.map(w => `<span class="w">${esc(w)}</span> `).join('');
     const idx = lineData.length;
@@ -205,6 +205,7 @@ function syncLyrics() {
       if (activeLine >= 0) { lineEls[activeLine].classList.remove('cur'); lineEls[activeLine].classList.add('past'); lineEls[activeLine].querySelectorAll('.w').forEach(w => w.classList.add('sung')); }
       const box = $('#lyrics'); box.scrollTop = el.offsetTop - box.clientHeight * .4;
       $('#ovCur').innerHTML = '<span class="ovgap"><i></i><i></i><i></i></span>';
+      $('#lyricOverlay').dataset.v = '';
       const nx = lineData.find(l => l.t >= gaps[g].end - .2);
       $('#ovNext').textContent = nx ? nx.l : '';
     } else { activeLine = -2; }
@@ -227,6 +228,7 @@ function syncLyrics() {
       const box = $('#lyrics'); box.scrollTop = el.offsetTop - box.clientHeight * .4;
     }
     $('#ovCur').innerHTML = k >= 0 ? lineEls[k].innerHTML : '';
+    $('#lyricOverlay').dataset.v = (k >= 0 && lineData[k].v) || '';
     $('#ovNext').textContent = lineData[k + 1] ? lineData[k + 1].l : '';
   }
   if (k >= 0) {

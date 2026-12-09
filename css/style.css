@@ -163,3 +163,14 @@ main{max-width:1400px;margin:0 auto;padding:26px 24px 40px}
 .ovgap{display:inline-flex;gap:14px}
 .ovgap i{width:14px;height:14px;animation:breathe 1.6s ease-in-out infinite}
 .ovgap i:nth-child(2){animation-delay:.2s}.ovgap i:nth-child(3){animation-delay:.4s}
+
+/* duets: each singer on their own side */
+.lyric.vL,.ltag.vL{text-align:left;transform-origin:left center}
+.lyric.vR,.ltag.vR{text-align:right;transform-origin:right center}
+.lyric.vC,.ltag.vC{text-align:center;transform-origin:center}
+.lyric.vR.cur{text-shadow:0 0 16px var(--sky)}
+.ltag.vR{color:var(--sky)}
+.lyric.vC.cur{text-shadow:0 0 14px var(--accent),0 0 22px var(--sky)}
+.lyric-overlay[data-v="L"]{text-align:left}
+.lyric-overlay[data-v="R"]{text-align:right}
+.lyric-overlay[data-v="R"] .ov-cur{text-shadow:0 0 18px #000,0 0 30px var(--sky)}
