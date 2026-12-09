@@ -387,6 +387,7 @@ function buildTracks() {
 const lb = $('#lightbox');
 let lbList = [], lbI = 0;
 function openLB(src, list) { lbList = list || [src]; lbI = Math.max(0, lbList.indexOf(src)); showLB(); lb.classList.add('open'); }
+document.querySelectorAll('.map img').forEach((im, _, all) => im.onclick = () => openLB(im.src, [...all].map(x => x.src)));
 function showLB() { lb.querySelector('img').src = lbList[lbI]; lb.classList.toggle('multi', lbList.length > 1); $('#lbCount').textContent = lbList.length > 1 ? `${lbI + 1} / ${lbList.length}` : ''; }
 function stepLB(d) { if (lbList.length < 2) return; lbI = (lbI + d + lbList.length) % lbList.length; showLB(); }
 $('#lbPrev').onclick = e => { e.stopPropagation(); stepLB(-1); };
