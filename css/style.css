@@ -236,3 +236,8 @@ main{max-width:1400px;margin:0 auto;padding:26px 24px 40px}
 .track .fav:hover{opacity:1}
 .track .meta{padding-right:38px}
 .stage.has-video.anim-off img{display:block}
+
+.track .drag{position:absolute;left:8px;top:40px;z-index:3;font-size:20px;line-height:1;color:#fff;background:rgba(20,10,40,.6);border:1px solid var(--line);border-radius:10px;padding:6px 7px;cursor:grab;touch-action:none;user-select:none}
+.track.dragging{opacity:.55;transform:scale(.97);box-shadow:0 0 0 2px var(--gold)}
+body.is-dragging,body.is-dragging *{cursor:grabbing!important;user-select:none}
+.drag-hint{font-size:12.5px;color:var(--soft);opacity:.8}

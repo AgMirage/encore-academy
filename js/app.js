@@ -312,9 +312,33 @@ function songStyle(s) {
   if (/rock|punk|metal/.test(g)) return 'Rock';
   return 'Pop & more';
 }
+function startDrag(e) {
+  e.preventDefault(); e.stopPropagation();
+  const card = e.target.closest('.track'), grid = $('#tracks');
+  card.classList.add('dragging'); document.body.classList.add('is-dragging');
+  let scrollT = null;
+  const move = ev => {
+    const pt = ev.touches ? ev.touches[0] : ev;
+    const over = document.elementFromPoint(pt.clientX, pt.clientY)?.closest('#tracks .track');
+    if (over && over !== card) {
+      const items = [...grid.children], a = items.indexOf(card), b = items.indexOf(over);
+      grid.insertBefore(card, a < b ? over.nextSibling : over);
+    }
+    clearInterval(scrollT);
+    if (pt.clientY < 80) scrollT = setInterval(() => scrollBy(0, -12), 16);
+    else if (pt.clientY > innerHeight - 80) scrollT = setInterval(() => scrollBy(0, 12), 16);
+  };
+  const up = () => {
+    clearInterval(scrollT);
+    removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+    card.classList.remove('dragging'); document.body.classList.remove('is-dragging');
+    FAVS = new Set([...grid.querySelectorAll('.track')].map(t => t.dataset.id)); saveFavs(); buildTracks();
+  };
+  addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+}
 function buildTracks() {
   const card = (s, i, n) => `
-    <div class="track${s.spare ? ' spare' : ''}" data-i="${i}">
+    <div class="track${s.spare ? ' spare' : ''}" data-i="${i}" data-id="${s.id}">${dragOn ? '<span class="drag" title="Drag to change the order">⠿</span>' : ''}
       <img src="img/${s.art}.jpg" alt="" loading="lazy">
       <span class="num">${String(n).padStart(2, '0')}</span>
       ${s.video ? '<span class="badge">ANIMATED</span>' : ''}
@@ -322,10 +346,12 @@ function buildTracks() {
       <button class="fav${FAVS.has(s.id) ? ' on' : ''}" data-id="${s.id}" title="${FAVS.has(s.id) ? 'Remove from My playlist' : 'Add to My playlist'}">${FAVS.has(s.id) ? '★' : '☆'}</button>
     </div>`;
   const f = FILT, sp = f.type === 'Spares', mine = f.type === 'My playlist';
+  const dragOn = mine && f.sort === 'order' && f.style === 'All';
+  const favList = [...FAVS];
   const all = SONGS.map((s, i) => ({ s, i }));
   const main = all.filter(x => !x.s.spare), spares = all.filter(x => x.s.spare);
   main.forEach((x, k) => x.n = k + 1); spares.forEach((x, k) => x.n = k + 1);
-  const pool = sp ? spares : mine ? all.filter(x => FAVS.has(x.s.id)) : main;
+  const pool = sp ? spares : mine ? favList.map(id => all.find(x => x.s.id === id)).filter(Boolean) : main;
   const types = ['All', 'Themes', 'Characters', 'Instrumentals'].filter(t => t === 'All' || main.some(x => songType(x.s) === t));
   if (spares.length) types.push('Spares');
   types.push('My playlist');
@@ -339,14 +365,16 @@ function buildTracks() {
   box.innerHTML = `
     <div class="row filters"><span class="lbl">Type</span>${chips(types, 'type')}</div>
     <div class="row filters"><span class="lbl">Style</span>${chips(styles, 'style')}
-      <select aria-label="Sort"><option value="order">Playlist order</option><option value="az">A to Z</option><option value="singer">By singer</option></select>
-      <span class="count">${shown.length} of ${pool.length} ${sp ? 'spares' : 'songs'}</span></div>`;
+      <select aria-label="Sort"><option value="order">${mine ? 'My order' : 'Playlist order'}</option><option value="az">A to Z</option><option value="singer">By singer</option></select>
+      <span class="count">${shown.length} of ${pool.length} ${sp ? 'spares' : 'songs'}</span></div>
+    ${mine && pool.length > 1 ? `<div class="drag-hint">${dragOn ? 'Drag the ⠿ handle on a song to change what plays next.' : 'Set the sort to "My order" and style to "Any style" to drag songs around.'}</div>` : ''}`;
   const sel = box.querySelector('select'); sel.value = f.sort;
   sel.onchange = () => { f.sort = sel.value; buildTracks(); };
   box.querySelectorAll('button').forEach(b => b.onclick = () => { f[b.dataset.k] = b.dataset.v; buildTracks(); });
   $('#sparesNote').hidden = !sp;
   VIEW = shown.map(x => x.i);
-  $('#tracks').innerHTML = shown.length ? shown.map(x => card(x.s, x.i, x.n)).join('') : `<div class="empty">${mine && !pool.length ? 'Your playlist is empty. Tap the ☆ on any song to add it here.' : 'No songs match these filters.'}</div>`;
+  $('#tracks').innerHTML = shown.length ? shown.map((x, k) => card(x.s, x.i, mine ? k + 1 : x.n)).join('') : `<div class="empty">${mine && !pool.length ? 'Your playlist is empty. Tap the ☆ on any song to add it here.' : 'No songs match these filters.'}</div>`;
+  if (dragOn) document.querySelectorAll('#tracks .track .drag').forEach(h => h.addEventListener('pointerdown', startDrag));
   document.querySelectorAll('.track .fav').forEach(b => b.onclick = e => { e.stopPropagation(); const id = b.dataset.id; FAVS.has(id) ? FAVS.delete(id) : FAVS.add(id); saveFavs(); buildTracks(); });
   document.querySelectorAll('.track').forEach(t => t.onclick = () => { load(+t.dataset.i, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   document.querySelectorAll('.track').forEach(t => t.classList.toggle('playing', +t.dataset.i === cur));
