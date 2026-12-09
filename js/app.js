@@ -1,6 +1,7 @@
 (() => {
 const $ = s => document.querySelector(s);
 const audio = $('#audio');
+let activeKey = '';
 let SONGS = [], cur = 0, shuffle = false, lineEls = [], lineData = [], activeLine = -1, gaps = [], activeGap = -1;
 let actx, analyser, freq, srcNode;
 
@@ -229,13 +230,17 @@ function syncLyrics() {
   for (let i = 0; i < lineData.length; i++) { if (lineData[i].ov) continue; if (lineData[i].t != null && lineData[i].t <= t + .05) k = i; else if (lineData[i].t > t) break; }
   // lines sung at the same time as line k (echoes / second voice) light up together with it
   const grp = []; if (k >= 0) { grp.push(k); for (let j = k + 1; j < lineData.length && lineData[j].ov; j++) grp.push(j); }
-  if (k !== activeLine) {
+  // a line whose singing runs into the next one stays lit until it really ends
+  if (k > 0) for (let j = k - 1; j >= Math.max(0, k - 3); j--) { const P = lineData[j]; if (P.t != null && !P.ov && P.e != null && t < P.e && P.e > lineData[k].t + .2) grp.unshift(j); }
+  const gkey = grp.join(',');
+  if (k !== activeLine || gkey !== activeKey) {
+    activeKey = gkey;
     lineEls.forEach(el => { if (el.classList.contains('cur')) { el.classList.remove('cur'); el.classList.add('past'); el.querySelectorAll('.w').forEach(w => w.classList.add('sung')); } });
     const last = grp.length ? grp[grp.length - 1] : k;
     lineEls.forEach((el, i) => { el.classList.toggle('past', i < k); if (i > last) { el.classList.remove('cur'); el.querySelectorAll('.w').forEach(w => w.classList.remove('sung')); } });
     activeLine = k;
     if (k >= 0) {
-      grp.forEach(j => { lineEls[j].classList.add('cur'); lineEls[j].classList.remove('past'); });
+      grp.forEach(j => { lineEls[j].classList.add('cur'); lineEls[j].classList.remove('past'); lineEls[j].querySelectorAll('.w').forEach(w => w.classList.remove('sung')); });
       const el = lineEls[k];
       const box = $('#lyrics'); box.scrollTop = el.offsetTop - box.clientHeight * .4;
     }
