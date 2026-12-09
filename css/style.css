@@ -199,3 +199,6 @@ main{max-width:1400px;margin:0 auto;padding:26px 24px 40px}
 .ov-cur .ovl{display:block}
 .ov-cur .ovl + .ovl{font-size:.8em;font-style:italic;margin-top:.2em}
 .ov-cur .ovl.vL{text-align:left}.ov-cur .ovl.vR{text-align:right}.ov-cur .ovl.vC{text-align:center}
+
+.spares-note{color:var(--soft);font-size:14px;margin:-4px 0 14px}
+.track.spare img{filter:saturate(.75)}

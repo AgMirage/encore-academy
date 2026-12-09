@@ -120,7 +120,7 @@ function load(i, autoplay) {
   $('#secretBtn').style.display = sb.innerHTML ? '' : 'none';
   $('#secretBtn').textContent = s.secret ? 'Reveal the secret' : 'What it feels like';
   buildLyrics(s);
-  document.querySelectorAll('.track').forEach((t, k) => t.classList.toggle('playing', k === cur));
+  document.querySelectorAll('.track').forEach(t => t.classList.toggle('playing', +t.dataset.i === cur));
   document.title = `${s.title} · Encore Academy`;
   if (autoplay) play();
 }
@@ -128,9 +128,10 @@ function play() { initAudioGraph(); if (actx && actx.state === 'suspended') actx
 $('#playBtn').onclick = () => audio.paused ? play() : audio.pause();
 audio.onplay = () => { $('#playBtn').textContent = '❚❚'; };
 audio.onpause = () => { $('#playBtn').textContent = '▶'; };
-$('#prevBtn').onclick = () => audio.currentTime > 4 ? (audio.currentTime = 0) : load(cur - 1, true);
+$('#prevBtn').onclick = () => audio.currentTime > 4 ? (audio.currentTime = 0) : (() => { const g = grpIdx(); const p = g.indexOf(cur); load(g[(p - 1 + g.length) % g.length], true); })();
 $('#nextBtn').onclick = () => next();
-function next() { load(shuffle ? Math.floor(Math.random() * SONGS.length) : cur + 1, true); }
+function grpIdx() { const sp = !!(SONGS[cur] && SONGS[cur].spare); return SONGS.map((s, i) => i).filter(i => !!SONGS[i].spare === sp); }
+function next() { const g = grpIdx(); const p = g.indexOf(cur); load(shuffle ? g[Math.floor(Math.random() * g.length)] : g[(p + 1) % g.length], true); }
 audio.onended = () => { if (!audio.loop) next(); };
 $('#loopBtn').onclick = e => { audio.loop = !audio.loop; e.currentTarget.classList.toggle('on', audio.loop); };
 $('#shufBtn').onclick = e => { shuffle = !shuffle; e.currentTarget.classList.toggle('on', shuffle); };
@@ -267,15 +268,18 @@ function syncLyrics() {
 
 /* ---------- tracklist ---------- */
 function buildTracks() {
-  const box = $('#tracks');
-  box.innerHTML = SONGS.map((s, i) => `
-    <div class="track" data-i="${i}">
+  const card = (s, i, n) => `
+    <div class="track${s.spare ? ' spare' : ''}" data-i="${i}">
       <img src="img/${s.art}.jpg" alt="" loading="lazy">
-      <span class="num">${String(i + 1).padStart(2, '0')}</span>
+      <span class="num">${String(n).padStart(2, '0')}</span>
       ${s.video ? '<span class="badge">ANIMATED</span>' : ''}
       <div class="meta"><div class="tt">${esc(s.title)}</div><div class="ts">${esc(s.singer)} · ${esc(s.genre)}</div></div>
-    </div>`).join('');
-  box.querySelectorAll('.track').forEach(t => t.onclick = () => { load(+t.dataset.i, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    </div>`;
+  let a = 0, b = 0;
+  $('#tracks').innerHTML = SONGS.map((s, i) => s.spare ? '' : card(s, i, ++a)).join('');
+  $('#spares').innerHTML = SONGS.map((s, i) => s.spare ? card(s, i, ++b) : '').join('');
+  $('#sparesWrap').style.display = b ? '' : 'none';
+  document.querySelectorAll('.track').forEach(t => t.onclick = () => { load(+t.dataset.i, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 }
 
 /* ---------- cast / endings ---------- */
