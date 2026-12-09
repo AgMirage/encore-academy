@@ -289,9 +289,22 @@ function buildTracks() {
 
 /* ---------- cast / endings ---------- */
 const lb = $('#lightbox');
-function openLB(src) { lb.querySelector('img').src = src; lb.classList.add('open'); }
-lb.onclick = e => { if (e.target !== lb.querySelector('img')) lb.classList.remove('open'); };
-addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+let lbList = [], lbI = 0;
+function openLB(src, list) { lbList = list || [src]; lbI = Math.max(0, lbList.indexOf(src)); showLB(); lb.classList.add('open'); }
+function showLB() { lb.querySelector('img').src = lbList[lbI]; lb.classList.toggle('multi', lbList.length > 1); $('#lbCount').textContent = lbList.length > 1 ? `${lbI + 1} / ${lbList.length}` : ''; }
+function stepLB(d) { if (lbList.length < 2) return; lbI = (lbI + d + lbList.length) % lbList.length; showLB(); }
+$('#lbPrev').onclick = e => { e.stopPropagation(); stepLB(-1); };
+$('#lbNext').onclick = e => { e.stopPropagation(); stepLB(1); };
+lb.onclick = e => { if (e.target === lb || e.target.classList.contains('lb-close')) lb.classList.remove('open'); };
+addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') lb.classList.remove('open');
+  else if (e.key === 'ArrowRight') { e.preventDefault(); stepLB(1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); stepLB(-1); }
+});
+let tx = null;
+lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) stepLB(dx < 0 ? 1 : -1); tx = null; });
 
 function buildCast(cast) {
   const groups = ['All', ...new Set(cast.map(c => c.group))];
@@ -300,15 +313,15 @@ function buildCast(cast) {
   const grid = $('#castGrid');
   const render = g => {
     grid.innerHTML = cast.filter(c => g === 'All' || c.group === g).map(c => `<img src="cards/${c.file}.jpg" alt="${c.name}" loading="lazy">`).join('');
-    grid.querySelectorAll('img').forEach(im => im.onclick = () => openLB(im.src));
+    const imgs = [...grid.querySelectorAll('img')]; imgs.forEach(im => im.onclick = () => openLB(im.src, imgs.map(x => x.src)));
   };
   f.querySelectorAll('button').forEach(b => b.onclick = () => { f.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); render(b.dataset.g); });
   render('All');
 }
 function buildEndings(list) {
   const g = $('#endGrid');
-  g.innerHTML = list.map(e => `<div class="end"><img src="endings/${e.file}.jpg" alt="" loading="lazy"><span>${esc(e.name)}</span></div>`).join('');
-  g.querySelectorAll('.end').forEach(el => el.onclick = () => el.classList.contains('shown') ? openLB(el.querySelector('img').src) : el.classList.add('shown'));
+  g.innerHTML = list.map(e => { const m = e.file.match(/ending-(s?\d+)/i), k = m ? m[1].toUpperCase() : ''; const lab = k.startsWith('S') ? `Spirit ending ${k}` : `Ending ${k}`;
+    return `<div class="end locked"><div class="lock">🔒</div><small>${lab}</small><span>${esc(e.name)}</span></div>`; }).join('');
 }
 
 Promise.all([fetch('data/site.json?v=' + Date.now()).then(r => r.json()), fetch('data/spares.json?v=' + Date.now()).then(r => r.json()).catch(() => ({ songs: [] }))]).then(([d, sp]) => {
