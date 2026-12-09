@@ -306,8 +306,8 @@ function buildEndings(list) {
   g.querySelectorAll('.end').forEach(el => el.onclick = () => el.classList.contains('shown') ? openLB(el.querySelector('img').src) : el.classList.add('shown'));
 }
 
-fetch('data/site.json?v=' + Date.now()).then(r => r.json()).then(d => {
-  SONGS = d.songs; buildTracks(); buildCast(d.cast); buildEndings(d.endings);
+Promise.all([fetch('data/site.json?v=' + Date.now()).then(r => r.json()), fetch('data/spares.json?v=' + Date.now()).then(r => r.json()).catch(() => ({ songs: [] }))]).then(([d, sp]) => {
+  SONGS = d.songs.filter(s => !s.spare).concat(sp.songs.map(s => Object.assign(s, { spare: true }))); buildTracks(); buildCast(d.cast); buildEndings(d.endings);
   const q = new URLSearchParams(location.search), qi = SONGS.findIndex(s => s.id === q.get('song'));
   load(qi >= 0 ? qi : 0, false);
   if (q.get('t')) { audio.addEventListener('loadedmetadata', () => { audio.currentTime = +q.get('t'); if (q.has('play')) play(); }, { once: true }); }
