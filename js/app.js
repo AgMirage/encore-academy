@@ -273,6 +273,20 @@ function syncLyrics() {
 document.querySelectorAll('[data-go]').forEach(a => a.onclick = e => { e.preventDefault(); document.querySelector(`.tab[data-tab="${a.dataset.go}"]`).click(); window.scrollTo({ top: 0 }); });
 
 /* ---------- tracklist ---------- */
+function songType(s) {
+  if (!s.lines || !s.lines.length) return 'Instrumentals';
+  if (/theme|finale/i.test(s.singer)) return 'Themes';
+  return 'Characters';
+}
+function songStyle(s) {
+  const g = (s.genre || '').toLowerCase();
+  if (/electro|edm|synth|hyperpop|dance/.test(g)) return 'Electronic';
+  if (/ballad|lullaby|hymn|blues|lo-fi|choral|waltz/.test(g)) return 'Quiet & ballads';
+  if (/epic|cinematic|battle/.test(g)) return 'Epic';
+  if (/rock|punk|metal/.test(g)) return 'Rock';
+  return 'Pop & more';
+}
+const FILT = {};
 function buildTracks() {
   const card = (s, i, n) => `
     <div class="track${s.spare ? ' spare' : ''}" data-i="${i}">
@@ -281,10 +295,33 @@ function buildTracks() {
       ${s.video ? '<span class="badge">ANIMATED</span>' : ''}
       <div class="meta"><div class="tt">${esc(s.title)}</div><div class="ts">${esc(s.singer)} · ${esc(s.genre)}</div></div>
     </div>`;
-  let a = 0, b = 0;
-  $('#tracks').innerHTML = SONGS.map((s, i) => s.spare ? '' : card(s, i, ++a)).join('');
-  $('#sparesGrid').innerHTML = SONGS.map((s, i) => s.spare ? card(s, i, ++b) : '').join('');
+  const groups = { tracks: false, sparesGrid: true };
+  for (const id in groups) {
+    const list = SONGS.map((s, i) => ({ s, i })).filter(x => !!x.s.spare === groups[id]);
+    list.forEach((x, k) => x.n = k + 1);
+    const f = FILT[id] || (FILT[id] = { type: 'All', style: 'All', sort: 'order' });
+    const box = document.querySelector(`.song-filters[data-for="${id}"]`);
+    const has = (key, fn) => ['All', ...[...new Set(list.map(x => fn(x.s)))]];
+    const types = has('type', songType).filter(t => t === 'All' || ['Characters', 'Themes', 'Instrumentals'].includes(t));
+    const order = ['All', 'Rock', 'Pop & more', 'Quiet & ballads', 'Electronic', 'Epic'];
+    const styles = order.filter(t => t === 'All' || list.some(x => songStyle(x.s) === t));
+    const chips = (arr, key) => arr.map(t => `<button data-k="${key}" data-v="${t}" class="${f[key] === t ? 'on' : ''}">${t === 'All' ? (key === 'type' ? 'All songs' : 'Any style') : t}</button>`).join('');
+    const shown = list.filter(x => (f.type === 'All' || songType(x.s) === f.type) && (f.style === 'All' || songStyle(x.s) === f.style));
+    if (f.sort === 'az') shown.sort((a, b) => a.s.title.localeCompare(b.s.title));
+    else if (f.sort === 'singer') shown.sort((a, b) => a.s.singer.localeCompare(b.s.singer) || a.n - b.n);
+    box.innerHTML = `
+      <div class="row filters">${types.length > 2 ? '<span class="lbl">Type</span>' + chips(types, 'type') : ''}</div>
+      <div class="row filters"><span class="lbl">Style</span>${chips(styles, 'style')}
+        <select aria-label="Sort"><option value="order">Playlist order</option><option value="az">A to Z</option><option value="singer">By singer</option></select>
+        <span class="count">${shown.length} of ${list.length} songs</span></div>`;
+    if (types.length <= 2) box.firstElementChild.remove();
+    const sel = box.querySelector('select'); sel.value = f.sort;
+    sel.onchange = () => { f.sort = sel.value; buildTracks(); };
+    box.querySelectorAll('button').forEach(b => b.onclick = () => { f[b.dataset.k] = b.dataset.v; buildTracks(); });
+    $('#' + id).innerHTML = shown.length ? shown.map(x => card(x.s, x.i, x.n)).join('') : '<div class="empty">No songs match these filters.</div>';
+  }
   document.querySelectorAll('.track').forEach(t => t.onclick = () => { load(+t.dataset.i, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.querySelectorAll('.track').forEach(t => t.classList.toggle('playing', +t.dataset.i === cur));
 }
 
 /* ---------- cast / endings ---------- */

@@ -214,3 +214,13 @@ main{max-width:1400px;margin:0 auto;padding:26px 24px 40px}
 .end.locked .lock{font-size:34px;opacity:.85;filter:drop-shadow(0 0 10px #b79bff88)}
 .end.locked small{font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
 .end.locked span{position:static;inset:auto;padding:0;font-size:21px;opacity:1}
+
+/* playlist filters */
+.song-filters{display:flex;flex-direction:column;gap:8px;margin:0 0 16px}
+.song-filters .filters{margin-top:0}
+.song-filters .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.song-filters .lbl{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);opacity:.7;min-width:44px}
+.song-filters select{font:600 13px var(--sans);color:var(--soft);background:var(--glass);border:1px solid var(--line);padding:6px 12px;border-radius:999px;cursor:pointer}
+.song-filters select option{color:#2a1747}
+.song-filters .count{font:500 12px var(--sans);color:var(--soft);opacity:.75;margin-left:auto}
+.tracks .empty{grid-column:1/-1;color:var(--soft);opacity:.8;padding:20px 4px}
