@@ -1,0 +1,249 @@
+(() => {
+const $ = s => document.querySelector(s);
+const audio = $('#audio');
+let SONGS = [], cur = 0, shuffle = false, lineEls = [], lineData = [], activeLine = -1;
+let actx, analyser, freq, srcNode;
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === b.dataset.tab));
+  history.replaceState(null, '', '#' + b.dataset.tab);
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
+const startTab = location.hash.slice(1);
+if (startTab) { const b = document.querySelector(`.tab[data-tab="${startTab}"]`); if (b) b.click(); }
+
+/* ---------- animated sky ---------- */
+const sky = $('#sky'), sc = sky.getContext('2d');
+let W, H, motes = [], level = 0;
+function resize() { W = sky.width = innerWidth * devicePixelRatio; H = sky.height = innerHeight * devicePixelRatio; }
+addEventListener('resize', resize); resize();
+const hues = [330, 280, 210, 45, 300];
+for (let i = 0; i < 110; i++) motes.push(newMote(true));
+function newMote(init) {
+  const petal = Math.random() < .28;
+  return { x: Math.random() * W, y: init ? Math.random() * H : H + 20, r: (petal ? 5 : 1) + Math.random() * (petal ? 6 : 2.6),
+    vy: -(.15 + Math.random() * .55), vx: (Math.random() - .5) * .3, h: hues[Math.random() * hues.length | 0],
+    a: Math.random() * Math.PI * 2, va: (Math.random() - .5) * .02, tw: Math.random() * 6, petal };
+}
+let t0 = performance.now();
+function drawSky(now) {
+  const t = (now - t0) / 1000;
+  const g = sc.createLinearGradient(0, 0, W * .4, H);
+  g.addColorStop(0, '#2a1a5e'); g.addColorStop(.45, '#4a2a7a'); g.addColorStop(.8, '#7a3a7e'); g.addColorStop(1, '#c0608a');
+  sc.fillStyle = g; sc.fillRect(0, 0, W, H);
+  // aurora ribbons
+  sc.globalCompositeOperation = 'screen';
+  for (let k = 0; k < 3; k++) {
+    sc.beginPath();
+    const base = H * (.22 + k * .16), amp = H * (.05 + .02 * k) * (1 + level * .8);
+    sc.moveTo(0, base);
+    for (let x = 0; x <= W; x += W / 40) sc.lineTo(x, base + Math.sin(x / W * 6 + t * (.15 + k * .07) + k) * amp + Math.sin(x / W * 13 - t * .2) * amp * .3);
+    sc.lineTo(W, base + H * .25); sc.lineTo(0, base + H * .25); sc.closePath();
+    const ag = sc.createLinearGradient(0, base - amp, 0, base + H * .25);
+    const col = ['159,212,255', '255,158,207', '183,155,255'][k];
+    ag.addColorStop(0, `rgba(${col},${.16 + level * .12})`); ag.addColorStop(1, `rgba(${col},0)`);
+    sc.fillStyle = ag; sc.fill();
+  }
+  for (const m of motes) {
+    m.y += m.vy * devicePixelRatio * (1 + level * 1.5); m.x += m.vx * devicePixelRatio + Math.sin(t + m.tw) * .2; m.a += m.va;
+    if (m.y < -20) Object.assign(m, newMote(false));
+    const tw = .5 + .5 * Math.sin(t * 2 + m.tw);
+    sc.save(); sc.translate(m.x, m.y); sc.rotate(m.a);
+    if (m.petal) {
+      sc.fillStyle = `hsla(${m.h},90%,82%,${.35 + tw * .3})`;
+      sc.beginPath(); sc.ellipse(0, 0, m.r * devicePixelRatio, m.r * .55 * devicePixelRatio, 0, 0, Math.PI * 2); sc.fill();
+    } else {
+      const rr = m.r * devicePixelRatio * (1 + level);
+      const rg = sc.createRadialGradient(0, 0, 0, 0, 0, rr * 4);
+      rg.addColorStop(0, `hsla(${m.h},100%,92%,${.7 * tw + .2})`); rg.addColorStop(1, `hsla(${m.h},100%,80%,0)`);
+      sc.fillStyle = rg; sc.beginPath(); sc.arc(0, 0, rr * 4, 0, Math.PI * 2); sc.fill();
+    }
+    sc.restore();
+  }
+  sc.globalCompositeOperation = 'source-over';
+}
+
+/* ---------- stage visualizer ---------- */
+const viz = $('#viz'), vc = viz.getContext('2d'), glow = document.querySelector('.stage-glow');
+function drawViz() {
+  const r = viz.getBoundingClientRect();
+  if (viz.width !== (r.width * devicePixelRatio | 0)) { viz.width = r.width * devicePixelRatio; viz.height = r.height * devicePixelRatio; }
+  const w = viz.width, h = viz.height; vc.clearRect(0, 0, w, h);
+  if (!analyser) { level *= .95; return; }
+  analyser.getByteFrequencyData(freq);
+  let sum = 0; for (let i = 2; i < 40; i++) sum += freq[i]; level = level * .8 + (sum / 38 / 255) * .2;
+  glow.style.opacity = .15 + level * .7;
+  const n = 64, bw = w / n;
+  vc.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < n; i++) {
+    const v = freq[Math.floor(i * 1.6) + 1] / 255, bh = v * v * h * .32;
+    const x = i * bw, g = vc.createLinearGradient(0, h, 0, h - bh);
+    g.addColorStop(0, 'rgba(255,184,224,.55)'); g.addColorStop(1, 'rgba(159,212,255,0)');
+    vc.fillStyle = g; vc.fillRect(x + bw * .25, h - bh, bw * .5, bh);
+  }
+  vc.globalCompositeOperation = 'source-over';
+}
+
+function loop(now) { drawSky(now); drawViz(); syncLyrics(); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+
+function initAudioGraph() {
+  if (actx) return;
+  try {
+    actx = new (window.AudioContext || window.webkitAudioContext)();
+    srcNode = actx.createMediaElementSource(audio);
+    analyser = actx.createAnalyser(); analyser.fftSize = 256; freq = new Uint8Array(analyser.frequencyBinCount);
+    srcNode.connect(analyser); analyser.connect(actx.destination);
+  } catch (e) { analyser = null; }
+}
+
+/* ---------- player ---------- */
+const fmt = s => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '0:00';
+const stage = $('#stage'), art = $('#stageArt'), vid = $('#stageVid');
+
+function load(i, autoplay) {
+  cur = (i + SONGS.length) % SONGS.length;
+  const s = SONGS[cur];
+  audio.src = `audio/${s.id}.mp3`;
+  art.src = `img/${s.art}.jpg`;
+  $('#ambient').style.backgroundImage = `url(img/${s.art}.jpg)`;
+  if (s.video) { vid.src = `video/${s.video}.mp4`; vid.load(); stage.classList.add('has-video'); vid.play().catch(() => {}); }
+  else { vid.removeAttribute('src'); vid.load(); stage.classList.remove('has-video'); }
+  $('#nowTitle').textContent = s.title;
+  $('#nowSinger').textContent = s.singer;
+  $('#nowGenre').textContent = s.genre;
+  const sb = $('#secretBox'); sb.classList.remove('open');
+  sb.innerHTML = s.secret ? `<b>Secret:</b> ${s.secret}` : (s.feel ? `<b>Feels like:</b> ${s.feel}` : '');
+  $('#secretBtn').style.display = sb.innerHTML ? '' : 'none';
+  $('#secretBtn').textContent = s.secret ? 'Reveal the secret' : 'What it feels like';
+  buildLyrics(s);
+  document.querySelectorAll('.track').forEach((t, k) => t.classList.toggle('playing', k === cur));
+  document.title = `${s.title} · Encore Academy`;
+  if (autoplay) play();
+}
+function play() { initAudioGraph(); if (actx && actx.state === 'suspended') actx.resume(); audio.play().catch(() => {}); }
+$('#playBtn').onclick = () => audio.paused ? play() : audio.pause();
+audio.onplay = () => { $('#playBtn').textContent = '❚❚'; };
+audio.onpause = () => { $('#playBtn').textContent = '▶'; };
+$('#prevBtn').onclick = () => audio.currentTime > 4 ? (audio.currentTime = 0) : load(cur - 1, true);
+$('#nextBtn').onclick = () => next();
+function next() { load(shuffle ? Math.floor(Math.random() * SONGS.length) : cur + 1, true); }
+audio.onended = () => { if (!audio.loop) next(); };
+$('#loopBtn').onclick = e => { audio.loop = !audio.loop; e.currentTarget.classList.toggle('on', audio.loop); };
+$('#shufBtn').onclick = e => { shuffle = !shuffle; e.currentTarget.classList.toggle('on', shuffle); };
+$('#secretBtn').onclick = () => $('#secretBox').classList.toggle('open');
+audio.onloadedmetadata = () => { $('#tDur').textContent = fmt(audio.duration); estimateTimes(); };
+audio.ontimeupdate = () => {
+  $('#tCur').textContent = fmt(audio.currentTime);
+  const p = audio.duration ? audio.currentTime / audio.duration * 100 : 0;
+  $('#seekFill').style.width = p + '%'; $('#seekKnob').style.left = p + '%';
+};
+const seek = $('#seek');
+function seekTo(e) { const r = seek.getBoundingClientRect(); const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left; if (audio.duration) audio.currentTime = Math.max(0, Math.min(1, x / r.width)) * audio.duration; }
+let dragging = false;
+seek.addEventListener('pointerdown', e => { dragging = true; seekTo(e); });
+addEventListener('pointermove', e => dragging && seekTo(e));
+addEventListener('pointerup', () => dragging = false);
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.code === 'Space' && $('#music').classList.contains('active')) { e.preventDefault(); $('#playBtn').click(); }
+});
+$('#lvBtn').onclick = e => { stage.classList.toggle('lyric-mode'); e.currentTarget.classList.toggle('on'); };
+$('#fsBtn').onclick = () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else { stage.requestFullscreen?.(); stage.classList.add('lyric-mode'); $('#lvBtn').classList.add('on'); }
+};
+
+/* ---------- lyrics ---------- */
+function esc(s) { return s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]); }
+function buildLyrics(s) {
+  const box = $('#lyrics'); box.innerHTML = ''; lineEls = []; lineData = []; activeLine = -1;
+  if (!s.lines.length) { box.innerHTML = '<div class="empty">Instrumental</div>'; $('#syncNote').textContent = ''; return; }
+  for (const ln of s.lines) {
+    if (ln.tag) { const d = document.createElement('div'); d.className = 'ltag'; d.textContent = ln.tag; box.appendChild(d); continue; }
+    const d = document.createElement('div'); d.className = 'lyric';
+    const words = ln.l.split(/\s+/);
+    d.innerHTML = words.map(w => `<span class="w">${esc(w)}</span> `).join('');
+    const idx = lineData.length;
+    d.onclick = () => { if (lineData[idx].t != null) { audio.currentTime = Math.max(0, lineData[idx].t - .15); if (audio.paused) play(); } };
+    box.appendChild(d); lineEls.push(d); lineData.push({ ...ln, n: words.length });
+  }
+  $('#syncNote').textContent = s.synced ? '· follows the song' : '· timing is approximate';
+}
+// fallback when a song has no measured timings
+function estimateTimes() {
+  const s = SONGS[cur]; if (s.synced || !lineData.length || !audio.duration) return;
+  const start = audio.duration * .07, end = audio.duration * .93;
+  const total = lineData.reduce((a, l) => a + l.n + 3, 0); let acc = 0;
+  lineData.forEach(l => { l.t = start + (acc / total) * (end - start); acc += l.n + 3; l.e = start + (acc / total) * (end - start); });
+}
+function syncLyrics() {
+  if (!lineData.length) return;
+  const t = audio.currentTime;
+  let k = -1;
+  for (let i = 0; i < lineData.length; i++) { if (lineData[i].t != null && lineData[i].t <= t + .05) k = i; else if (lineData[i].t > t) break; }
+  if (k !== activeLine) {
+    if (activeLine >= 0) { lineEls[activeLine].classList.remove('cur'); lineEls[activeLine].classList.add('past'); lineEls[activeLine].querySelectorAll('.w').forEach(w => w.classList.add('sung')); }
+    lineEls.forEach((el, i) => { el.classList.toggle('past', i < k); if (i > k) { el.classList.remove('cur'); el.querySelectorAll('.w').forEach(w => w.classList.remove('sung')); } });
+    activeLine = k;
+    if (k >= 0) {
+      const el = lineEls[k]; el.classList.add('cur'); el.classList.remove('past');
+      const box = $('#lyrics'); box.scrollTop = el.offsetTop - box.clientHeight * .4;
+    }
+    $('#ovCur').innerHTML = k >= 0 ? lineEls[k].innerHTML : '';
+    $('#ovNext').textContent = lineData[k + 1] ? lineData[k + 1].l : '';
+  }
+  if (k >= 0) {
+    const L = lineData[k];
+    const ws = lineEls[k].querySelectorAll('.w'), ow = $('#ovCur').querySelectorAll('.w');
+    let sungN;
+    if (L.w) sungN = L.w.filter(x => x <= t).length;
+    else { const e = L.e ?? (lineData[k + 1]?.t ?? L.t + 4); const span = Math.min(e - L.t, L.n * .55 + .6); sungN = Math.ceil(((t - L.t) / span) * L.n); }
+    ws.forEach((w, i) => w.classList.toggle('sung', i < sungN));
+    ow.forEach((w, i) => w.classList.toggle('sung', i < sungN));
+  }
+}
+
+/* ---------- tracklist ---------- */
+function buildTracks() {
+  const box = $('#tracks');
+  box.innerHTML = SONGS.map((s, i) => `
+    <div class="track" data-i="${i}">
+      <img src="img/${s.art}.jpg" alt="" loading="lazy">
+      <span class="num">${String(i + 1).padStart(2, '0')}</span>
+      ${s.video ? '<span class="badge">ANIMATED</span>' : ''}
+      <div class="meta"><div class="tt">${esc(s.title)}</div><div class="ts">${esc(s.singer)} · ${esc(s.genre)}</div></div>
+    </div>`).join('');
+  box.querySelectorAll('.track').forEach(t => t.onclick = () => { load(+t.dataset.i, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+}
+
+/* ---------- cast / endings ---------- */
+const lb = $('#lightbox');
+function openLB(src) { lb.querySelector('img').src = src; lb.classList.add('open'); }
+lb.onclick = e => { if (e.target !== lb.querySelector('img')) lb.classList.remove('open'); };
+addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+function buildCast(cast) {
+  const groups = ['All', ...new Set(cast.map(c => c.group))];
+  const f = $('#castFilters');
+  f.innerHTML = groups.map((g, i) => `<button class="${i ? '' : 'on'}" data-g="${g}">${g}</button>`).join('');
+  const grid = $('#castGrid');
+  const render = g => {
+    grid.innerHTML = cast.filter(c => g === 'All' || c.group === g).map(c => `<img src="cards/${c.file}.jpg" alt="${c.name}" loading="lazy">`).join('');
+    grid.querySelectorAll('img').forEach(im => im.onclick = () => openLB(im.src));
+  };
+  f.querySelectorAll('button').forEach(b => b.onclick = () => { f.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); render(b.dataset.g); });
+  render('All');
+}
+function buildEndings(list) {
+  const g = $('#endGrid');
+  g.innerHTML = list.map(e => `<div class="end"><img src="endings/${e.file}.jpg" alt="" loading="lazy"><span>${esc(e.name)}</span></div>`).join('');
+  g.querySelectorAll('.end').forEach(el => el.onclick = () => el.classList.contains('shown') ? openLB(el.querySelector('img').src) : el.classList.add('shown'));
+}
+
+fetch('data/site.json').then(r => r.json()).then(d => {
+  SONGS = d.songs; buildTracks(); load(0, false); buildCast(d.cast); buildEndings(d.endings);
+});
+})();

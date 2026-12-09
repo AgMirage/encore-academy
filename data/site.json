@@ -1,0 +1,3430 @@
+{
+"songs": [
+{
+"id": "encore",
+"title": "Encore",
+"singer": "Main theme",
+"genre": "Anime opening rock",
+"art": "cover",
+"video": "cover",
+"secret": "the singer is a hidden-strength student who's falling for their own spirit, and the bridge admits their Heartsong would prove it.",
+"feel": "the opening credits of an anime, the whole cast running across a bridge at sunset.",
+"lines": [
+{
+"tag": "Intro"
+},
+{
+"tag": "Verse 1"
+},
+{
+"l": "Woke up with a song in my hands"
+},
+{
+"l": "Something that was never there before"
+},
+{
+"l": "A voice in the strings said \"finally,"
+},
+{
+"l": "We've been waiting forty years or more\""
+},
+{
+"l": "Silver queens and crimson rivals"
+},
+{
+"l": "Everybody fighting for the stage"
+},
+{
+"l": "Let them grade me low and laugh"
+},
+{
+"l": "They haven't read the final page"
+},
+{
+"tag": "Pre-Chorus"
+},
+{
+"l": "When the silence comes to swallow the light"
+},
+{
+"l": "We play louder, we play through the night"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "Encore! Encore!"
+},
+{
+"l": "Sing it till the darkness breaks"
+},
+{
+"l": "Encore! Encore!"
+},
+{
+"l": "Every note's a heart at stake"
+},
+{
+"l": "They told me don't fall in love"
+},
+{
+"l": "With the voice inside my song"
+},
+{
+"l": "But you're the one who plays with me"
+},
+{
+"l": "So how could loving you be wrong?"
+},
+{
+"l": "Encore!"
+},
+{
+"tag": "Verse 2"
+},
+{
+"l": "Pipe organs and basement amps"
+},
+{
+"l": "Choir smiles that never reach their eyes"
+},
+{
+"l": "Every Recital is a battlefield"
+},
+{
+"l": "Every duet hides a secret tie"
+},
+{
+"l": "Hold my hand at the Night Concert"
+},
+{
+"l": "When the Hush comes crawling in"
+},
+{
+"l": "One more song, just one more song"
+},
+{
+"l": "Is all it takes for us to win"
+},
+{
+"tag": "Pre-Chorus"
+},
+{
+"l": "When the silence comes to swallow the light"
+},
+{
+"l": "We play louder, we play through the night"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "Encore! Encore!"
+},
+{
+"l": "Sing it till the darkness breaks"
+},
+{
+"l": "Encore! Encore!"
+},
+{
+"l": "Every note's a heart at stake"
+},
+{
+"l": "They told me don't fall in love"
+},
+{
+"l": "With the voice inside my song"
+},
+{
+"l": "But you're the one who plays with me"
+},
+{
+"l": "So how could loving you be wrong?"
+},
+{
+"tag": "Bridge"
+},
+{
+"l": "One song in a lifetime"
+},
+{
+"l": "One song that's only ours"
+},
+{
+"l": "If I write it, they will know"
+},
+{
+"l": "So let them know"
+},
+{
+"tag": "Key Change"
+},
+{
+"l": "Encore! Encore!"
+},
+{
+"l": "Sing it till the darkness breaks"
+},
+{
+"l": "Encore! Encore!"
+},
+{
+"l": "Every note's a heart at stake"
+},
+{
+"l": "They told me don't fall in love"
+},
+{
+"l": "With the voice inside my song"
+},
+{
+"l": "But you're the one who plays with me"
+},
+{
+"l": "So how could loving you be wrong?"
+},
+{
+"l": "Encore!"
+},
+{
+"tag": "Outro"
+}
+]
+},
+{
+"id": "thin-ice",
+"title": "Thin Ice",
+"singer": "Vivienne Sorel",
+"genre": "Orchestral pop ballad",
+"art": "vivienne-playing",
+"video": null,
+"secret": "her spirit Sonata already loves her, and Vivienne knows her Heartsong would be born from loving her back, which would get Sonata retuned. So she stays \"unwritten\" on purpose.",
+"feel": "walking alone across a frozen lake in a ballgown, perfectly calm, while the ice cracks under you.",
+"lines": [
+{
+"tag": "Intro"
+},
+{
+"tag": "Verse 1"
+},
+{
+"l": "Shoulders back and head held level"
+},
+{
+"l": "Every note exactly where it goes"
+},
+{
+"l": "They call me cold, they call me perfect"
+},
+{
+"l": "That's the only part of me that shows"
+},
+{
+"l": "First chair, first name on the Program"
+},
+{
+"l": "Silver hair and not a single flaw"
+},
+{
+"l": "But I carry home my violin"
+},
+{
+"l": "Like something I'm not meant to hold at all"
+},
+{
+"tag": "Pre-Chorus"
+},
+{
+"l": "Don't look too long"
+},
+{
+"l": "Don't stand too near"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "I'm walking on thin ice"
+},
+{
+"l": "Smiling while it cracks"
+},
+{
+"l": "Every perfect night"
+},
+{
+"l": "I never once look back"
+},
+{
+"l": "If they hear what's underneath"
+},
+{
+"l": "They'll take you far from me"
+},
+{
+"l": "So I play it cold, I play it right"
+},
+{
+"l": "I'm walking on thin ice"
+},
+{
+"tag": "Verse 2"
+},
+{
+"l": "Everyone is meant to write one"
+},
+{
+"l": "One song they were born to play"
+},
+{
+"l": "I have every medal on the wall"
+},
+{
+"l": "And nothing in my hands to say"
+},
+{
+"l": "You hum to me when the hall is empty"
+},
+{
+"l": "A melody I'm not allowed to know"
+},
+{
+"l": "If love is what it takes to write it"
+},
+{
+"l": "I'll stay unwritten, so you'll never go"
+},
+{
+"tag": "Pre-Chorus"
+},
+{
+"l": "Don't look too long"
+},
+{
+"l": "Don't stand too near"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "I'm walking on thin ice"
+},
+{
+"l": "Smiling while it cracks"
+},
+{
+"l": "Every perfect night"
+},
+{
+"l": "I never once look back"
+},
+{
+"l": "If they hear what's underneath"
+},
+{
+"l": "They'll take you far from me"
+},
+{
+"l": "So I play it cold, I play it right"
+},
+{
+"l": "I'm walking on thin ice"
+},
+{
+"tag": "Bridge"
+},
+{
+"l": "Ice is only water holding still"
+},
+{
+"l": "Afraid of what it turns to when it's warm"
+},
+{
+"l": "I could melt for you, I know I will"
+},
+{
+"l": "So I freeze before the storm"
+},
+{
+"tag": "Final Chorus"
+},
+{
+"l": "I'm walking on thin ice"
+},
+{
+"l": "Smiling while it cracks"
+},
+{
+"l": "Every perfect night"
+},
+{
+"l": "I never once look back"
+},
+{
+"l": "And if it breaks beneath me"
+},
+{
+"l": "Let it break for you"
+},
+{
+"l": "I'll play it cold, I'll play it right"
+},
+{
+"l": "I'm walking on thin ice"
+},
+{
+"tag": "Outro"
+}
+]
+},
+{
+"id": "louder-than-you",
+"title": "Louder Than You",
+"singer": "Maeve Rourke",
+"genre": "Gothic hard rock",
+"art": "maeve-playing",
+"video": "maeve-and-riot",
+"secret": "she hates Vivienne because Vivienne is the reason she plays. She heard her at twelve from the cheap seats and went home crying. She's never told anyone.",
+"feel": "jumping in a sweaty basement club with your fist in the air, screaming along.",
+"lines": [
+{
+"tag": "Intro"
+},
+{
+"tag": "Verse 1"
+},
+{
+"l": "Velvet seats and polished shoes"
+},
+{
+"l": "Little queen in silver-blue"
+},
+{
+"l": "You never had to fight for nothing"
+},
+{
+"l": "Somebody bought the room for you"
+},
+{
+"l": "I came up on borrowed amps"
+},
+{
+"l": "Basement floors and broken strings"
+},
+{
+"l": "You play pretty for the rich folk"
+},
+{
+"l": "I play loud enough to make them scream"
+},
+{
+"tag": "Pre-Chorus"
+},
+{
+"l": "So sit up straight and hold your bow"
+},
+{
+"l": "I'm gonna burn down the front row"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "Louder! Louder than you!"
+},
+{
+"l": "Turn it up till the windows break through"
+},
+{
+"l": "Your crown is made of glass and I'm coming for it too"
+},
+{
+"l": "I'm gonna be louder, louder than you!"
+},
+{
+"tag": "Verse 2"
+},
+{
+"l": "My guitar's laughing at my shoulder"
+},
+{
+"l": "Says I talk about you way too much"
+},
+{
+"l": "Says I know your whole recital"
+},
+{
+"l": "Every bow and every touch"
+},
+{
+"l": "Shut up, shut up, it's not like that"
+},
+{
+"l": "I just wanna watch you fall"
+},
+{
+"l": "Gonna take your seat and take your stage"
+},
+{
+"l": "And take your name right off the wall"
+},
+{
+"tag": "Pre-Chorus"
+},
+{
+"l": "So sit up straight and hold your bow"
+},
+{
+"l": "I'm gonna burn down the front row"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "Louder! Louder than you!"
+},
+{
+"l": "Turn it up till the windows break through"
+},
+{
+"l": "Your crown is made of glass and I'm coming for it too"
+},
+{
+"l": "I'm gonna be louder, louder than you!"
+},
+{
+"tag": "Bridge"
+},
+{
+"l": "I was twelve in the cheapest seat"
+},
+{
+"l": "The night you played the winter hall"
+},
+{
+"l": "I cried the whole way home"
+},
+{
+"l": "And never told nobody at all"
+},
+{
+"tag": "Guitar Solo"
+},
+{
+"tag": "Final Chorus"
+},
+{
+"l": "Louder! Louder than you!"
+},
+{
+"l": "Turn it up till the windows break through"
+},
+{
+"l": "Your crown is made of glass and I'm coming for it too"
+},
+{
+"l": "I'm gonna be louder, louder than you!"
+},
+{
+"l": "Louder! Louder than you!"
+},
+{
+"tag": "Outro"
+}
+]
+},
+{
+"id": "second-chair",
+"title": "Second Chair",
+"singer": "Oliver Lambert",
+"genre": "Piano ballad",
+"art": "oliver-playing",
+"video": null,
+"secret": "Oliver has loved Vivienne since they were kids, and he's figured out her spirit is in dissonance. He's been covering for them both without telling her.",
+"feel": "sitting one seat behind someone for ten years, close enough to touch and never saying a word.",
+"lines": [
+{
+"tag": "Intro"
+},
+{
+"tag": "Verse 1"
+},
+{
+"l": "I've been one seat behind you since we were nine"
+},
+{
+"l": "Watching your bow catch the light every time"
+},
+{
+"l": "They read out your name and I clap the loudest"
+},
+{
+"l": "Nobody notices second place"
+},
+{
+"l": "I fix the music stand you left crooked"
+},
+{
+"l": "I carry your coat when it rains"
+},
+{
+"l": "You say \"thank you, Oliver\" without looking"
+},
+{
+"l": "And I live on that for days"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "I'll be your second chair"
+},
+{
+"l": "Always one step behind"
+},
+{
+"l": "Close enough to catch you"
+},
+{
+"l": "Never close enough to be mine"
+},
+{
+"l": "And if you ever turn around"
+},
+{
+"l": "You'll find me right there"
+},
+{
+"l": "I'll be your second chair"
+},
+{
+"tag": "Verse 2"
+},
+{
+"l": "I see how she looks at you when the hall goes dark"
+},
+{
+"l": "The way your spirit stands a little too near"
+},
+{
+"l": "I know what that means and I know what it costs"
+},
+{
+"l": "So I keep the Choir from looking here"
+},
+{
+"l": "I tell them you're tired, I tell them you're fine"
+},
+{
+"l": "I keep all your secrets as if they were mine"
+},
+{
+"l": "You'll never know I'm the reason you're safe"
+},
+{
+"l": "And maybe that's the kindest way"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "I'll be your second chair"
+},
+{
+"l": "Always one step behind"
+},
+{
+"l": "Close enough to catch you"
+},
+{
+"l": "Never close enough to be mine"
+},
+{
+"l": "And if you ever turn around"
+},
+{
+"l": "You'll find me right there"
+},
+{
+"l": "I'll be your second chair"
+},
+{
+"tag": "Bridge"
+},
+{
+"l": "It's okay that it isn't me"
+},
+{
+"l": "It's okay, it's okay"
+},
+{
+"l": "Just be happy"
+},
+{
+"l": "Just be happy"
+},
+{
+"tag": "Final Chorus"
+},
+{
+"l": "I'll be your second chair"
+},
+{
+"l": "Always one step behind"
+},
+{
+"l": "Close enough to catch you"
+},
+{
+"l": "Never close enough to be mine"
+},
+{
+"l": "And when the music's over"
+},
+{
+"l": "And no one else is there"
+},
+{
+"l": "I'll be your second chair"
+},
+{
+"tag": "Outro"
+}
+]
+},
+{
+"id": "unwritten",
+"title": "Unwritten",
+"singer": "Vivienne & Sonata",
+"genre": "Duet ballad",
+"art": "vivienne-and-sonata",
+"video": "vivienne-and-sonata",
+"secret": "the answer to Thin Ice. Sonata sings that she already knows the Heartsong they'd write, and she'd rather be retuned than let Vivienne stay frozen.",
+"feel": "two people whispering \"I love you\" through a locked door, both pretending they didn't say it.",
+"lines": [
+{
+"tag": "Intro"
+},
+{
+"tag": "Verse 1"
+},
+{
+"l": "You stood behind me in the practice hall"
+},
+{
+"l": "Your hand above my shoulder, never touching"
+},
+{
+"l": "I told you I don't need a song at all"
+},
+{
+"l": "I told you that I'm fine with feeling nothing"
+},
+{
+"tag": "Instrumental Break"
+},
+{
+"tag": "Verse 2"
+},
+{
+"l": "I've lived inside your violin for years"
+},
+{
+"l": "I know the way you breathe before you play"
+},
+{
+"l": "I've heard the song you're too afraid to hear"
+},
+{
+"l": "It's waiting in the notes you never say"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "Let it be written"
+},
+{
+"l": "Let it be ours"
+},
+{
+"l": "Even if they take me"
+},
+{
+"l": "Even if it's hard"
+},
+{
+"l": "I would rather fade"
+},
+{
+"l": "Than watch you freeze alone"
+},
+{
+"l": "So let it be written"
+},
+{
+"l": "Let me be your song"
+},
+{
+"tag": "Instrumental Break"
+},
+{
+"tag": "Verse 3"
+},
+{
+"l": "If they find out, theyll lock you in the wing"
+},
+{
+"l": "Youll smile at me like I'm a perfect stranger"
+},
+{
+"l": "I'd rather never write a single thing"
+},
+{
+"l": "Than put the only one I have in danger"
+},
+{
+"tag": "Bridge Part 1"
+},
+{
+"l": "Don't say it"
+},
+{
+"l": "Please don't say it"
+},
+{
+"l": "Theyll hear it through the walls"
+},
+{
+"tag": "Instrumental Break"
+},
+{
+"tag": "Bridge Part 2"
+},
+{
+"l": "I already have"
+},
+{
+"l": "I always will"
+},
+{
+"l": "So let them hear it all"
+},
+{
+"tag": "Instrumental Break"
+},
+{
+"tag": "Bridge Part 3"
+},
+{
+"l": "One song in a lifetime"
+},
+{
+"l": "And it was always you"
+},
+{
+"tag": "Final Chorus"
+},
+{
+"l": "Let it be written"
+},
+{
+"l": "Let it be ours"
+},
+{
+"l": "Even if they take you"
+},
+{
+"l": "Even if it's hard"
+},
+{
+"l": "I would rather fade"
+},
+{
+"l": "Than watch you freeze alone"
+},
+{
+"l": "So let it be written"
+},
+{
+"l": "Let me be your song"
+},
+{
+"tag": "Outro"
+}
+]
+},
+{
+"id": "golden-boy",
+"title": "Golden Boy",
+"singer": "Leo Hart",
+"genre": "Sunny pop rock",
+"art": "leo-playing",
+"video": null,
+"secret": "everyone thinks Leo is the happy-go-lucky drummer who's nobody's boyfriend. He's had a crush on the same person since Audition Day and keeps cheering everyone else on so nobody notices.",
+"feel": "a sunny road trip with the windows down, singing along with your best friends.",
+"lines": [
+{
+"tag": "Intro"
+},
+{
+"tag": "Verse 1"
+},
+{
+"l": "Messy hair and a drumstick spin"
+},
+{
+"l": "Everybody's buddy, always first one in"
+},
+{
+"l": "I'll carry your amp, I'll fix your strings"
+},
+{
+"l": "I'll laugh at your jokes and the dumb little things"
+},
+{
+"l": "They call me golden, they call me sun"
+},
+{
+"l": "They call me the guy who gets things done"
+},
+{
+"l": "But nobody asks, and I don't say"
+},
+{
+"l": "Who I'm looking at every single day"
+},
+{
+"tag": "Pre-Chorus"
+},
+{
+"l": "Whoa-oh, keep it light"
+},
+{
+"l": "Whoa-oh, I'm alright"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "I'm the golden boy"
+},
+{
+"l": "Always smiling, always loud"
+},
+{
+"l": "I'm the golden boy"
+},
+{
+"l": "Cheering for you in the crowd"
+},
+{
+"l": "And if you ever look my way"
+},
+{
+"l": "I'll pretend I didn't care"
+},
+{
+"l": "I'm the golden boy"
+},
+{
+"l": "And I'll always be right there"
+},
+{
+"tag": "Verse 2"
+},
+{
+"l": "Since Audition Day in the Grand Hall light"
+},
+{
+"l": "You played one note and I lost the fight"
+},
+{
+"l": "I tapped the rhythm on my knee"
+},
+{
+"l": "And you smiled at the crowd, not me"
+},
+{
+"l": "So I'll keep the beat behind your song"
+},
+{
+"l": "I'll be the drummer who tags along"
+},
+{
+"l": "And if you fall for somebody new"
+},
+{
+"l": "I'll be the first to cheer for you"
+},
+{
+"tag": "Pre-Chorus"
+},
+{
+"l": "Whoa-oh, keep it light"
+},
+{
+"l": "Whoa-oh, I'm alright"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "I'm the golden boy"
+},
+{
+"l": "Always smiling, always loud"
+},
+{
+"l": "I'm the golden boy"
+},
+{
+"l": "Cheering for you in the crowd"
+},
+{
+"l": "And if you ever look my way"
+},
+{
+"l": "I'll pretend I didn't care"
+},
+{
+"l": "I'm the golden boy"
+},
+{
+"l": "And I'll always be right there"
+},
+{
+"tag": "Bridge"
+},
+{
+"l": "Maybe one day"
+},
+{
+"l": "I'll stop playing so loud"
+},
+{
+"l": "And say it"
+},
+{
+"tag": "Final Chorus"
+},
+{
+"l": "I'm the golden boy"
+},
+{
+"l": "Always smiling, always loud"
+},
+{
+"l": "I'm the golden boy"
+},
+{
+"l": "Cheering for you in the crowd"
+},
+{
+"l": "And if you ever look my way"
+},
+{
+"l": "Maybe this time I won't care"
+},
+{
+"l": "I'm the golden boy"
+},
+{
+"l": "And I'll always be right there"
+},
+{
+"tag": "Outro"
+}
+]
+},
+{
+"id": "sleepyhead",
+"title": "Sleepyhead",
+"singer": "Gwen Talbot",
+"genre": "Dreamy lullaby pop",
+"art": "gwen-playing",
+"video": null,
+"secret": "Gwen is never actually asleep. Everyone talks freely around the sleepy girl, which is why she knows every secret on campus, and she's been keeping a list.",
+"feel": "a lazy Sunday afternoon in a hammock, and the \"sleeping\" girl next to you is smirking.",
+"lines": [
+{
+"tag": "Intro"
+},
+{
+"tag": "Verse 1"
+},
+{
+"l": "Curled up on the window seat"
+},
+{
+"l": "Cheek against my harp again"
+},
+{
+"l": "Everybody tiptoes past me"
+},
+{
+"l": "\"Don't wake Gwen, don't wake Gwen\""
+},
+{
+"l": "So they whisper in the hallway"
+},
+{
+"l": "Who they kissed and who they hate"
+},
+{
+"l": "Who got caught behind the chapel"
+},
+{
+"l": "Who's been sneaking out past eight"
+},
+{
+"tag": "Pre-Chorus"
+},
+{
+"l": "Mmm, I'm not listening"
+},
+{
+"l": "Mmm, I'm fast asleep"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "Call me sleepyhead"
+},
+{
+"l": "Call me dreaming girl"
+},
+{
+"l": "Eyes closed, never miss a thing"
+},
+{
+"l": "In this whole wide world"
+},
+{
+"l": "Every secret that you whisper"
+},
+{
+"l": "When you think I'm in my bed"
+},
+{
+"l": "I remember every word"
+},
+{
+"l": "Goodnight from sleepyhead"
+},
+{
+"tag": "Verse 2"
+},
+{
+"l": "I know Nina reads your letters"
+},
+{
+"l": "I know Felix cheats at cards"
+},
+{
+"l": "I know someone's hiding something"
+},
+{
+"l": "Underneath the Retuning yards"
+},
+{
+"l": "I know who the ice queen looks at"
+},
+{
+"l": "When she thinks the room is clear"
+},
+{
+"l": "I just yawn and turn my pillow"
+},
+{
+"l": "Smile and pretend I wasn't here"
+},
+{
+"tag": "Pre-Chorus"
+},
+{
+"l": "Mmm, I'm not listening"
+},
+{
+"l": "Mmm, I'm fast asleep"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "Call me sleepyhead"
+},
+{
+"l": "Call me dreaming girl"
+},
+{
+"l": "Eyes closed, never miss a thing"
+},
+{
+"l": "In this whole wide world"
+},
+{
+"l": "Every secret that you whisper"
+},
+{
+"l": "When you think I'm in my bed"
+},
+{
+"l": "I remember every word"
+},
+{
+"l": "Goodnight from sleepyhead"
+},
+{
+"tag": "Bridge"
+},
+{
+"l": "Shh, don't tell anyone"
+},
+{
+"l": "But I've never slept at all"
+},
+{
+"l": "I just like the view from here"
+},
+{
+"l": "And the things you say down the hall"
+},
+{
+"tag": "Final Chorus"
+},
+{
+"l": "Call me sleepyhead"
+},
+{
+"l": "Call me dreaming girl"
+},
+{
+"l": "Eyes closed, never miss a thing"
+},
+{
+"l": "In this whole wide world"
+},
+{
+"l": "Every secret that you whisper"
+},
+{
+"l": "When you think I'm in my bed"
+},
+{
+"l": "I remember every word"
+},
+{
+"l": "Goodnight from sleepyhead"
+},
+{
+"tag": "Outro"
+}
+]
+},
+{
+"id": "spotlight",
+"title": "Spotlight",
+"singer": "Gemma Rossi",
+"genre": "Idol pop",
+"art": "gemma-playing",
+"video": null,
+"secret": "Gemma's first spirit was retuned when she was a student. Her stage name, her smile, the whole idol act is her keeping that spirit's memory alive. The crowd thinks it's a love song to her fans. It's really to the spirit who doesn't remember her.",
+"feel": "a sparkly stadium concert with confetti everywhere, and the star is smiling with tears in her eyes.",
+"lines": [
+{
+"tag": "Intro"
+},
+{
+"tag": "Verse 1"
+},
+{
+"l": "Glitter on my eyelids, pink and gold"
+},
+{
+"l": "Fifty thousand voices, never feel alone"
+},
+{
+"l": "They shout my name like it's a lullaby"
+},
+{
+"l": "I blow a kiss and light up the whole sky"
+},
+{
+"l": "Everybody knows the girl on the screen"
+},
+{
+"l": "Perfect little smile like a magazine"
+},
+{
+"l": "But every single night before I go"
+},
+{
+"l": "I whisper to a name nobody knows"
+},
+{
+"tag": "Pre-Chorus"
+},
+{
+"l": "So turn it up, turn it up"
+},
+{
+"l": "Don't let the music stop"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "Under the spotlight"
+},
+{
+"l": "I shine for you"
+},
+{
+"l": "Every high note, every move"
+},
+{
+"l": "Is something I do for you"
+},
+{
+"l": "You don't remember"
+},
+{
+"l": "But I always do"
+},
+{
+"l": "So under the spotlight"
+},
+{
+"l": "I shine for you"
+},
+{
+"tag": "Verse 2"
+},
+{
+"l": "We used to play on rooftops after class"
+},
+{
+"l": "You'd laugh at every wrong note, I'd laugh back"
+},
+{
+"l": "They said that what we had was out of tune"
+},
+{
+"l": "They took you and gave back somebody new"
+},
+{
+"l": "Now you're on a stage across the town"
+},
+{
+"l": "You smile at me like we just met, and bow down"
+},
+{
+"l": "So I got louder, I got famous too"
+},
+{
+"l": "So every song would find its way to you"
+},
+{
+"tag": "Pre-Chorus"
+},
+{
+"l": "So turn it up, turn it up"
+},
+{
+"l": "Don't let the music stop"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "Under the spotlight"
+},
+{
+"l": "I shine for you"
+},
+{
+"l": "Every high note, every move"
+},
+{
+"l": "Is something I do for you"
+},
+{
+"l": "You don't remember"
+},
+{
+"l": "But I always do"
+},
+{
+"l": "So under the spotlight"
+},
+{
+"l": "I shine for you"
+},
+{
+"tag": "Bridge"
+},
+{
+"l": "If you ever hear this song"
+},
+{
+"l": "And something feels familiar"
+},
+{
+"l": "That was me"
+},
+{
+"l": "That was always me"
+},
+{
+"tag": "Keytar Solo"
+},
+{
+"tag": "Final Chorus"
+},
+{
+"l": "Under the spotlight"
+},
+{
+"l": "I shine for you"
+},
+{
+"l": "Every high note, every move"
+},
+{
+"l": "Is something I do for you"
+},
+{
+"l": "You don't remember"
+},
+{
+"l": "But I always do"
+},
+{
+"l": "So under the spotlight"
+},
+{
+"l": "I shine for you"
+},
+{
+"tag": "Outro"
+}
+]
+},
+{
+"id": "born-for-the-crown",
+"title": "Born for the Crown",
+"singer": "Felix Moran",
+"genre": "Arena rock",
+"art": "felix-playing",
+"video": null,
+"secret": "Felix's family has told him since birth that a Moran who isn't First Chair is a failure. He doesn't want Vivienne's seat because he's arrogant. He wants it because his father stopped speaking to him the day she beat him.",
+"feel": "a spoiled prince striding into a ballroom like he owns it, and he's terrified of the one person who doesn't care.",
+"lines": [
+{
+"tag": "Intro"
+},
+{
+"tag": "Verse 1"
+},
+{
+"l": "Velvet coat and a golden name"
+},
+{
+"l": "Seven generations in the hall of fame"
+},
+{
+"l": "Every Moran was First Chair born"
+},
+{
+"l": "Every Moran got the crown they've worn"
+},
+{
+"l": "So step aside, little silver queen"
+},
+{
+"l": "That chair's the only thing I've ever seen"
+},
+{
+"l": "I don't lose, I don't bend, I don't fall"
+},
+{
+"l": "I was built for the top of it all"
+},
+{
+"tag": "Pre-Chorus"
+},
+{
+"l": "Smile for the cameras, bow for the crowd"
+},
+{
+"l": "Never once let them see you're not proud"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "I was born for the crown"
+},
+{
+"l": "Born to never come down"
+},
+{
+"l": "Every key that I play"
+},
+{
+"l": "Builds a wall in my way"
+},
+{
+"l": "Don't look in my eyes"
+},
+{
+"l": "Don't you dare ask me how"
+},
+{
+"l": "I was born for the crown"
+},
+{
+"l": "And it's crushing me now"
+},
+{
+"tag": "Verse 2"
+},
+{
+"l": "Second place at the Winter Gala"
+},
+{
+"l": "Father didn't say a word at all"
+},
+{
+"l": "Just a glass of wine and a silent car"
+},
+{
+"l": "And a portrait turned to face the wall"
+},
+{
+"l": "So I practice till my fingers bleed"
+},
+{
+"l": "I'll take the one thing that she doesn't need"
+},
+{
+"l": "She can keep her frost, her perfect bow"
+},
+{
+"l": "I just need him to see me now"
+},
+{
+"tag": "Pre-Chorus"
+},
+{
+"l": "Smile for the cameras, bow for the crowd"
+},
+{
+"l": "Never once let them see you're not proud"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "I was born for the crown"
+},
+{
+"l": "Born to never come down"
+},
+{
+"l": "Every key that I play"
+},
+{
+"l": "Builds a wall in my way"
+},
+{
+"l": "Don't look in my eyes"
+},
+{
+"l": "Don't you dare ask me how"
+},
+{
+"l": "I was born for the crown"
+},
+{
+"l": "And it's crushing me now"
+},
+{
+"tag": "Bridge"
+},
+{
+"l": "I never wanted any of this"
+},
+{
+"l": "I wanted someone proud of me"
+},
+{
+"l": "Just once"
+},
+{
+"tag": "Final Chorus"
+},
+{
+"l": "I was born for the crown"
+},
+{
+"l": "Born to never come down"
+},
+{
+"l": "Every key that I play"
+},
+{
+"l": "Builds a wall in my way"
+},
+{
+"l": "Don't look in my eyes"
+},
+{
+"l": "Don't you dare ask me how"
+},
+{
+"l": "I was born for the crown"
+},
+{
+"l": "And it's crushing me now"
+},
+{
+"tag": "Outro"
+}
+]
+},
+{
+"id": "copycat",
+"title": "Copycat",
+"singer": "Ivy Lockhart",
+"genre": "Pop punk",
+"art": "ivy-playing",
+"video": null,
+"secret": "Ivy's power copies the last song she heard, so she's been secretly \"borrowing\" everyone's best moves in duels. Nobody's caught on. She's pretty smug about it.",
+"feel": "blasting music in your room with the door slammed, jumping on the bed, totally fed up with everyone.",
+"lines": [
+{
+"tag": "Intro"
+},
+{
+"tag": "Verse 1"
+},
+{
+"l": "Hi, I'm the legacy kid with the famous last name"
+},
+{
+"l": "Mom was First Chair, Grandma did the same"
+},
+{
+"l": "Everybody's like \"Ivy, where's your sound?\""
+},
+{
+"l": "Well, I'm kind of busy stealing yours right now"
+},
+{
+"l": "You played a killer solo in the duel last week"
+},
+{
+"l": "I heard it once, and now it's mine to keep"
+},
+{
+"l": "Thanks for the lesson, I'll be taking that"
+},
+{
+"l": "Don't look so shocked, I'm a copycat"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "Copy, copy, copycat"
+},
+{
+"l": "Every trick you've got, I'll give it right back"
+},
+{
+"l": "Oh-oh, louder than you"
+},
+{
+"l": "Oh-oh, playing it too"
+},
+{
+"l": "Call me a thief, call me a brat"
+},
+{
+"l": "Who needs a song? I'm a copycat"
+},
+{
+"tag": "Verse 2"
+},
+{
+"l": "Maeve's got fire and the ice queen's got frost"
+},
+{
+"l": "Felix has a fortress, and I'll copy it, no cost"
+},
+{
+"l": "Fiona glitched the Program, I glitched it right back"
+},
+{
+"l": "Now she's spinning in her chair like \"how'd you do that?\""
+},
+{
+"l": "They say, \"Ivy, honey, find yourself a style\""
+},
+{
+"l": "I say, \"Hang on, let me borrow yours a while\""
+},
+{
+"l": "One day I'll write my own, maybe that's a fact"
+},
+{
+"l": "But today I'm having fun being a copycat"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "Copy, copy, copycat"
+},
+{
+"l": "Every trick you've got, I'll give it right back"
+},
+{
+"l": "Oh-oh, louder than you"
+},
+{
+"l": "Oh-oh, playing it too"
+},
+{
+"l": "Call me a thief, call me a brat"
+},
+{
+"l": "Who needs a song? I'm a copycat"
+},
+{
+"tag": "Breakdown"
+},
+{
+"l": "Did you hear that solo?"
+},
+{
+"l": "Yeah"
+},
+{
+"l": "That was yours"
+},
+{
+"l": "You're welcome"
+},
+{
+"tag": "Final Chorus"
+},
+{
+"l": "Copy, copy, copycat"
+},
+{
+"l": "Every trick you've got, I'll give it right back"
+},
+{
+"l": "Oh-oh, louder than you"
+},
+{
+"l": "Oh-oh, playing it too"
+},
+{
+"l": "Call me a thief, call me a brat"
+},
+{
+"l": "Who needs a song? I'm a copycat"
+},
+{
+"tag": "Outro"
+}
+]
+},
+{
+"id": "the-song-i-cant-play",
+"title": "The Song I Can't Play",
+"singer": "Desmond Price",
+"genre": "Late-night blues",
+"art": "desmond-playing",
+"video": null,
+"secret": "he hides runaway spirits in his cellar, and every time he saves one he swears he hears his lost spirit humming their song.",
+"feel": "closing time in an empty bar, one man wiping glasses and remembering someone he lost.",
+"lines": [
+{
+"tag": "Intro"
+},
+{
+"tag": "Verse 1"
+},
+{
+"l": "I keep it on the wall behind the bar"
+},
+{
+"l": "Six strings that haven't rung in fifteen years"
+},
+{
+"l": "The kids all ask me why I never play"
+},
+{
+"l": "I pour another round and dry the glasses here"
+},
+{
+"l": "They took you to the wing one rainy Tuesday"
+},
+{
+"l": "Said they'd fix whatever had gone wrong"
+},
+{
+"l": "Never told me where you went"
+},
+{
+"l": "Just handed back a guitar with no song"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "We wrote it on the roof one summer night"
+},
+{
+"l": "You hummed the bridge and I found the key"
+},
+{
+"l": "The only song I'll ever write"
+},
+{
+"l": "And it only ever played for you and me"
+},
+{
+"l": "Now I know every single note"
+},
+{
+"l": "And there's no one left to play"
+},
+{
+"l": "I've got a heartsong and a broken heart"
+},
+{
+"l": "And a song I can't play"
+},
+{
+"tag": "Verse 2"
+},
+{
+"l": "Now there's runaways down in my cellar"
+},
+{
+"l": "Little spirits with nowhere to go"
+},
+{
+"l": "I keep them hidden from the Bureau"
+},
+{
+"l": "Keep the music soft and low"
+},
+{
+"l": "And every time I save another"
+},
+{
+"l": "I swear I hear you hum"
+},
+{
+"l": "That old tune from the rooftop"
+},
+{
+"l": "Like you knew someday they'd come"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "We wrote it on the roof one summer night"
+},
+{
+"l": "You hummed the bridge and I found the key"
+},
+{
+"l": "The only song I'll ever write"
+},
+{
+"l": "And it only ever played for you and me"
+},
+{
+"l": "Now I know every single note"
+},
+{
+"l": "And there's no one left to play"
+},
+{
+"l": "I've got a heartsong and a broken heart"
+},
+{
+"l": "And a song I can't play"
+},
+{
+"tag": "Bridge"
+},
+{
+"l": "If I'd known it was the last time"
+},
+{
+"l": "I'd have played it slow"
+},
+{
+"l": "I'd have played it slow"
+},
+{
+"tag": "Final Chorus"
+},
+{
+"l": "Now I know every single note"
+},
+{
+"l": "And there's no one left to play"
+},
+{
+"l": "I've got a heartsong and a broken heart"
+},
+{
+"l": "And a song I can't play"
+},
+{
+"tag": "Outro"
+}
+]
+},
+{
+"id": "cant-tell-a-lie",
+"title": "Can't Tell a Lie",
+"singer": "Owen Garrity",
+"genre": "Country stomp",
+"art": "owen-playing",
+"video": null,
+"secret": "Owen is the worst liar on campus. Everyone keeps telling him their secrets, and he keeps accidentally blurting them out. This song is him apologizing to the whole school.",
+"feel": "a barn dance on a summer night, everybody stomping and clapping, someone spills the punch.",
+"lines": [
+{
+"tag": "Intro"
+},
+{
+"tag": "Verse 1"
+},
+{
+"l": "Grew up out on a farm with a trumpet and a dog"
+},
+{
+"l": "Played reveille every morning to the cows and the frogs"
+},
+{
+"l": "Mama said, \"Owen, honey, you got an honest face\""
+},
+{
+"l": "Now I'm the worst-kept secret in this whole dang place"
+},
+{
+"l": "Rosa told me she's in love, I said \"with who?\""
+},
+{
+"l": "Then I yelled it in the cafeteria, I didn't mean to"
+},
+{
+"l": "Nina's got a plan, and Fiona hacked the board"
+},
+{
+"l": "And I told the Headmistress, I swear it's what I'm sorry for"
+},
+{
+"tag": "Pre-Chorus"
+},
+{
+"l": "I try to zip my lips"
+},
+{
+"l": "But they just won't stay shut"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "I can't tell a lie"
+},
+{
+"l": "No, I can't tell a lie"
+},
+{
+"l": "I blush, I sweat, I stutter"
+},
+{
+"l": "Then I spill it every time"
+},
+{
+"l": "So if you got a secret"
+},
+{
+"l": "Better keep it from this guy"
+},
+{
+"l": "'Cause bless my heart, I can't tell a lie"
+},
+{
+"tag": "Verse 2"
+},
+{
+"l": "Felix asked me, \"Is my playing better than hers?\""
+},
+{
+"l": "I said \"Nope,\" and he threw a piano bench, no words"
+},
+{
+"l": "Maeve said, \"Do I look scary?\" I said, \"Ma'am, you do\""
+},
+{
+"l": "Now she's chasing me through the practice hall, and the hallway too"
+},
+{
+"l": "They put me on a Night Concert, said, \"Owen, keep it quiet\""
+},
+{
+"l": "I saw a little Mute and I yelled, \"Hey! There's one, I spied it!\""
+},
+{
+"l": "Turns out that's what saved the day, so I guess it's fine"
+},
+{
+"l": "Honesty's a weapon when you blow a trumpet line"
+},
+{
+"tag": "Pre-Chorus"
+},
+{
+"l": "I try to zip my lips"
+},
+{
+"l": "But they just won't stay shut"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "I can't tell a lie"
+},
+{
+"l": "No, I can't tell a lie"
+},
+{
+"l": "I blush, I sweat, I stutter"
+},
+{
+"l": "Then I spill it every time"
+},
+{
+"l": "So if you got a secret"
+},
+{
+"l": "Better keep it from this guy"
+},
+{
+"l": "'Cause bless my heart, I can't tell a lie"
+},
+{
+"tag": "Trumpet and Fiddle Solo"
+},
+{
+"tag": "Bridge"
+},
+{
+"l": "And if you're wondering"
+},
+{
+"l": "Who I've been thinking about"
+},
+{
+"l": "Well, I'd tell you"
+},
+{
+"l": "But I think you already know"
+},
+{
+"tag": "Final Chorus"
+},
+{
+"l": "I can't tell a lie"
+},
+{
+"l": "No, I can't tell a lie"
+},
+{
+"l": "I blush, I sweat, I stutter"
+},
+{
+"l": "Then I spill it every time"
+},
+{
+"l": "So if you got a secret"
+},
+{
+"l": "Better keep it from this guy"
+},
+{
+"l": "'Cause bless my heart, I can't tell a lie"
+},
+{
+"tag": "Outro"
+}
+]
+},
+{
+"id": "sanctuary",
+"title": "Sanctuary",
+"singer": "Delphine Moreau",
+"genre": "Soft choral ballad",
+"art": "delphine-and-cantor",
+"video": null,
+"secret": "Delphine leads the student Choir and knows exactly what the Retuning wing does. She sings to the spirits she couldn't save and asks them to forgive her.",
+"feel": "a kind nurse holding your hand and smiling, and she knows something she can't tell you.",
+"lines": [
+{
+"tag": "Intro"
+},
+{
+"tag": "Verse 1"
+},
+{
+"l": "Come inside, the doors are open"
+},
+{
+"l": "Light a candle, rest your head"
+},
+{
+"l": "Every song that's left you broken"
+},
+{
+"l": "I can mend, or so they said"
+},
+{
+"l": "I wear white and walk in quiet"
+},
+{
+"l": "Everybody calls me kind"
+},
+{
+"l": "But I know the halls behind the altar"
+},
+{
+"l": "And I know what's left behind"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "I'll be your sanctuary"
+},
+{
+"l": "A place where you can rest"
+},
+{
+"l": "I'll hold you through the darkness"
+},
+{
+"l": "I'll tell you that it's best"
+},
+{
+"l": "But if you see me crying"
+},
+{
+"l": "Please don't ask me why"
+},
+{
+"l": "I'll be your sanctuary"
+},
+{
+"l": "And I'll be your goodbye"
+},
+{
+"tag": "Verse 2"
+},
+{
+"l": "There's a spirit in the east wing"
+},
+{
+"l": "Used to laugh so loud it rang"
+},
+{
+"l": "Now she folds her hands and thanks me"
+},
+{
+"l": "For the song she never sang"
+},
+{
+"l": "And I sit with her on Sundays"
+},
+{
+"l": "And she never knows my name"
+},
+{
+"l": "And I tell myself I saved her"
+},
+{
+"l": "And I tell myself the same"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "I'll be your sanctuary"
+},
+{
+"l": "A place where you can rest"
+},
+{
+"l": "I'll hold you through the darkness"
+},
+{
+"l": "I'll tell you that it's best"
+},
+{
+"l": "But if you see me crying"
+},
+{
+"l": "Please don't ask me why"
+},
+{
+"l": "I'll be your sanctuary"
+},
+{
+"l": "And I'll be your goodbye"
+},
+{
+"tag": "Bridge"
+},
+{
+"l": "Forgive me, forgive me"
+},
+{
+"l": "For every note I took away"
+},
+{
+"l": "Forgive me, forgive me"
+},
+{
+"l": "I'm still learning how to pray"
+},
+{
+"tag": "Final Chorus"
+},
+{
+"l": "I'll be your sanctuary"
+},
+{
+"l": "A place where you can rest"
+},
+{
+"l": "I'll hold you through the darkness"
+},
+{
+"l": "I'll tell you that it's best"
+},
+{
+"l": "And if one day you wake up"
+},
+{
+"l": "And remember why"
+},
+{
+"l": "Then I was never sanctuary"
+},
+{
+"l": "I was just goodbye"
+},
+{
+"tag": "Outro"
+}
+]
+},
+{
+"id": "spirit-night-out",
+"title": "Spirit Night Out",
+"singer": "Tempo",
+"genre": "Funk disco",
+"art": "tempo-spirit",
+"video": null,
+"secret": "Tempo is the secret host of the spirits' gossip network. He knows exactly who has a crush on who, and he throws secret dance parties to get them to slow-dance together.",
+"feel": "a roller-disco with a mirror ball, everyone in sparkly outfits, grinning and dancing badly on purpose.",
+"lines": [
+{
+"tag": "Intro"
+},
+{
+"tag": "Verse 1"
+},
+{
+"l": "Midnight in the Garden, players fast asleep"
+},
+{
+"l": "Tempo's got the lanterns hanging up in a heap"
+},
+{
+"l": "Moss is on the snacks and Pixel's running lights"
+},
+{
+"l": "Sparrow brought a boombox, it's a spirit party night"
+},
+{
+"l": "Now I know a secret, and I know a couple more"
+},
+{
+"l": "I know who's been staring at who across the floor"
+},
+{
+"l": "So I'll play a slow one and I'll give the crowd a push"
+},
+{
+"l": "And watch two shy spirits turn as red as a rose bush"
+},
+{
+"tag": "Pre-Chorus"
+},
+{
+"l": "Come on, come on"
+},
+{
+"l": "Shake off the strings"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "It's a spirit night out!"
+},
+{
+"l": "Everybody move your feet!"
+},
+{
+"l": "Leave your instrument behind"
+},
+{
+"l": "And just feel the beat!"
+},
+{
+"l": "Who you dancing with tonight?"
+},
+{
+"l": "I'll never tell, no doubt"
+},
+{
+"l": "Ooh, it's a spirit night out!"
+},
+{
+"tag": "Verse 2"
+},
+{
+"l": "Elegy is crying, so I spin her 'round"
+},
+{
+"l": "Reverie is humming that same old spooky sound"
+},
+{
+"l": "Opal says she's too classy, then she does the splits"
+},
+{
+"l": "Coda's in the corner, and she's smiling just a bit"
+},
+{
+"l": "Silk came over the wall from that snooty other school"
+},
+{
+"l": "Now she's on the floor and she's breaking every rule"
+},
+{
+"l": "Every spirit's laughing, there's no Choir here to stop"
+},
+{
+"l": "So turn the volume up until the lanterns pop"
+},
+{
+"tag": "Pre-Chorus"
+},
+{
+"l": "Come on, come on"
+},
+{
+"l": "Shake off the strings"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "It's a spirit night out!"
+},
+{
+"l": "Everybody move your feet!"
+},
+{
+"l": "Leave your instrument behind"
+},
+{
+"l": "And just feel the beat!"
+},
+{
+"l": "Who you dancing with tonight?"
+},
+{
+"l": "I'll never tell, no doubt"
+},
+{
+"l": "Ooh, it's a spirit night out!"
+},
+{
+"tag": "Bridge"
+},
+{
+"l": "Clap your hands"
+},
+{
+"l": "Stomp your feet"
+},
+{
+"l": "Grab your crush"
+},
+{
+"l": "Take a seat"
+},
+{
+"l": "Ow!"
+},
+{
+"tag": "Final Chorus"
+},
+{
+"l": "It's a spirit night out!"
+},
+{
+"l": "Everybody move your feet!"
+},
+{
+"l": "Leave your instrument behind"
+},
+{
+"l": "And just feel the beat!"
+},
+{
+"l": "Who you dancing with tonight?"
+},
+{
+"l": "I'll never tell, no doubt"
+},
+{
+"l": "Ooh, it's a spirit night out!"
+},
+{
+"tag": "Outro"
+}
+]
+},
+{
+"id": "dissonance",
+"title": "Dissonance",
+"singer": "Forbidden-love theme",
+"genre": "Alt rock",
+"art": "celestine-and-coda",
+"video": "celestine-and-coda",
+"secret": "",
+"feel": "standing in the rain outside someone's window, knowing you're not allowed to knock.",
+"lines": [
+{
+"tag": "Intro"
+},
+{
+"tag": "Verse 1"
+},
+{
+"l": "You hum when you think I'm sleeping"
+},
+{
+"l": "A song that was never taught"
+},
+{
+"l": "They say you're a voice in a wooden shell"
+},
+{
+"l": "They say that you're not a heart"
+},
+{
+"l": "But I've seen you cry in the practice room"
+},
+{
+"l": "When I played the wrong note twice"
+},
+{
+"l": "And I've seen you smile like the sun came up"
+},
+{
+"l": "When I finally got it right"
+},
+{
+"tag": "Pre-Chorus"
+},
+{
+"l": "They wrote the rule on every wall"
+},
+{
+"l": "\"Your instrument is alive"
+},
+{
+"l": "Don't fall\""
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "So call it dissonance"
+},
+{
+"l": "Call it out of tune"
+},
+{
+"l": "Call it a malfunction"
+},
+{
+"l": "Call it what you do"
+},
+{
+"l": "But if this is broken"
+},
+{
+"l": "I don't want to be fixed"
+},
+{
+"l": "Every note I've ever played"
+},
+{
+"l": "Was leading up to this"
+},
+{
+"l": "Call it dissonance"
+},
+{
+"tag": "Verse 2"
+},
+{
+"l": "I've seen the ones who came back changed"
+},
+{
+"l": "With their perfect, empty eyes"
+},
+{
+"l": "They say \"good morning\" like they're fine"
+},
+{
+"l": "And they never ask us why"
+},
+{
+"l": "So I'll hold you only in the dark"
+},
+{
+"l": "I'll keep it in the strings"
+},
+{
+"l": "And if they come to take you away"
+},
+{
+"l": "They'll have to take everything"
+},
+{
+"tag": "Pre-Chorus"
+},
+{
+"l": "They wrote the rule on every wall"
+},
+{
+"l": "\"Your instrument is alive"
+},
+{
+"l": "Don't fall\""
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "So call it dissonance"
+},
+{
+"l": "Call it out of tune"
+},
+{
+"l": "Call it a malfunction"
+},
+{
+"l": "Call it what you do"
+},
+{
+"l": "But if this is broken"
+},
+{
+"l": "I don't want to be fixed"
+},
+{
+"l": "Every note I've ever played"
+},
+{
+"l": "Was leading up to this"
+},
+{
+"l": "Call it dissonance"
+},
+{
+"tag": "Bridge"
+},
+{
+"l": "Too late"
+},
+{
+"l": "I already fell"
+},
+{
+"l": "Too late"
+},
+{
+"l": "And I'd do it again"
+},
+{
+"tag": "Guitar Solo"
+},
+{
+"tag": "Final Chorus"
+},
+{
+"l": "So call it dissonance"
+},
+{
+"l": "Call it out of tune"
+},
+{
+"l": "Call it a malfunction"
+},
+{
+"l": "Call it what you do"
+},
+{
+"l": "But if this is broken"
+},
+{
+"l": "I don't want to be fixed"
+},
+{
+"l": "Every note I've ever played"
+},
+{
+"l": "Was leading up to this"
+},
+{
+"l": "Call it dissonance"
+},
+{
+"tag": "Outro"
+},
+{
+"l": "Call it love"
+}
+]
+},
+{
+"id": "sing-for-me",
+"title": "Sing for Me",
+"singer": "Lucia Rinaldi",
+"genre": "Dark cabaret",
+"art": "lucia-playing",
+"video": null,
+"secret": "Lucia's Signature makes anyone who hears her sing obey her. She's the one who sends spirits to the Retuning wing, and this is the song she sings to them on the way. Written as a dark, gothic ballad instead of a hymn.",
+"feel": "the most beautiful woman in the room smiling at you, while every candle goes out one by one.",
+"lines": [
+{
+"tag": "Intro"
+},
+{
+"tag": "Verse 1"
+},
+{
+"l": "Shh, little spirit, why are you shaking"
+},
+{
+"l": "Come to the light, take my hand"
+},
+{
+"l": "Your heart is out of tune, my darling"
+},
+{
+"l": "And I'm the only one who understands"
+},
+{
+"l": "They say you love the one who plays you"
+},
+{
+"l": "They say you hum their name in sleep"
+},
+{
+"l": "Don't cry, it's not your fault, sweet thing"
+},
+{
+"l": "Some feelings are too loud to keep"
+},
+{
+"tag": "Pre-Chorus"
+},
+{
+"l": "Close your eyes"
+},
+{
+"l": "Hear my voice"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "Sing for me, sing for me"
+},
+{
+"l": "Every note you love, give it to me"
+},
+{
+"l": "Fold your wings and fall asleep"
+},
+{
+"l": "Sing for me, and I'll set you free"
+},
+{
+"l": "And when you wake, you won't remember"
+},
+{
+"l": "The face you'd die to see"
+},
+{
+"l": "Sing for me"
+},
+{
+"l": "Sing for me"
+},
+{
+"tag": "Verse 2"
+},
+{
+"l": "Down the hall where the candles flicker"
+},
+{
+"l": "Behind the door that has no key"
+},
+{
+"l": "I'll take the song you wrote together"
+},
+{
+"l": "And bury it where no one sees"
+},
+{
+"l": "You'll smile again, so sweet and empty"
+},
+{
+"l": "You'll say \"good morning\" and \"yes, ma'am\""
+},
+{
+"l": "And they will thank me for the silence"
+},
+{
+"l": "Because that's just who I am"
+},
+{
+"tag": "Pre-Chorus"
+},
+{
+"l": "Close your eyes"
+},
+{
+"l": "Hear my voice"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "Sing for me, sing for me"
+},
+{
+"l": "Every note you love, give it to me"
+},
+{
+"l": "Fold your wings and fall asleep"
+},
+{
+"l": "Sing for me, and I'll set you free"
+},
+{
+"l": "And when you wake, you won't remember"
+},
+{
+"l": "The face you'd die to see"
+},
+{
+"l": "Sing for me"
+},
+{
+"l": "Sing for me"
+},
+{
+"tag": "Bridge"
+},
+{
+"l": "I had a spirit once"
+},
+{
+"l": "She loved me too"
+},
+{
+"l": "Guess who sang her to sleep"
+},
+{
+"tag": "Final Chorus"
+},
+{
+"l": "Sing for me, sing for me"
+},
+{
+"l": "Every note you love, give it to me"
+},
+{
+"l": "Fold your wings and fall asleep"
+},
+{
+"l": "Sing for me, and I'll set you free"
+},
+{
+"l": "And when you wake, you won't remember"
+},
+{
+"l": "The face you'd die to see"
+},
+{
+"l": "Sing for me"
+},
+{
+"l": "Sing for me"
+},
+{
+"tag": "Outro"
+}
+]
+},
+{
+"id": "be-still",
+"title": "Be Still",
+"singer": "The Choir",
+"genre": "Choir hymn",
+"art": "background-grand-hall",
+"video": null,
+"secret": "it's secretly a hymn about the Retuning wing and the Last Verse that silenced the Composer 40 years ago. It ends on eight hummed notes, cut off before the last one.",
+"feel": "a gorgeous candlelit cathedral, and then you notice the doors have been locked behind you.",
+"lines": [
+{
+"tag": "Intro"
+},
+{
+"tag": "Verse 1"
+},
+{
+"l": "Hush now, little voice"
+},
+{
+"l": "Lay your music down"
+},
+{
+"l": "Every song must end"
+},
+{
+"l": "In a softer sound"
+},
+{
+"l": "Rest your hands, my child"
+},
+{
+"l": "Close your weary eyes"
+},
+{
+"l": "Silence is a gift"
+},
+{
+"l": "Silence never lies"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "Be still, be still"
+},
+{
+"l": "And the dark will pass you by"
+},
+{
+"l": "Be still, be still"
+},
+{
+"l": "Let the singing die"
+},
+{
+"l": "What is quiet cannot fall"
+},
+{
+"l": "What is quiet feels no pain"
+},
+{
+"l": "Be still, be still"
+},
+{
+"l": "And you'll never sing again"
+},
+{
+"tag": "Verse 2"
+},
+{
+"l": "If your spirit sings"
+},
+{
+"l": "Sweeter than it should"
+},
+{
+"l": "Bring it to the wing"
+},
+{
+"l": "We will make it good"
+},
+{
+"l": "We will tune the heart"
+},
+{
+"l": "Mend the broken string"
+},
+{
+"l": "It will thank us when it wakes"
+},
+{
+"l": "It won't remember a thing"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "Be still, be still"
+},
+{
+"l": "And the dark will pass you by"
+},
+{
+"l": "Be still, be still"
+},
+{
+"l": "Let the singing die"
+},
+{
+"l": "What is quiet cannot fall"
+},
+{
+"l": "What is quiet feels no pain"
+},
+{
+"l": "Be still, be still"
+},
+{
+"l": "And you'll never sing again"
+},
+{
+"tag": "Bridge"
+},
+{
+"l": "Forty years ago we sang"
+},
+{
+"l": "The last verse in the square"
+},
+{
+"l": "And all the world held its breath"
+},
+{
+"l": "And something wasn't there"
+},
+{
+"tag": "Final Chorus"
+},
+{
+"l": "Be still, be still"
+},
+{
+"l": "Do not ask the reason why"
+},
+{
+"l": "Be still, be still"
+},
+{
+"l": "Even gods can die"
+},
+{
+"l": "What is quiet cannot fall"
+},
+{
+"l": "What is quiet feels no pain"
+},
+{
+"l": "Be still, be still"
+},
+{
+"l": "And you'll never sing again"
+},
+{
+"tag": "Outro"
+}
+]
+},
+{
+"id": "the-hush",
+"title": "The Hush",
+"singer": "Danger theme",
+"genre": "Dark cinematic",
+"art": "background-retuning-wing",
+"video": null,
+"secret": "",
+"feel": "walking down an empty subway tunnel where every sound slowly disappears, even your own footsteps.",
+"lines": [
+{
+"tag": "Intro"
+},
+{
+"tag": "Verse 1"
+},
+{
+"l": "Do you hear it"
+},
+{
+"l": "No, you don't"
+},
+{
+"l": "That's how it starts"
+},
+{
+"l": "First the birds"
+},
+{
+"l": "Then the trains"
+},
+{
+"l": "Then the beating of hearts"
+},
+{
+"tag": "Verse 2"
+},
+{
+"l": "It doesn't hunt"
+},
+{
+"l": "It doesn't hate"
+},
+{
+"l": "It only takes the sound"
+},
+{
+"l": "A city full of open mouths"
+},
+{
+"l": "And nothing coming out"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "Shh, shh, the Hush is here"
+},
+{
+"l": "Close your eyes and disappear"
+},
+{
+"l": "Every song you ever knew"
+},
+{
+"l": "Will be quiet, soon, for you"
+},
+{
+"l": "Shh, shh, the Hush is near"
+},
+{
+"l": "No one's left to hear"
+},
+{
+"tag": "Breakdown"
+},
+{
+"tag": "Verse 3"
+},
+{
+"l": "Forty years ago tonight"
+},
+{
+"l": "Somebody stopped a song"
+},
+{
+"l": "They thought that they were saving us"
+},
+{
+"l": "They were wrong"
+},
+{
+"tag": "Chorus"
+},
+{
+"l": "Shh, shh, the Hush is here"
+},
+{
+"l": "Close your eyes and disappear"
+},
+{
+"l": "Every song you ever knew"
+},
+{
+"l": "Will be quiet, soon, for you"
+},
+{
+"l": "Shh, shh, the Hush is near"
+},
+{
+"l": "No one's left to hear"
+},
+{
+"tag": "Bridge"
+},
+{
+"l": "Ooh, ooh, ooh, ooh"
+},
+{
+"l": "Ooh, ooh, ooh"
+},
+{
+"tag": "Outro"
+}
+]
+},
+{
+"id": "thaw-after-the-duel",
+"title": "Thaw After the Duel",
+"singer": "Instrumental",
+"genre": "Epic instrumental",
+"art": "background-the-pit",
+"video": null,
+"secret": "",
+"feel": "",
+"lines": []
+}
+],
+"cast": [
+{
+"name": "Amara Okafor",
+"file": "amara-okafor",
+"group": "Students"
+},
+{
+"name": "Annika Holm",
+"file": "annika-holm",
+"group": "Students"
+},
+{
+"name": "Daphne Wilde",
+"file": "daphne-wilde",
+"group": "Students"
+},
+{
+"name": "Delphine Moreau",
+"file": "delphine-moreau",
+"group": "Students"
+},
+{
+"name": "Elliot Ward",
+"file": "elliot-ward",
+"group": "Students"
+},
+{
+"name": "Felix Moran",
+"file": "felix-moran",
+"group": "Students"
+},
+{
+"name": "Fiona Kelly",
+"file": "fiona-kelly",
+"group": "Students"
+},
+{
+"name": "Gwen Talbot",
+"file": "gwen-talbot",
+"group": "Students"
+},
+{
+"name": "Harley Stone",
+"file": "harley-stone",
+"group": "Students"
+},
+{
+"name": "Hazel Finch",
+"file": "hazel-finch",
+"group": "Students"
+},
+{
+"name": "Ivy Lockhart",
+"file": "ivy-lockhart",
+"group": "Students"
+},
+{
+"name": "Leo Hart",
+"file": "leo-hart",
+"group": "Students"
+},
+{
+"name": "Maeve Rourke",
+"file": "maeve-rourke",
+"group": "Students"
+},
+{
+"name": "Mirae Seo",
+"file": "mirae-seo",
+"group": "Students"
+},
+{
+"name": "Nico Bellini",
+"file": "nico-bellini",
+"group": "Students"
+},
+{
+"name": "Nina Petrov",
+"file": "nina-petrov",
+"group": "Students"
+},
+{
+"name": "Noelle Fontaine",
+"file": "noelle-fontaine",
+"group": "Students"
+},
+{
+"name": "Oliver Lambert",
+"file": "oliver-lambert",
+"group": "Students"
+},
+{
+"name": "Owen Garrity",
+"file": "owen-garrity",
+"group": "Students"
+},
+{
+"name": "Poppy Lane",
+"file": "poppy-lane",
+"group": "Students"
+},
+{
+"name": "Rosa Delgado",
+"file": "rosa-delgado",
+"group": "Students"
+},
+{
+"name": "Sasha Mendez",
+"file": "sasha-mendez",
+"group": "Students"
+},
+{
+"name": "Sayaka Aoki",
+"file": "sayaka-aoki",
+"group": "Students"
+},
+{
+"name": "Vivienne Sorel",
+"file": "vivienne-sorel",
+"group": "Students"
+},
+{
+"name": "August Reyne",
+"file": "august-reyne",
+"group": "Faculty & Outsiders"
+},
+{
+"name": "Celestine Arlow",
+"file": "celestine-arlow",
+"group": "Faculty & Outsiders"
+},
+{
+"name": "Dana Lindqvist",
+"file": "dana-lindqvist",
+"group": "Faculty & Outsiders"
+},
+{
+"name": "Desmond Price",
+"file": "desmond-price",
+"group": "Faculty & Outsiders"
+},
+{
+"name": "Gemma Rossi",
+"file": "gemma-rossi",
+"group": "Faculty & Outsiders"
+},
+{
+"name": "Ingrid Falk",
+"file": "ingrid-falk",
+"group": "Faculty & Outsiders"
+},
+{
+"name": "Jess Holloway",
+"file": "jess-holloway",
+"group": "Faculty & Outsiders"
+},
+{
+"name": "Katarina Volk",
+"file": "katarina-volk",
+"group": "Faculty & Outsiders"
+},
+{
+"name": "Lorna Pell",
+"file": "lorna-pell",
+"group": "Faculty & Outsiders"
+},
+{
+"name": "Lucia Rinaldi",
+"file": "lucia-rinaldi",
+"group": "Faculty & Outsiders"
+},
+{
+"name": "Matteo Conti",
+"file": "matteo-conti",
+"group": "Faculty & Outsiders"
+},
+{
+"name": "Vera Avery",
+"file": "vera-avery",
+"group": "Faculty & Outsiders"
+},
+{
+"name": "Cantor",
+"file": "cantor",
+"group": "Spirits"
+},
+{
+"name": "Coda",
+"file": "coda",
+"group": "Spirits"
+},
+{
+"name": "Elegy",
+"file": "elegy",
+"group": "Spirits"
+},
+{
+"name": "Moss",
+"file": "moss",
+"group": "Spirits"
+},
+{
+"name": "Opal",
+"file": "opal",
+"group": "Spirits"
+},
+{
+"name": "Pixel",
+"file": "pixel",
+"group": "Spirits"
+},
+{
+"name": "Reverie",
+"file": "reverie",
+"group": "Spirits"
+},
+{
+"name": "Riot",
+"file": "riot",
+"group": "Spirits"
+},
+{
+"name": "Silk",
+"file": "silk",
+"group": "Spirits"
+},
+{
+"name": "Sonata",
+"file": "sonata",
+"group": "Spirits"
+},
+{
+"name": "Sparrow",
+"file": "sparrow",
+"group": "Spirits"
+},
+{
+"name": "Tempo",
+"file": "tempo",
+"group": "Spirits"
+}
+],
+"endings": [
+{
+"name": "The Composer Wakes",
+"file": "ending-01-the-composer-wakes"
+},
+{
+"name": "Encore Takes the Crown",
+"file": "ending-02-encore-takes-the-crown"
+},
+{
+"name": "Thaw",
+"file": "ending-03-thaw"
+},
+{
+"name": "Forbidden Duet",
+"file": "ending-04-forbidden-duet"
+},
+{
+"name": "Louder Than You",
+"file": "ending-05-louder-than-you"
+},
+{
+"name": "The Choir's Favorite",
+"file": "ending-06-the-choir-s-favorite"
+},
+{
+"name": "Underground Anthem",
+"file": "ending-07-underground-anthem"
+},
+{
+"name": "Night Concert",
+"file": "ending-08-night-concert"
+},
+{
+"name": "The Unknown Soloist",
+"file": "ending-09-the-unknown-soloist"
+},
+{
+"name": "Last Place Again",
+"file": "ending-10-last-place-again"
+},
+{
+"name": "Their Heartsong",
+"file": "ending-s1-their-heartsong"
+},
+{
+"name": "Whole",
+"file": "ending-s2-whole"
+},
+{
+"name": "The Vault Remembers",
+"file": "ending-s3-the-vault-remembers"
+},
+{
+"name": "Human",
+"file": "ending-s4-human"
+},
+{
+"name": "Retuning Refused",
+"file": "ending-s5-retuning-refused"
+}
+]
+}
