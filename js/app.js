@@ -8,15 +8,14 @@ let actx, analyser, freq, srcNode;
 /* ---------- tabs ---------- */
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b));
-  const tid = b.dataset.tab === 'spares' ? 'spares-tab' : b.dataset.tab;
+  const tid = b.dataset.tab;
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === tid));
-  if (tid === 'spares-tab') $('#sparesPlayerSlot').after($('#player')); else if (tid === 'music') $('#musicPlayerSlot').after($('#player'));
-  if (tid === 'spares-tab' && SONGS.length && !(SONGS[cur] && SONGS[cur].spare) && audio.paused) { const f = SONGS.findIndex(x => x.spare); if (f >= 0) load(f, false); }
-  if (tid === 'music' && SONGS[cur] && SONGS[cur].spare && audio.paused) load(0, false);
   history.replaceState(null, '', '#' + b.dataset.tab);
   window.scrollTo({top: 0, behavior: 'smooth'});
 });
-const startTab = location.hash.slice(1);
+let startTab = location.hash.slice(1);
+const FILT = { type: startTab === 'spares' ? 'Spares' : 'All', style: 'All', sort: 'order' };
+if (startTab === 'spares') { startTab = 'music'; history.replaceState(null, '', '#music'); }
 if (startTab) { const b = document.querySelector(`.tab[data-tab="${startTab}"]`); if (b) b.click(); }
 
 /* ---------- animated sky ---------- */
@@ -286,7 +285,6 @@ function songStyle(s) {
   if (/rock|punk|metal/.test(g)) return 'Rock';
   return 'Pop & more';
 }
-const FILT = {};
 function buildTracks() {
   const card = (s, i, n) => `
     <div class="track${s.spare ? ' spare' : ''}" data-i="${i}">
@@ -295,31 +293,30 @@ function buildTracks() {
       ${s.video ? '<span class="badge">ANIMATED</span>' : ''}
       <div class="meta"><div class="tt">${esc(s.title)}</div><div class="ts">${esc(s.singer)} · ${esc(s.genre)}</div></div>
     </div>`;
-  const groups = { tracks: false, sparesGrid: true };
-  for (const id in groups) {
-    const list = SONGS.map((s, i) => ({ s, i })).filter(x => !!x.s.spare === groups[id]);
-    list.forEach((x, k) => x.n = k + 1);
-    const f = FILT[id] || (FILT[id] = { type: 'All', style: 'All', sort: 'order' });
-    const box = document.querySelector(`.song-filters[data-for="${id}"]`);
-    const has = (key, fn) => ['All', ...[...new Set(list.map(x => fn(x.s)))]];
-    const types = has('type', songType).filter(t => t === 'All' || ['Characters', 'Themes', 'Instrumentals'].includes(t));
-    const order = ['All', 'Rock', 'Pop & more', 'Quiet & ballads', 'Electronic', 'Epic'];
-    const styles = order.filter(t => t === 'All' || list.some(x => songStyle(x.s) === t));
-    const chips = (arr, key) => arr.map(t => `<button data-k="${key}" data-v="${t}" class="${f[key] === t ? 'on' : ''}">${t === 'All' ? (key === 'type' ? 'All songs' : 'Any style') : t}</button>`).join('');
-    const shown = list.filter(x => (f.type === 'All' || songType(x.s) === f.type) && (f.style === 'All' || songStyle(x.s) === f.style));
-    if (f.sort === 'az') shown.sort((a, b) => a.s.title.localeCompare(b.s.title));
-    else if (f.sort === 'singer') shown.sort((a, b) => a.s.singer.localeCompare(b.s.singer) || a.n - b.n);
-    box.innerHTML = `
-      <div class="row filters">${types.length > 2 ? '<span class="lbl">Type</span>' + chips(types, 'type') : ''}</div>
-      <div class="row filters"><span class="lbl">Style</span>${chips(styles, 'style')}
-        <select aria-label="Sort"><option value="order">Playlist order</option><option value="az">A to Z</option><option value="singer">By singer</option></select>
-        <span class="count">${shown.length} of ${list.length} songs</span></div>`;
-    if (types.length <= 2) box.firstElementChild.remove();
-    const sel = box.querySelector('select'); sel.value = f.sort;
-    sel.onchange = () => { f.sort = sel.value; buildTracks(); };
-    box.querySelectorAll('button').forEach(b => b.onclick = () => { f[b.dataset.k] = b.dataset.v; buildTracks(); });
-    $('#' + id).innerHTML = shown.length ? shown.map(x => card(x.s, x.i, x.n)).join('') : '<div class="empty">No songs match these filters.</div>';
-  }
+  const f = FILT, sp = f.type === 'Spares';
+  const all = SONGS.map((s, i) => ({ s, i }));
+  const main = all.filter(x => !x.s.spare), spares = all.filter(x => x.s.spare);
+  main.forEach((x, k) => x.n = k + 1); spares.forEach((x, k) => x.n = k + 1);
+  const pool = sp ? spares : main;
+  const types = ['All', 'Themes', 'Characters', 'Instrumentals'].filter(t => t === 'All' || main.some(x => songType(x.s) === t));
+  if (spares.length) types.push('Spares');
+  const styles = ['All', 'Rock', 'Pop & more', 'Quiet & ballads', 'Electronic', 'Epic'].filter(t => t === 'All' || pool.some(x => songStyle(x.s) === t));
+  if (!styles.includes(f.style)) f.style = 'All';
+  const chips = (arr, key) => arr.map(t => `<button data-k="${key}" data-v="${t}" class="${f[key] === t ? 'on' : ''}">${t === 'All' ? (key === 'type' ? 'All songs' : 'Any style') : t}</button>`).join('');
+  const shown = pool.filter(x => (sp || f.type === 'All' || songType(x.s) === f.type) && (f.style === 'All' || songStyle(x.s) === f.style));
+  if (f.sort === 'az') shown.sort((a, b) => a.s.title.localeCompare(b.s.title));
+  else if (f.sort === 'singer') shown.sort((a, b) => a.s.singer.localeCompare(b.s.singer) || a.n - b.n);
+  const box = $('.song-filters');
+  box.innerHTML = `
+    <div class="row filters"><span class="lbl">Type</span>${chips(types, 'type')}</div>
+    <div class="row filters"><span class="lbl">Style</span>${chips(styles, 'style')}
+      <select aria-label="Sort"><option value="order">Playlist order</option><option value="az">A to Z</option><option value="singer">By singer</option></select>
+      <span class="count">${shown.length} of ${pool.length} ${sp ? 'spares' : 'songs'}</span></div>`;
+  const sel = box.querySelector('select'); sel.value = f.sort;
+  sel.onchange = () => { f.sort = sel.value; buildTracks(); };
+  box.querySelectorAll('button').forEach(b => b.onclick = () => { f[b.dataset.k] = b.dataset.v; buildTracks(); });
+  $('#sparesNote').hidden = !sp;
+  $('#tracks').innerHTML = shown.length ? shown.map(x => card(x.s, x.i, x.n)).join('') : '<div class="empty">No songs match these filters.</div>';
   document.querySelectorAll('.track').forEach(t => t.onclick = () => { load(+t.dataset.i, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   document.querySelectorAll('.track').forEach(t => t.classList.toggle('playing', +t.dataset.i === cur));
 }
@@ -364,8 +361,8 @@ function buildEndings(list) {
 Promise.all([fetch('data/site.json?v=' + Date.now()).then(r => r.json()), fetch('data/spares.json?v=' + Date.now()).then(r => r.json()).catch(() => ({ songs: [] }))]).then(([d, sp]) => {
   SONGS = d.songs.filter(s => !s.spare).concat(sp.songs.map(s => Object.assign(s, { spare: true }))); buildTracks(); buildCast(d.cast); buildEndings(d.endings);
   const q = new URLSearchParams(location.search), qi = SONGS.findIndex(s => s.id === q.get('song'));
-  const onSp = $('#spares-tab').classList.contains('active'), fsp = SONGS.findIndex(x => x.spare);
-  load(qi >= 0 ? qi : (onSp && fsp >= 0 ? fsp : 0), false);
+  const fsp = SONGS.findIndex(x => x.spare);
+  load(qi >= 0 ? qi : (FILT.type === 'Spares' && fsp >= 0 ? fsp : 0), false);
   if (q.get('t')) { audio.addEventListener('loadedmetadata', () => { audio.currentTime = +q.get('t'); if (q.has('play')) play(); }, { once: true }); }
 });
 })();
