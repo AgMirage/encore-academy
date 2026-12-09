@@ -244,6 +244,9 @@ function buildEndings(list) {
 }
 
 fetch('data/site.json').then(r => r.json()).then(d => {
-  SONGS = d.songs; buildTracks(); load(0, false); buildCast(d.cast); buildEndings(d.endings);
+  SONGS = d.songs; buildTracks(); buildCast(d.cast); buildEndings(d.endings);
+  const q = new URLSearchParams(location.search), qi = SONGS.findIndex(s => s.id === q.get('song'));
+  load(qi >= 0 ? qi : 0, false);
+  if (q.get('t')) { audio.addEventListener('loadedmetadata', () => { audio.currentTime = +q.get('t'); if (q.has('play')) play(); }, { once: true }); }
 });
 })();
