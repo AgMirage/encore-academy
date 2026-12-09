@@ -243,7 +243,7 @@ function buildEndings(list) {
   g.querySelectorAll('.end').forEach(el => el.onclick = () => el.classList.contains('shown') ? openLB(el.querySelector('img').src) : el.classList.add('shown'));
 }
 
-fetch('data/site.json').then(r => r.json()).then(d => {
+fetch('data/site.json?v=' + Date.now()).then(r => r.json()).then(d => {
   SONGS = d.songs; buildTracks(); buildCast(d.cast); buildEndings(d.endings);
   const q = new URLSearchParams(location.search), qi = SONGS.findIndex(s => s.id === q.get('song'));
   load(qi >= 0 ? qi : 0, false);
