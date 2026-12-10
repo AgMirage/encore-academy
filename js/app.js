@@ -11,6 +11,7 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   const tid = b.dataset.tab;
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === tid));
   history.replaceState(null, '', '#' + b.dataset.tab);
+  document.querySelectorAll('.ah video').forEach(v => v.pause());
   window.scrollTo({top: 0, behavior: 'smooth'});
 });
 let startTab = location.hash.slice(1);
@@ -140,7 +141,7 @@ function load(i, autoplay) {
   document.title = `${s.title} · Encore Academy`;
   if (autoplay) play();
 }
-function play() { initAudioGraph(); if (actx && actx.state === 'suspended') actx.resume(); audio.play().catch(() => {}); }
+function play() { document.querySelectorAll('.ah video').forEach(v => v.pause()); initAudioGraph(); if (actx && actx.state === 'suspended') actx.resume(); audio.play().catch(() => {}); }
 /* keep the sound output closed while nothing plays (an always-open audio output hums on some speakers) */
 audio.addEventListener('pause', () => { setTimeout(() => { if (audio.paused && actx && actx.state === 'running') actx.suspend(); }, 300); });
 audio.addEventListener('play', () => { if (actx && actx.state === 'suspended') actx.resume(); });
@@ -439,5 +440,6 @@ document.querySelectorAll('.ah').forEach(c => c.addEventListener('click', () => 
   c.classList.add('shown');
   const v = c.querySelector('video'); const a = document.querySelector('audio');
   if (a && !a.paused) a.pause();
+  document.querySelectorAll('.ah video').forEach(o => { if (o !== v) o.pause(); });
   v.play().catch(() => {});
 }));
