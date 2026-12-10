@@ -141,6 +141,9 @@ function load(i, autoplay) {
   if (autoplay) play();
 }
 function play() { initAudioGraph(); if (actx && actx.state === 'suspended') actx.resume(); audio.play().catch(() => {}); }
+/* keep the sound output closed while nothing plays (an always-open audio output hums on some speakers) */
+audio.addEventListener('pause', () => { setTimeout(() => { if (audio.paused && actx && actx.state === 'running') actx.suspend(); }, 300); });
+audio.addEventListener('play', () => { if (actx && actx.state === 'suspended') actx.resume(); });
 $('#playBtn').onclick = () => audio.paused ? play() : audio.pause();
 audio.onplay = () => { $('#playBtn').textContent = '❚❚'; };
 audio.onpause = () => { $('#playBtn').textContent = '▶'; };
