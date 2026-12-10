@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=1796868000">
+<link rel="stylesheet" href="css/style.css?v=1796869000">
 </head>
 <body>
 <canvas id="sky"></canvas>
@@ -84,6 +84,7 @@
     </div>
 
     <h3 class="section-title">The Playlist</h3>
+    <div class="song-search"><span class="ico">⌕</span><input id="songSearch" type="search" placeholder="Search songs by title, singer or lyrics" autocomplete="off" aria-label="Search songs"><button id="searchClear" title="Clear search" hidden>✕</button></div>
     <div class="song-filters" data-for="tracks"></div>
     <p class="spares-note" id="sparesNote" hidden>Songs that didn't make the main soundtrack: other versions, cut tracks and B-sides. Kept here in case one of them is your favorite.</p>
     <div id="tracks" class="tracks"></div>
@@ -156,6 +157,6 @@
 <div id="lightbox" class="lightbox"><img alt=""><button class="lb-close">✕</button><button id="lbPrev" class="lb-nav prev" aria-label="Previous">‹</button><button id="lbNext" class="lb-nav next" aria-label="Next">›</button><span id="lbCount" class="lb-count"></span></div>
 <audio id="audio" preload="metadata" crossorigin="anonymous"></audio>
 <footer class="foot">Encore Academy · a story on ooc.ai · music made with Gemini, art made with Grok</footer>
-<script src="js/app.js?v=1796868000"></script>
+<script src="js/app.js?v=1796869000"></script>
 </body>
 </html>

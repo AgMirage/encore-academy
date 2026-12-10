@@ -271,3 +271,11 @@ body.is-dragging,body.is-dragging *{cursor:grabbing!important;user-select:none}
 .tracks.list .track .sparetag{position:static;order:4}
 .sparesw{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font:600 13px var(--sans);color:var(--soft);background:var(--glass);border:1px solid var(--line);padding:6px 14px;border-radius:999px;cursor:pointer}
 .sparesw input{accent-color:var(--gold);margin:0}
+.song-search{position:relative;display:flex;align-items:center;margin:0 0 12px;max-width:560px}
+.song-search .ico{position:absolute;left:14px;font-size:24px;line-height:1;color:var(--soft);opacity:.7;pointer-events:none}
+.song-search input{flex:1;font:500 15px var(--sans);color:#fff;background:var(--glass);border:1px solid var(--line);padding:10px 40px 10px 40px;border-radius:999px;outline:none}
+.song-search input::placeholder{color:var(--soft);opacity:.7}
+.song-search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffd98a33}
+.song-search input::-webkit-search-cancel-button{display:none}
+.song-search button{position:absolute;right:8px;background:none;border:0;color:var(--soft);font-size:15px;cursor:pointer;padding:6px 8px}
+.track .lyhit{font:italic 13px var(--sans);color:var(--gold);opacity:.9;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

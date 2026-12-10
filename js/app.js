@@ -15,7 +15,7 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   window.scrollTo({top: 0, behavior: 'smooth'});
 });
 let startTab = location.hash.slice(1);
-const FILT = { type: 'All', spares: startTab === 'spares' || localStorage.getItem('encSpares') === '1', style: 'All', sort: 'order', view: localStorage.getItem('encView') || 'list' };
+const FILT = { type: 'All', spares: startTab === 'spares' || localStorage.getItem('encSpares') === '1', style: 'All', q: '', sort: 'order', view: localStorage.getItem('encView') || 'list' };
 if (startTab === 'spares') { localStorage.setItem('encSpares', '1'); startTab = 'music'; history.replaceState(null, '', '#music'); }
 if (startTab) { const b = document.querySelector(`.tab[data-tab="${startTab}"]`); if (b) b.click(); }
 
@@ -346,13 +346,23 @@ function startDrag(e) {
   };
   addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
 }
+const norm = t => (t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+let HITS = {};
+function searchHit(s, q) {
+  if (!q) return { ok: true };
+  if (norm(s.title + ' ' + s.singer + ' ' + s.genre).includes(q)) return { ok: true };
+  const L = (s.lines || []).find(l => l.l && norm(l.l).includes(q));
+  if (L) return { ok: true, lyric: L.l };
+  const all = norm((s.lines || []).filter(l => l.l).map(l => l.l).join(' '));
+  return all.includes(q) ? { ok: true, lyric: '' } : { ok: false };
+}
 function buildTracks() {
   const card = (s, i, n) => `
     <div class="track${s.spare ? ' spare' : ''}" data-i="${i}" data-id="${s.id}">${dragOn ? '<span class="drag" title="Drag to change the order">⠿</span>' : ''}
       <img src="img/${s.art}.jpg" alt="" loading="lazy">
       <span class="num">${String(n).padStart(2, '0')}</span>
       ${s.video ? '<span class="badge">ANIMATED</span>' : ''}
-      <div class="meta"><div class="tt">${esc(s.title)}</div><div class="ts">${esc(s.singer)} · ${esc(s.genre)}</div></div>
+      <div class="meta"><div class="tt">${esc(s.title)}</div><div class="ts">${esc(s.singer)} · ${esc(s.genre)}</div>${HITS[s.id] ? `<div class="lyhit">“${esc(HITS[s.id])}”</div>` : ''}</div>
       ${s.spare ? '<span class="sparetag">SPARE</span>' : ''}<button class="fav${FAVS.has(s.id) ? ' on' : ''}" data-id="${s.id}" title="${FAVS.has(s.id) ? 'Remove from My playlist' : 'Add to My playlist'}">${FAVS.has(s.id) ? '★' : '☆'}</button>
     </div>`;
   const f = FILT, sp = f.spares, mine = f.type === 'My playlist';
@@ -367,7 +377,8 @@ function buildTracks() {
   const styles = ['All', ...STYLES.map(([n]) => n)].filter(t => t === 'All' || pool.some(x => songStyles(x.s).includes(t)));
   if (!styles.includes(f.style)) f.style = 'All';
   const chips = (arr, key) => arr.map(t => `<button data-k="${key}" data-v="${t}" class="${f[key] === t ? 'on' : ''}">${t === 'All' ? (key === 'type' ? 'All songs' : 'Any style') : t}</button>`).join('');
-  const shown = pool.filter(x => (mine || f.type === 'All' || songType(x.s) === f.type) && (f.style === 'All' || songStyles(x.s).includes(f.style)));
+  const q = norm(f.q); HITS = {};
+  const shown = pool.filter(x => { const h = searchHit(x.s, q); if (h.lyric) HITS[x.s.id] = h.lyric; return h.ok; }).filter(x => (mine || f.type === 'All' || songType(x.s) === f.type) && (f.style === 'All' || songStyles(x.s).includes(f.style)));
   if (f.sort === 'az') shown.sort((a, b) => a.s.title.localeCompare(b.s.title));
   else if (f.sort === 'singer') shown.sort((a, b) => a.s.singer.localeCompare(b.s.singer) || a.n - b.n);
   const box = $('.song-filters');
@@ -386,7 +397,7 @@ function buildTracks() {
   $('#tracks').classList.toggle('list', f.view === 'list');
   $('#sparesNote').hidden = !sp;
   VIEW = shown.map(x => x.i);
-  $('#tracks').innerHTML = shown.length ? shown.map((x, k) => card(x.s, x.i, mine ? k + 1 : (x.s.spare ? 'S' + String(x.n).padStart(2, '0') : x.n))).join('') : `<div class="empty">${mine && !pool.length ? 'Your playlist is empty. Tap the ☆ on any song to add it here.' : 'No songs match these filters.'}</div>`;
+  $('#tracks').innerHTML = shown.length ? shown.map((x, k) => card(x.s, x.i, mine ? k + 1 : (x.s.spare ? 'S' + String(x.n).padStart(2, '0') : x.n))).join('') : `<div class="empty">${mine && !pool.length ? 'Your playlist is empty. Tap the ☆ on any song to add it here.' : (f.q ? 'No songs match "' + esc(f.q) + '". Try fewer words, or turn on Show spares.' : 'No songs match these filters.')}</div>`;
   if (dragOn) document.querySelectorAll('#tracks .track .drag').forEach(h => h.addEventListener('pointerdown', startDrag));
   document.querySelectorAll('.track .fav').forEach(b => b.onclick = e => { e.stopPropagation(); const id = b.dataset.id; FAVS.has(id) ? FAVS.delete(id) : FAVS.add(id); saveFavs(); buildTracks(); });
   document.querySelectorAll('.track').forEach(t => t.onclick = () => { load(+t.dataset.i, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
@@ -438,6 +449,12 @@ Promise.all([fetch('data/site.json?v=' + Date.now()).then(r => r.json()), fetch(
   load(qi >= 0 ? qi : 0, false);
   if (q.get('t')) { audio.addEventListener('loadedmetadata', () => { audio.currentTime = +q.get('t'); if (q.has('play')) play(); }, { once: true }); }
 });
+  /* ---------- search ---------- */
+  const inp = document.getElementById('songSearch'), clr = document.getElementById('searchClear');
+  if (!inp) return;
+  let tm;
+  inp.addEventListener('input', () => { clr.hidden = !inp.value; clearTimeout(tm); tm = setTimeout(() => { FILT.q = inp.value; buildTracks(); }, 120); });
+  clr.onclick = () => { inp.value = ''; clr.hidden = true; FILT.q = ''; buildTracks(); inp.focus(); };
 })();
 
 /* ---------- after hours ---------- */
@@ -449,3 +466,4 @@ document.querySelectorAll('.ah').forEach(c => c.addEventListener('click', () => 
   document.querySelectorAll('.ah video').forEach(o => { if (o !== v) o.pause(); });
   v.play().catch(() => {});
 }));
+
