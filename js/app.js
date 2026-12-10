@@ -304,6 +304,7 @@ document.querySelectorAll('[data-go]').forEach(a => a.onclick = e => { e.prevent
 
 /* ---------- tracklist ---------- */
 function songType(s) {
+  if (s.general) return 'General';
   if (!s.lines || !s.lines.length) return 'Instrumentals';
   if (/theme|finale/i.test(s.singer)) return 'Themes';
   return 'Characters';
@@ -372,7 +373,8 @@ function buildTracks() {
   const main = all.filter(x => !x.s.spare), spares = all.filter(x => x.s.spare);
   main.forEach((x, k) => x.n = k + 1); spares.forEach((x, k) => x.n = k + 1);
   const pool = mine ? favList.map(id => all.find(x => x.s.id === id)).filter(x => x && (sp || !x.s.spare)) : sp ? main.concat(spares) : main;
-  const types = ['All', 'Themes', 'Characters', 'Instrumentals'].filter(t => t === 'All' || main.some(x => songType(x.s) === t));
+  const types = ['All', 'Themes', 'Characters', 'Instrumentals', 'General'].filter(t => t === 'All' || (sp ? main.concat(spares) : main).some(x => songType(x.s) === t));
+  if (!types.includes(f.type) && f.type !== 'My playlist') f.type = 'All';
   types.push('My playlist');
   const styles = ['All', ...STYLES.map(([n]) => n)].filter(t => t === 'All' || pool.some(x => songStyles(x.s).includes(t)));
   if (!styles.includes(f.style)) f.style = 'All';
