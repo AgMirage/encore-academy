@@ -497,6 +497,14 @@ document.querySelectorAll('.ah').forEach(c => c.addEventListener('click', () => 
   const v = c.querySelector('video'); const a = document.querySelector('audio');
   if (a && !a.paused) a.pause();
   document.querySelectorAll('.ah video').forEach(o => { if (o !== v) o.pause(); });
-  v.play().catch(() => {});
+  if (v) v.play().catch(() => {});
 }));
+(function () {
+  const gate = document.getElementById('ahGate'), body = document.getElementById('ahBody');
+  if (!gate || !body) return;
+  const open = () => { gate.hidden = true; body.hidden = false; };
+  if (localStorage.getItem('encAH18') === '1') open();
+  document.getElementById('ahYes').onclick = () => { localStorage.setItem('encAH18', '1'); open(); };
+  document.getElementById('ahNo').onclick = () => { const b = document.querySelector('.tab[data-tab="music"]') || document.querySelector('.tab'); if (b) b.click(); };
+})();
 

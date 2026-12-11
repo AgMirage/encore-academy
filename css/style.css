@@ -293,3 +293,12 @@ body.is-dragging,body.is-dragging *{cursor:grabbing!important;user-select:none}
 .spare-warn{display:block;margin-top:8px;font-style:italic;opacity:.75}
 img.fade{opacity:0;transition:opacity .35s ease}img.fade.ok{opacity:1}
 .track img,.card-grid img{background:linear-gradient(135deg,#3a2560,#6a3d7a)}
+
+.ah.still img{filter:blur(22px) brightness(.6);transform:scale(1.1);transition:filter .6s,transform .6s}
+.ah.still.shown img{filter:none;transform:none;opacity:1;pointer-events:auto}
+.ah-gate{max-width:560px;margin:30px auto;padding:28px;border:1px solid var(--line);border-radius:20px;background:#0007;text-align:center}
+.ah-gate h3{font-family:var(--serif);font-size:30px;margin:0 0 10px}
+.ah-gate p{opacity:.85;margin:0 0 18px}
+.ah-gate-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.ah-gate button{font:600 15px var(--sans);padding:11px 20px;border-radius:999px;cursor:pointer;border:1px solid var(--line);color:inherit;background:#ffffff14}
+.ah-gate .ah-yes{background:#d6336c;border-color:#d6336c;color:#fff}
