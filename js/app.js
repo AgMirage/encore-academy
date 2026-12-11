@@ -437,13 +437,34 @@ function buildCast(cast) {
   const groups = ['All', ...new Set(cast.map(c => c.group))];
   const f = $('#castFilters');
   f.innerHTML = groups.map((g, i) => `<button class="${i ? '' : 'on'}" data-g="${g}">${g}</button>`).join('');
-  const grid = $('#castGrid');
-  const render = g => {
-    grid.innerHTML = cast.filter(c => g === 'All' || c.group === g).map(c => `<img src="cards/${c.file}.jpg?v=2" alt="${c.name}" loading="lazy">`).join('');
+  const grid = $('#castGrid'), inp = $('#castSearch'), clr = $('#castClear'), sel = $('#castSort'), none = $('#castNone');
+  const nrm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  cast.forEach((c, i) => {
+    c._i = i;
+    const first = nrm(c.name).split(' ')[0];
+    const songs = SONGS.filter(s => nrm(s.singer).includes(nrm(c.name)) || nrm(s.singer).split(/[ &,]+/).includes(first)).map(s => s.title);
+    c._txt = nrm([c.name, c.group, c.subtitle, c.signature, c.spirit, (c.tags || []).join(' '), c.blurb, songs.join(' ')].join(' '));
+  });
+  const st = { g: 'All', q: '', sort: 'default' };
+  const age = c => (typeof c.age === 'number' ? c.age : null);
+  const render = () => {
+    const q = nrm(st.q).trim(), words = q.split(/\s+/).filter(Boolean);
+    let list = cast.filter(c => (st.g === 'All' || c.group === st.g) && words.every(w => c._txt.includes(w)));
+    const byName = (a, b) => a.name.localeCompare(b.name);
+    if (st.sort === 'az') list.sort(byName);
+    else if (st.sort === 'za') list.sort((a, b) => byName(b, a));
+    else if (st.sort === 'young' || st.sort === 'old') list.sort((a, b) => { const x = age(a), y = age(b); if (x == null && y == null) return byName(a, b); if (x == null) return 1; if (y == null) return -1; return (st.sort === 'young' ? x - y : y - x) || byName(a, b); });
+    else if (st.sort === 'group') list.sort((a, b) => groups.indexOf(a.group) - groups.indexOf(b.group) || byName(a, b));
+    else list.sort((a, b) => a._i - b._i);
+    grid.innerHTML = list.map(c => `<img src="cards/${c.file}.jpg?v=2" alt="${c.name}" loading="lazy">`).join('');
+    none.hidden = list.length > 0;
     const imgs = [...grid.querySelectorAll('img')]; imgs.forEach(im => im.onclick = () => openLB(im.src, imgs.map(x => x.src)));
   };
-  f.querySelectorAll('button').forEach(b => b.onclick = () => { f.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); render(b.dataset.g); });
-  render('All');
+  f.querySelectorAll('button').forEach(b => b.onclick = () => { f.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); st.g = b.dataset.g; render(); });
+  let tm; inp.oninput = () => { clr.hidden = !inp.value; clearTimeout(tm); tm = setTimeout(() => { st.q = inp.value; render(); }, 120); };
+  clr.onclick = () => { inp.value = ''; clr.hidden = true; st.q = ''; render(); inp.focus(); };
+  sel.onchange = () => { st.sort = sel.value; render(); };
+  render();
 }
 function buildEndings(list) {
   const g = $('#endGrid');
