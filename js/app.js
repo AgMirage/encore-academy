@@ -395,7 +395,7 @@ function buildTracks() {
     <div class="row filters"><span class="lbl">Type</span>${chips(types, 'type')}${spares.length ? `<label class="sparesw" title="Spares are other versions and cut tracks"><input type="checkbox" id="spareToggle"${sp ? ' checked' : ''}> Show spares (${spares.length})</label>` : ''}</div>
     <div class="row filters"><span class="lbl">Style</span>${chips(styles, 'style')}</div>
     <div class="row filters"><span class="lbl">Sort</span>
-      <select aria-label="Sort"><option value="order">${mine ? 'My order' : 'Playlist order'}</option><option value="az">A to Z</option><option value="singer">By singer</option></select>
+      <select aria-label="Sort"><option value="order">${mine ? 'My order' : 'Story order'}</option><option value="az">A to Z</option><option value="singer">By singer</option></select>
       <span class="viewsw"><button data-k="view" data-v="list" class="${f.view === 'list' ? 'on' : ''}" title="List view">☰ List</button><button data-k="view" data-v="grid" class="${f.view === 'grid' ? 'on' : ''}" title="Grid view">▦ Grid</button></span>
       <span class="count">${shown.length} of ${pool.length} songs${sp ? ` (incl. ${shown.filter(x => x.s.spare).length} spares)` : ''}</span></div>
     ${mine && pool.length > 1 ? `<div class="drag-hint">${dragOn ? 'Drag the ⠿ handle on a song to change what plays next.' : 'Set the sort to "My order" and style to "Any style" to drag songs around.'}</div>` : ''}`;

@@ -289,3 +289,4 @@ body.is-dragging,body.is-dragging *{cursor:grabbing!important;user-select:none}
 #castSort option{color:#222}
 .cast-none{max-width:1100px;margin:18px auto;color:var(--soft);text-align:center}
 .cast-h{grid-column:1/-1;font-family:var(--serif);font-size:24px;margin:14px 4px 0}
+.order-note{color:var(--soft);font-size:14px;margin:-4px 0 12px;max-width:760px;opacity:.9}
