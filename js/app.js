@@ -2,6 +2,7 @@
 const $ = s => document.querySelector(s);
 const audio = $('#audio');
 let activeKey = '';
+let PLAYED = new Set(), HIST = [];
 let SONGS = [], cur = 0, shuffle = false, lineEls = [], lineData = [], activeLine = -1, gaps = [], activeGap = -1;
 let actx, analyser, freq, srcNode;
 
@@ -122,7 +123,7 @@ let VIEW = [];
 let repeat = localStorage.getItem('encRepeat') || 'off';
 
 function load(i, autoplay) {
-  cur = (i + SONGS.length) % SONGS.length;
+  cur = (i + SONGS.length) % SONGS.length; PLAYED.add(cur); if (HIST[HIST.length - 1] !== cur) HIST.push(cur); if (HIST.length > 200) HIST.shift();
   const s = SONGS[cur];
   audio.src = `audio/${s.id}.mp3`;
   art.src = `img/${s.art}.jpg`;
@@ -148,7 +149,9 @@ audio.addEventListener('play', () => { if (actx && actx.state === 'suspended') a
 $('#playBtn').onclick = () => audio.paused ? play() : audio.pause();
 audio.onplay = () => { $('#playBtn').textContent = '❚❚'; };
 audio.onpause = () => { $('#playBtn').textContent = '▶'; };
-$('#prevBtn').onclick = () => audio.currentTime > 4 ? (audio.currentTime = 0) : (() => { const g = grpIdx(); const p = g.indexOf(cur); load(g[(p - 1 + g.length) % g.length], true); })();
+$('#prevBtn').onclick = () => audio.currentTime > 4 ? (audio.currentTime = 0) : (() => {
+  if (shuffle && HIST.length > 1) { HIST.pop(); const back = HIST.pop(); load(back, true); return; }
+  const g = grpIdx(); const p = g.indexOf(cur); load(g[(p - 1 + g.length) % g.length], true); })();
 $('#nextBtn').onclick = () => next();
 function grpIdx() {
   if (VIEW.includes(cur)) return VIEW;
@@ -156,7 +159,12 @@ function grpIdx() {
 }
 function next(auto) {
   const g = grpIdx(), p = g.indexOf(cur);
-  if (shuffle) { const o = g.filter(i => i !== cur); load(o.length ? o[Math.floor(Math.random() * o.length)] : cur, true); return; }
+  if (shuffle) {
+    // real shuffle: every song in the list plays once before anything repeats
+    let o = g.filter(i => i !== cur && !PLAYED.has(i));
+    if (!o.length) { if (auto && repeat === 'off') { audio.currentTime = 0; return; } PLAYED = new Set([cur]); o = g.filter(i => i !== cur); }
+    load(o.length ? o[Math.floor(Math.random() * o.length)] : cur, true); return;
+  }
   if (auto && repeat === 'off' && p === g.length - 1) { audio.currentTime = 0; return; }
   load(g[(p + 1) % g.length], true);
 }
@@ -168,7 +176,7 @@ function setRepeat() {
 }
 $('#loopBtn').onclick = () => { repeat = repeat === 'off' ? 'all' : repeat === 'all' ? 'one' : 'off'; localStorage.setItem('encRepeat', repeat); setRepeat(); };
 setRepeat();
-$('#shufBtn').onclick = e => { shuffle = !shuffle; e.currentTarget.classList.toggle('on', shuffle); };
+$('#shufBtn').onclick = e => { shuffle = !shuffle; e.currentTarget.classList.toggle('on', shuffle); PLAYED = new Set([cur]); HIST = [cur]; };
 $('#secretBtn').onclick = () => $('#secretBox').classList.toggle('open');
 audio.onloadedmetadata = () => { $('#tDur').textContent = fmt(audio.duration); estimateTimes(); };
 audio.ontimeupdate = () => {
