@@ -313,3 +313,5 @@ img.fade{opacity:0;transition:opacity .35s ease}img.fade.ok{opacity:1}
 .ov-cur.ov-in{animation:ovIn .38s cubic-bezier(.2,.7,.2,1) both}
 .ov-next.ov-in{animation:ovNextIn .5s .08s ease-out both}
 .ov-cur .w{will-change:background}
+/* big visualizer text: whole lines only, no word-by-word fill (Kaia) */
+.ov-cur .w,.ov-cur .w.sung{background:none!important;-webkit-background-clip:border-box;background-clip:border-box;color:#fff!important;text-shadow:0 0 18px #000,0 0 30px var(--accent)}

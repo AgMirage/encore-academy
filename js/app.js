@@ -327,7 +327,7 @@ function syncLyrics() {
       return i < sungN ? 1 : 0;
     };
     const paint = (w, i) => { const p = prog(i); w.style.setProperty('--p', (p * 100).toFixed(1) + '%'); w.classList.toggle('sung', p > 0); };
-    ws.forEach(paint); ow.forEach(paint);
+    ws.forEach(paint);
   });
 }
 
