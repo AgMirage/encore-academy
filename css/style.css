@@ -291,3 +291,5 @@ body.is-dragging,body.is-dragging *{cursor:grabbing!important;user-select:none}
 .cast-h{grid-column:1/-1;font-family:var(--serif);font-size:24px;margin:14px 4px 0}
 .order-note{color:var(--soft);font-size:14px;margin:-4px 0 12px;max-width:760px;opacity:.9}
 .spare-warn{display:block;margin-top:8px;font-style:italic;opacity:.75}
+img.fade{opacity:0;transition:opacity .35s ease}img.fade.ok{opacity:1}
+.track img,.card-grid img{background:linear-gradient(135deg,#3a2560,#6a3d7a)}

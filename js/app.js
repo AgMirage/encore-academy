@@ -361,13 +361,13 @@ function buildAhSongs() {
   const box = document.getElementById('ahSongs'); if (!box) return;
   const L = SONGS.map((s, i) => ({ s, i })).filter(x => x.s.after);
   box.previousElementSibling.hidden = box.hidden = !L.length;
-  box.innerHTML = L.map((x, k) => `<div class="track" data-i="${x.i}"><img src="img/${x.s.art}.jpg" alt="" loading="lazy"><span class="num">${String(k + 1).padStart(2, '0')}</span><div class="meta"><div class="tt">${esc(x.s.title)}</div><div class="ts">${esc(x.s.singer)} · ${esc(x.s.genre)}</div></div><span class="sparetag">18+</span></div>`).join('');
+  box.innerHTML = L.map((x, k) => `<div class="track" data-i="${x.i}"><img class="fade" src="img/th/${x.s.art}.jpg" onerror="this.onerror=null;this.src='img/${x.s.art}.jpg'" onload="this.classList.add('ok')" alt="" loading="lazy"><span class="num">${String(k + 1).padStart(2, '0')}</span><div class="meta"><div class="tt">${esc(x.s.title)}</div><div class="ts">${esc(x.s.singer)} · ${esc(x.s.genre)}</div></div><span class="sparetag">18+</span></div>`).join('');
   box.querySelectorAll('.track').forEach(t => t.onclick = () => { document.querySelector('.tab[data-tab="music"]').click(); load(+t.dataset.i, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 }
 function buildTracks() {
   const card = (s, i, n) => `
     <div class="track${s.spare ? ' spare' : ''}" data-i="${i}" data-id="${s.id}">${dragOn ? '<span class="drag" title="Drag to change the order">⠿</span>' : ''}
-      <img src="img/${s.art}.jpg" alt="" loading="lazy">
+      <img class="fade" src="img/th/${s.art}.jpg" onerror="this.onerror=null;this.src='img/${s.art}.jpg'" onload="this.classList.add('ok')" alt="" loading="lazy">
       <span class="num">${String(n).padStart(2, '0')}</span>
       ${s.video ? '<span class="badge">ANIMATED</span>' : ''}
       <div class="meta"><div class="tt">${esc(s.title)}</div><div class="ts">${esc(s.singer)} · ${esc(s.genre)}</div>${HITS[s.id] ? `<div class="lyhit">“${esc(HITS[s.id])}”</div>` : ''}</div>
@@ -459,9 +459,9 @@ function buildCast(cast) {
     else if (st.sort === 'faction') list.sort((a, b) => FO.indexOf(a.faction) - FO.indexOf(b.faction) || groups.indexOf(a.group) - groups.indexOf(b.group) || byName(a, b));
     else list.sort((a, b) => a._i - b._i);
     let last = null;
-    grid.innerHTML = list.map(c => { let h = ''; if (st.sort === 'faction' && c.faction !== last) { last = c.faction; h = `<h3 class="cast-h">${esc(c.faction || 'Other')}</h3>`; } return h + `<img src="cards/${c.file}.jpg?v=2" alt="${c.name}" loading="lazy">`; }).join('');
+    grid.innerHTML = list.map(c => { let h = ''; if (st.sort === 'faction' && c.faction !== last) { last = c.faction; h = `<h3 class="cast-h">${esc(c.faction || 'Other')}</h3>`; } return h + `<img class="fade" src="cards/th/${c.file}.jpg?v=2" data-full="cards/${c.file}.jpg?v=2" onload="this.classList.add('ok')" alt="${c.name}" loading="lazy">`; }).join('');
     none.hidden = list.length > 0;
-    const imgs = [...grid.querySelectorAll('img')]; imgs.forEach(im => im.onclick = () => openLB(im.src, imgs.map(x => x.src)));
+    const imgs = [...grid.querySelectorAll('img')]; imgs.forEach(im => im.onclick = () => openLB(new URL(im.dataset.full, location.href).href, imgs.map(x => new URL(x.dataset.full, location.href).href)));
   };
   f.querySelectorAll('button').forEach(b => b.onclick = () => { f.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); st.g = b.dataset.g; render(); });
   let tm; inp.oninput = () => { clr.hidden = !inp.value; clearTimeout(tm); tm = setTimeout(() => { st.q = inp.value; render(); }, 120); };
