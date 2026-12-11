@@ -133,7 +133,7 @@ function load(i, autoplay) {
   $('#nowSinger').textContent = s.singer;
   $('#nowGenre').textContent = s.genre;
   const sb = $('#secretBox'); sb.classList.remove('open');
-  sb.innerHTML = s.secret ? `<b>Secret:</b> ${s.secret}` : (s.feel ? `<b>Feels like:</b> ${s.feel}` : '');
+  sb.innerHTML = s.secret ? `<b>Secret:</b> ${s.secret}` + (s.spare ? `<small class="spare-warn">Spare song: this secret may not match the story.</small>` : '') : (s.feel ? `<b>Feels like:</b> ${s.feel}` : '');
   $('#secretBtn').style.display = sb.innerHTML ? '' : 'none';
   $('#secretBtn').textContent = s.secret ? 'Reveal the secret' : 'What it feels like';
   buildLyrics(s);
