@@ -443,9 +443,10 @@ function buildCast(cast) {
     c._i = i;
     const first = nrm(c.name).split(' ')[0];
     const songs = SONGS.filter(s => nrm(s.singer).includes(nrm(c.name)) || nrm(s.singer).split(/[ &,]+/).includes(first)).map(s => s.title);
-    c._txt = nrm([c.name, c.group, c.subtitle, c.signature, c.spirit, (c.tags || []).join(' '), c.blurb, songs.join(' ')].join(' '));
+    c._txt = nrm([c.name, c.group, c.faction, c.subtitle, c.signature, c.spirit, (c.tags || []).join(' '), c.blurb, songs.join(' ')].join(' '));
   });
   const st = { g: 'All', q: '', sort: 'default' };
+  const FO = ['Conservatory', 'Underground', 'Choir', 'Independent', 'Scholarship', 'Kotone Hall', 'Brennic Union', 'Faculty', 'Outsiders'];
   const age = c => (typeof c.age === 'number' ? c.age : null);
   const render = () => {
     const q = nrm(st.q).trim(), words = q.split(/\s+/).filter(Boolean);
@@ -455,8 +456,10 @@ function buildCast(cast) {
     else if (st.sort === 'za') list.sort((a, b) => byName(b, a));
     else if (st.sort === 'young' || st.sort === 'old') list.sort((a, b) => { const x = age(a), y = age(b); if (x == null && y == null) return byName(a, b); if (x == null) return 1; if (y == null) return -1; return (st.sort === 'young' ? x - y : y - x) || byName(a, b); });
     else if (st.sort === 'group') list.sort((a, b) => groups.indexOf(a.group) - groups.indexOf(b.group) || byName(a, b));
+    else if (st.sort === 'faction') list.sort((a, b) => FO.indexOf(a.faction) - FO.indexOf(b.faction) || groups.indexOf(a.group) - groups.indexOf(b.group) || byName(a, b));
     else list.sort((a, b) => a._i - b._i);
-    grid.innerHTML = list.map(c => `<img src="cards/${c.file}.jpg?v=2" alt="${c.name}" loading="lazy">`).join('');
+    let last = null;
+    grid.innerHTML = list.map(c => { let h = ''; if (st.sort === 'faction' && c.faction !== last) { last = c.faction; h = `<h3 class="cast-h">${esc(c.faction || 'Other')}</h3>`; } return h + `<img src="cards/${c.file}.jpg?v=2" alt="${c.name}" loading="lazy">`; }).join('');
     none.hidden = list.length > 0;
     const imgs = [...grid.querySelectorAll('img')]; imgs.forEach(im => im.onclick = () => openLB(im.src, imgs.map(x => x.src)));
   };
