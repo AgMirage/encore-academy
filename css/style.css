@@ -302,3 +302,14 @@ img.fade{opacity:0;transition:opacity .35s ease}img.fade.ok{opacity:1}
 .ah-gate-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .ah-gate button{font:600 15px var(--sans);padding:11px 20px;border-radius:999px;cursor:pointer;border:1px solid var(--line);color:inherit;background:#ffffff14}
 .ah-gate .ah-yes{background:#d6336c;border-color:#d6336c;color:#fff}
+
+.ctl.fav-now.on{opacity:1;color:var(--gold);text-shadow:0 0 10px var(--gold)}
+.stage-btn.fs-skip{display:none;top:auto;bottom:12px;font-size:18px;padding:6px 14px}
+.stage-btn.fs-skip.prev{right:auto;left:12px}.stage-btn.fs-skip.next{right:auto;left:66px}
+.stage:fullscreen .stage-btn.fs-skip{display:block}
+
+@keyframes ovIn{from{opacity:0;transform:translateY(14px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes ovNextIn{from{opacity:0;transform:translateY(8px)}to{opacity:.85;transform:none}}
+.ov-cur.ov-in{animation:ovIn .38s cubic-bezier(.2,.7,.2,1) both}
+.ov-next.ov-in{animation:ovNextIn .5s .08s ease-out both}
+.ov-cur .w{will-change:background}

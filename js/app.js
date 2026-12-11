@@ -129,7 +129,7 @@ function load(i, autoplay) {
   $('#ambient').style.backgroundImage = `url(img/${s.art}.jpg)`;
   if (s.video) { vid.src = `video/${s.video}.mp4`; vid.load(); stage.classList.add('has-video'); if (!animOff) vid.play().catch(() => {}); }
   else { vid.removeAttribute('src'); vid.load(); stage.classList.remove('has-video'); }
-  $('#nowTitle').textContent = s.title;
+  $('#nowTitle').textContent = s.title; syncFavBtn(); setMeta(s);
   $('#nowSinger').textContent = s.singer;
   $('#nowGenre').textContent = s.genre;
   const sb = $('#secretBox'); sb.classList.remove('open');
@@ -183,9 +183,24 @@ seek.addEventListener('pointerdown', e => { dragging = true; seekTo(e); });
 addEventListener('pointermove', e => dragging && seekTo(e));
 addEventListener('pointerup', () => dragging = false);
 addEventListener('keydown', e => {
-  if (e.target.tagName === 'INPUT') return;
-  if (e.code === 'Space' && $('#music').classList.contains('active')) { e.preventDefault(); $('#playBtn').click(); }
+  if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || document.querySelector('.lb.open, #lb.open')) return;
+  if (!$('#music').classList.contains('active') && !document.fullscreenElement) return;
+  if (e.code === 'Space') { e.preventDefault(); $('#playBtn').click(); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); $('#nextBtn').click(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); $('#prevBtn').click(); }
 });
+/* keyboard media keys (⏮ ⏯ ⏭) and the system's Now Playing controls */
+if ('mediaSession' in navigator) {
+  const ms = navigator.mediaSession, H = (k, f) => { try { ms.setActionHandler(k, f); } catch (e) {} };
+  H('nexttrack', () => $('#nextBtn').click()); H('previoustrack', () => $('#prevBtn').click());
+  H('play', () => { if (audio.paused) $('#playBtn').click(); }); H('pause', () => { if (!audio.paused) $('#playBtn').click(); });
+  H('seekto', d => { audio.currentTime = d.seekTime; });
+}
+function setMeta(s) { if (!('mediaSession' in navigator) || !window.MediaMetadata) return; navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: s.singer, album: 'Encore Academy', artwork: [{ src: `img/th/${s.art}.jpg`, sizes: '360x360', type: 'image/jpeg' }] }); }
+$('#fsPrev').onclick = e => { e.stopPropagation(); $('#prevBtn').click(); };
+$('#fsNext').onclick = e => { e.stopPropagation(); $('#nextBtn').click(); };
+function syncFavBtn() { const s = SONGS[cur], b = $('#favBtn'); if (!s || !b) return; const on = FAVS.has(s.id); b.classList.toggle('on', on); b.textContent = on ? '★' : '☆'; b.title = on ? 'Remove from My playlist' : 'Add to My playlist'; }
+$('#favBtn').onclick = () => { const s = SONGS[cur]; if (!s) return; FAVS.has(s.id) ? FAVS.delete(s.id) : FAVS.add(s.id); saveFavs(); syncFavBtn(); buildTracks(); };
 $('#lvBtn').onclick = e => { stage.classList.toggle('lyric-mode'); e.currentTarget.classList.toggle('on'); };
 $('#fsBtn').onclick = () => {
   if (document.fullscreenElement) document.exitFullscreen();
@@ -237,9 +252,24 @@ function estimateTimes() {
   const total = lineData.reduce((a, l) => a + l.n + 3, 0); let acc = 0;
   lineData.forEach(l => { l.t = start + (acc / total) * (end - start); acc += l.n + 3; l.e = start + (acc / total) * (end - start); });
 }
+/* smooth clock: the browser only updates currentTime in steps, so glide between them */
+let clkBase = 0, clkAt = 0;
+function smoothTime() {
+  const ct = audio.currentTime, now = performance.now();
+  if (audio.paused || audio.seeking) { clkBase = ct; clkAt = now; return ct; }
+  const guess = clkBase + (now - clkAt) / 1000 * (audio.playbackRate || 1);
+  if (ct !== clkBase && Math.abs(ct - guess) > 0.25) { clkBase = ct; clkAt = now; return ct; }
+  if (ct > guess) { clkBase = ct; clkAt = now; return ct; }
+  return guess;
+}
+function ovSwap(html) {
+  const c = $('#ovCur'); c.innerHTML = html; c.classList.remove('ov-in'); void c.offsetWidth; c.classList.add('ov-in');
+  const n = $('#ovNext'); n.classList.remove('ov-in'); void n.offsetWidth; n.classList.add('ov-in');
+}
+function lyrScroll(el) { const box = $('#lyrics'); box.scrollTo({ top: el.offsetTop - box.clientHeight * .4, behavior: 'smooth' }); }
 function syncLyrics() {
   if (!lineData.length) return;
-  const t = audio.currentTime - (SONGS[cur].synced ? LAG : 0);
+  const t = smoothTime() - (SONGS[cur].synced ? LAG : 0);
   const g = gaps.findIndex(x => t >= x.start && t < x.end);
   if (g !== activeGap) {
     if (activeGap >= 0) gaps[activeGap].el.classList.remove('cur');
@@ -247,8 +277,8 @@ function syncLyrics() {
     if (g >= 0) {
       const el = gaps[g].el; el.classList.add('cur');
       lineEls.forEach(e => { if (e.classList.contains('cur')) { e.classList.remove('cur'); e.classList.add('past'); e.querySelectorAll('.w').forEach(w => w.classList.add('sung')); } });
-      const box = $('#lyrics'); box.scrollTop = el.offsetTop - box.clientHeight * .4;
-      $('#ovCur').innerHTML = '<span class="ovgap"><i></i><i></i><i></i></span>';
+      lyrScroll(el);
+      ovSwap('<span class="ovgap"><i></i><i></i><i></i></span>');
       $('#lyricOverlay').dataset.v = '';
       const nx = lineData.find(l => l.t >= gaps[g].end - .2);
       $('#ovNext').textContent = nx ? nx.l : '';
@@ -276,10 +306,11 @@ function syncLyrics() {
     activeLine = k;
     if (k >= 0) {
       grp.forEach(j => { lineEls[j].classList.add('cur'); lineEls[j].classList.remove('past'); lineEls[j].querySelectorAll('.w').forEach(w => w.classList.remove('sung')); });
-      const el = lineEls[k];
-      const box = $('#lyrics'); box.scrollTop = el.offsetTop - box.clientHeight * .4;
+      lyrScroll(lineEls[k]);
     }
-    $('#ovCur').innerHTML = k >= 0 ? grp.map(j => `<div class="ovl${lineData[j].v ? ' v' + lineData[j].v : ''}">${lineEls[j].innerHTML}</div>`).join('') : '';
+    { const html = k >= 0 ? grp.map(j => `<div class="ovl${lineData[j].v ? ' v' + lineData[j].v : ''}">${lineEls[j].innerHTML}</div>`).join('') : '';
+      const sameLine = grp.length > 1 && $('#ovCur').querySelectorAll('.ovl').length && gkey.startsWith(String(grp[0]) + ',');
+      if (sameLine) $('#ovCur').innerHTML = html; else ovSwap(html); }
     $('#lyricOverlay').dataset.v = (k >= 0 && lineData[k].v) || '';
     { const nx = lineData.slice(k + 1).find(l => !l.ov); $('#ovNext').textContent = nx ? nx.l : ''; }
   }
@@ -390,12 +421,13 @@ function buildTracks() {
   const shown = pool.filter(x => { const h = searchHit(x.s, q); if (h.lyric) HITS[x.s.id] = h.lyric; return h.ok; }).filter(x => (mine || f.type === 'All' || songType(x.s) === f.type) && (f.style === 'All' || songStyles(x.s).includes(f.style)));
   if (f.sort === 'az') shown.sort((a, b) => a.s.title.localeCompare(b.s.title));
   else if (f.sort === 'singer') shown.sort((a, b) => a.s.singer.localeCompare(b.s.singer) || a.n - b.n);
+  else if (f.sort === 'voice' || f.sort === 'voicem') { const o = f.sort === 'voice' ? { f: 0, m: 1, mix: 2, none: 3 } : { m: 0, f: 1, mix: 2, none: 3 }; shown.sort((a, b) => (o[a.s.voice] ?? 3) - (o[b.s.voice] ?? 3) || a.n - b.n); }
   const box = $('.song-filters');
   box.innerHTML = `
     <div class="row filters"><span class="lbl">Type</span>${chips(types, 'type')}${spares.length ? `<label class="sparesw" title="Spares are other versions and cut tracks"><input type="checkbox" id="spareToggle"${sp ? ' checked' : ''}> Show spares (${spares.length})</label>` : ''}</div>
     <div class="row filters"><span class="lbl">Style</span>${chips(styles, 'style')}</div>
     <div class="row filters"><span class="lbl">Sort</span>
-      <select aria-label="Sort"><option value="order">${mine ? 'My order' : 'Story order'}</option><option value="az">A to Z</option><option value="singer">By singer</option></select>
+      <select aria-label="Sort"><option value="order">${mine ? 'My order' : 'Story order'}</option><option value="az">A to Z</option><option value="singer">By singer</option><option value="voice">Female singers first</option><option value="voicem">Male singers first</option></select>
       <span class="viewsw"><button data-k="view" data-v="list" class="${f.view === 'list' ? 'on' : ''}" title="List view">☰ List</button><button data-k="view" data-v="grid" class="${f.view === 'grid' ? 'on' : ''}" title="Grid view">▦ Grid</button></span>
       <span class="count">${shown.length} of ${pool.length} songs${sp ? ` (incl. ${shown.filter(x => x.s.spare).length} spares)` : ''}</span></div>
     ${mine && pool.length > 1 ? `<div class="drag-hint">${dragOn ? 'Drag the ⠿ handle on a song to change what plays next.' : 'Set the sort to "My order" and style to "Any style" to drag songs around.'}</div>` : ''}`;
@@ -408,7 +440,7 @@ function buildTracks() {
   VIEW = shown.map(x => x.i);
   $('#tracks').innerHTML = shown.length ? shown.map((x, k) => card(x.s, x.i, mine ? k + 1 : (x.s.spare ? 'S' + String(x.n).padStart(2, '0') : x.n))).join('') : `<div class="empty">${mine && !pool.length ? 'Your playlist is empty. Tap the ☆ on any song to add it here.' : (f.q ? 'No songs match "' + esc(f.q) + '". Try fewer words, or turn on Show spares.' : 'No songs match these filters.')}</div>`;
   if (dragOn) document.querySelectorAll('#tracks .track .drag').forEach(h => h.addEventListener('pointerdown', startDrag));
-  document.querySelectorAll('#tracks .track .fav').forEach(b => b.onclick = e => { e.stopPropagation(); const id = b.dataset.id; FAVS.has(id) ? FAVS.delete(id) : FAVS.add(id); saveFavs(); buildTracks(); });
+  document.querySelectorAll('#tracks .track .fav').forEach(b => b.onclick = e => { e.stopPropagation(); const id = b.dataset.id; FAVS.has(id) ? FAVS.delete(id) : FAVS.add(id); saveFavs(); buildTracks(); syncFavBtn(); });
   document.querySelectorAll('#tracks .track').forEach(t => t.onclick = () => { load(+t.dataset.i, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   document.querySelectorAll('#tracks .track, #ahSongs .track').forEach(t => t.classList.toggle('playing', +t.dataset.i === cur));
 }
@@ -482,6 +514,20 @@ Promise.all([fetch('data/site.json?v=' + Date.now()).then(r => r.json()), fetch(
   load(qi >= 0 ? qi : 0, false);
   if (q.get('t')) { audio.addEventListener('loadedmetadata', () => { audio.currentTime = +q.get('t'); if (q.has('play')) play(); }, { once: true }); }
 });
+/* keep an open tab's lyrics fresh: re-read the song data when the tab comes back after a while */
+let lastData = Date.now();
+function refreshData() {
+  if (Date.now() - lastData < 60000) return; lastData = Date.now();
+  Promise.all([fetch('data/site.json?v=' + Date.now()).then(r => r.json()), fetch('data/spares.json?v=' + Date.now()).then(r => r.json())]).then(([d, sp]) => {
+    const by = {}; d.songs.concat(sp.songs).forEach(x => by[x.id] = x);
+    const s0 = SONGS[cur], before = s0 && JSON.stringify(s0.lines);
+    SONGS.forEach(x => { const n = by[x.id]; if (n) { x.lines = n.lines; x.synced = n.synced; } });
+    if (s0 && JSON.stringify(s0.lines) !== before) buildLyrics(s0);
+  }).catch(() => {});
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshData(); });
+window.addEventListener('focus', refreshData);
+audio.addEventListener('play', refreshData);
   /* ---------- search ---------- */
   const inp = document.getElementById('songSearch'), clr = document.getElementById('searchClear');
   if (!inp) return;
