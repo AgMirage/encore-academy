@@ -279,3 +279,6 @@ body.is-dragging,body.is-dragging *{cursor:grabbing!important;user-select:none}
 .song-search input::-webkit-search-cancel-button{display:none}
 .song-search button{position:absolute;right:8px;background:none;border:0;color:var(--soft);font-size:15px;cursor:pointer;padding:6px 8px}
 .track .lyhit{font:italic 13px var(--sans);color:var(--gold);opacity:.9;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ah-songs-h{max-width:1100px;margin:28px auto 12px;font-family:var(--serif);font-size:26px}
+.ah-songs-h small{font:500 13px var(--sans);color:var(--soft);opacity:.8;margin-left:8px}
+.ah-songs{max-width:1100px;margin:0 auto}

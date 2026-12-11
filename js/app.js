@@ -137,7 +137,7 @@ function load(i, autoplay) {
   $('#secretBtn').style.display = sb.innerHTML ? '' : 'none';
   $('#secretBtn').textContent = s.secret ? 'Reveal the secret' : 'What it feels like';
   buildLyrics(s);
-  document.querySelectorAll('.track').forEach(t => t.classList.toggle('playing', +t.dataset.i === cur));
+  document.querySelectorAll('#tracks .track, #ahSongs .track').forEach(t => t.classList.toggle('playing', +t.dataset.i === cur));
   document.title = `${s.title} · Encore Academy`;
   if (autoplay) play();
 }
@@ -152,7 +152,7 @@ $('#prevBtn').onclick = () => audio.currentTime > 4 ? (audio.currentTime = 0) : 
 $('#nextBtn').onclick = () => next();
 function grpIdx() {
   if (VIEW.includes(cur)) return VIEW;
-  const sp = !!(SONGS[cur] && SONGS[cur].spare); return SONGS.map((s, i) => i).filter(i => !!SONGS[i].spare === sp);
+  const sp = !!(SONGS[cur] && SONGS[cur].spare), af = !!(SONGS[cur] && SONGS[cur].after); return SONGS.map((s, i) => i).filter(i => !!SONGS[i].spare === sp && !!SONGS[i].after === af);
 }
 function next(auto) {
   const g = grpIdx(), p = g.indexOf(cur);
@@ -357,6 +357,13 @@ function searchHit(s, q) {
   const all = norm((s.lines || []).filter(l => l.l).map(l => l.l).join(' '));
   return all.includes(q) ? { ok: true, lyric: '' } : { ok: false };
 }
+function buildAhSongs() {
+  const box = document.getElementById('ahSongs'); if (!box) return;
+  const L = SONGS.map((s, i) => ({ s, i })).filter(x => x.s.after);
+  box.previousElementSibling.hidden = box.hidden = !L.length;
+  box.innerHTML = L.map((x, k) => `<div class="track" data-i="${x.i}"><img src="img/${x.s.art}.jpg" alt="" loading="lazy"><span class="num">${String(k + 1).padStart(2, '0')}</span><div class="meta"><div class="tt">${esc(x.s.title)}</div><div class="ts">${esc(x.s.singer)} · ${esc(x.s.genre)}</div></div><span class="sparetag">18+</span></div>`).join('');
+  box.querySelectorAll('.track').forEach(t => t.onclick = () => { document.querySelector('.tab[data-tab="music"]').click(); load(+t.dataset.i, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+}
 function buildTracks() {
   const card = (s, i, n) => `
     <div class="track${s.spare ? ' spare' : ''}" data-i="${i}" data-id="${s.id}">${dragOn ? '<span class="drag" title="Drag to change the order">⠿</span>' : ''}
@@ -369,7 +376,7 @@ function buildTracks() {
   const f = FILT, sp = f.spares, mine = f.type === 'My playlist';
   const dragOn = mine && f.sort === 'order' && f.style === 'All';
   const favList = [...FAVS];
-  const all = SONGS.map((s, i) => ({ s, i }));
+  const all = SONGS.map((s, i) => ({ s, i })).filter(x => !x.s.after);
   const main = all.filter(x => !x.s.spare), spares = all.filter(x => x.s.spare);
   main.forEach((x, k) => x.n = k + 1); spares.forEach((x, k) => x.n = k + 1);
   const pool = mine ? favList.map(id => all.find(x => x.s.id === id)).filter(x => x && (sp || !x.s.spare)) : sp ? main.concat(spares) : main;
@@ -401,9 +408,9 @@ function buildTracks() {
   VIEW = shown.map(x => x.i);
   $('#tracks').innerHTML = shown.length ? shown.map((x, k) => card(x.s, x.i, mine ? k + 1 : (x.s.spare ? 'S' + String(x.n).padStart(2, '0') : x.n))).join('') : `<div class="empty">${mine && !pool.length ? 'Your playlist is empty. Tap the ☆ on any song to add it here.' : (f.q ? 'No songs match "' + esc(f.q) + '". Try fewer words, or turn on Show spares.' : 'No songs match these filters.')}</div>`;
   if (dragOn) document.querySelectorAll('#tracks .track .drag').forEach(h => h.addEventListener('pointerdown', startDrag));
-  document.querySelectorAll('.track .fav').forEach(b => b.onclick = e => { e.stopPropagation(); const id = b.dataset.id; FAVS.has(id) ? FAVS.delete(id) : FAVS.add(id); saveFavs(); buildTracks(); });
-  document.querySelectorAll('.track').forEach(t => t.onclick = () => { load(+t.dataset.i, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-  document.querySelectorAll('.track').forEach(t => t.classList.toggle('playing', +t.dataset.i === cur));
+  document.querySelectorAll('#tracks .track .fav').forEach(b => b.onclick = e => { e.stopPropagation(); const id = b.dataset.id; FAVS.has(id) ? FAVS.delete(id) : FAVS.add(id); saveFavs(); buildTracks(); });
+  document.querySelectorAll('#tracks .track').forEach(t => t.onclick = () => { load(+t.dataset.i, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.querySelectorAll('#tracks .track, #ahSongs .track').forEach(t => t.classList.toggle('playing', +t.dataset.i === cur));
 }
 
 /* ---------- cast / endings ---------- */
@@ -445,7 +452,7 @@ function buildEndings(list) {
 }
 
 Promise.all([fetch('data/site.json?v=' + Date.now()).then(r => r.json()), fetch('data/spares.json?v=' + Date.now()).then(r => r.json()).catch(() => ({ songs: [] }))]).then(([d, sp]) => {
-  SONGS = d.songs.filter(s => !s.spare).concat(sp.songs.map(s => Object.assign(s, { spare: true }))); buildTracks(); buildCast(d.cast); buildEndings(d.endings);
+  SONGS = d.songs.filter(s => !s.spare).concat(sp.songs.map(s => Object.assign(s, { spare: true }))); buildTracks(); buildAhSongs(); buildCast(d.cast); buildEndings(d.endings);
   const q = new URLSearchParams(location.search), qi = SONGS.findIndex(s => s.id === q.get('song'));
   const fsp = SONGS.findIndex(x => x.spare);
   load(qi >= 0 ? qi : 0, false);
