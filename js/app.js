@@ -439,7 +439,7 @@ function buildCast(cast) {
   f.innerHTML = groups.map((g, i) => `<button class="${i ? '' : 'on'}" data-g="${g}">${g}</button>`).join('');
   const grid = $('#castGrid');
   const render = g => {
-    grid.innerHTML = cast.filter(c => g === 'All' || c.group === g).map(c => `<img src="cards/${c.file}.jpg" alt="${c.name}" loading="lazy">`).join('');
+    grid.innerHTML = cast.filter(c => g === 'All' || c.group === g).map(c => `<img src="cards/${c.file}.jpg?v=2" alt="${c.name}" loading="lazy">`).join('');
     const imgs = [...grid.querySelectorAll('img')]; imgs.forEach(im => im.onclick = () => openLB(im.src, imgs.map(x => x.src)));
   };
   f.querySelectorAll('button').forEach(b => b.onclick = () => { f.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); render(b.dataset.g); });
