@@ -1,0 +1,98 @@
+[
+{
+"name": "cover",
+"refs": [
+"vivienne-playing",
+"roxanne-uniform",
+"background-grand-hall"
+],
+"prompt": "New, separate image, unrelated to the last ones. Match the art style of the first attached image exactly: elegant ethereal anime illustration, soft painterly digital art, delicate linework, dreamy luminous light, glowing particles, sparkles and soft bloom light. Rich, multi-color background that fits the scene. The Grand Hall at night, red velvet seats. Foreground, back row: a lone student seen from behind, navy blazer, holding a cello case, a small crimson holographic panel glowing beside their head. Far away on the bright stage: a crimson-haired girl with an electric guitar, blazing with fire-colored light, the crowd turned toward her. Nobody looks at the student in the back. Red and gold palette. Portrait orientation, 2:3. No text, no letters, no numbers, no watermark. Any floating window is an EMPTY glowing holographic panel with abstract lines only."
+},
+{
+"name": "scene_transmigration",
+"refs": [
+"vivienne-playing",
+"background-grand-hall"
+],
+"prompt": "New, separate image, unrelated to the last ones. Match the art style of the first attached image exactly: elegant ethereal anime illustration, soft painterly digital art, delicate linework, dreamy luminous light, glowing particles, sparkles and soft bloom light. Rich, multi-color background that fits the scene. A student seen from behind, slumped in a red velvet seat in a packed opera-house hall, just waking up, one hand raised to their head. A pale-blue empty holographic panel hovers in the air in front of them. Other students all face the stage, unaware. Wide landscape, 16:9. No text, no letters, no numbers, no watermark. Any floating window is an EMPTY glowing holographic panel with abstract lines only."
+},
+{
+"name": "scene_deathflag",
+"refs": [
+"vivienne-playing",
+"background-academy-exterior"
+],
+"prompt": "New, separate image, unrelated to the last ones. Match the art style of the first attached image exactly: elegant ethereal anime illustration, soft painterly digital art, delicate linework, dreamy luminous light, glowing particles, sparkles and soft bloom light. Rich, multi-color background that fits the scene. Night. One wing of an elegant stone academy on a canal is on fire, orange flames and smoke; around the burning wing the air looks strangely silent and gray, sound draining away. In the foreground on a canal bridge a small silhouette of a student watching, with a red warning-glow panel hovering beside them. Wide landscape, 16:9. No text, no letters, no numbers, no watermark. Any floating window is an EMPTY glowing holographic panel with abstract lines only."
+},
+{
+"name": "scene_systemwindow",
+"refs": [
+"vivienne-playing",
+"background-rainy-dorm"
+],
+"prompt": "New, separate image, unrelated to the last ones. Match the art style of the first attached image exactly: elegant ethereal anime illustration, soft painterly digital art, delicate linework, dreamy luminous light, glowing particles, sparkles and soft bloom light. Rich, multi-color background that fits the scene. Cozy cramped dorm room at night, rain on the window. POV: a hand reaching toward a large glowing blue holographic panel floating in mid-air, soft light on the hand and the desk. A violin case on the bed. Wide landscape, 16:9. No text, no letters, no numbers, no watermark. Any floating window is an EMPTY glowing holographic panel with abstract lines only."
+},
+{
+"name": "scene_vaultsecret",
+"refs": [
+"vivienne-playing",
+"background-grand-hall"
+],
+"prompt": "New, separate image, unrelated to the last ones. Match the art style of the first attached image exactly: elegant ethereal anime illustration, soft painterly digital art, delicate linework, dreamy luminous light, glowing particles, sparkles and soft bloom light. Rich, multi-color background that fits the scene. A vast dark vault under an opera house: rows of old dusty instruments behind iron bars. In the center, on a stone pedestal, one ancient crystal-and-silver instrument glows gold, eight faint musical notes of light circling it. A student's hand (seen from behind) is just touching it. Wide landscape, 16:9. No text, no letters, no numbers, no watermark. Any floating window is an EMPTY glowing holographic panel with abstract lines only."
+},
+{
+"name": "scene_firststep",
+"refs": [
+"vivienne-playing",
+"background-grand-hall",
+"sonata-spirit"
+],
+"prompt": "New, separate image, unrelated to the last ones. Match the art style of the first attached image exactly: elegant ethereal anime illustration, soft painterly digital art, delicate linework, dreamy luminous light, glowing particles, sparkles and soft bloom light. Rich, multi-color background that fits the scene. Grand Hall stage: a spirit stepping out of light for the first time, a tall graceful adult in a flowing gown made of starlight and sheet-music ribbons, edges dissolving into golden light, eyes opening. Students in the seats gasping and standing. Wide landscape, 16:9. No text, no letters, no numbers, no watermark. Any floating window is an EMPTY glowing holographic panel with abstract lines only."
+},
+{
+"name": "scene_wakeasvivienne",
+"refs": [
+"vivienne-playing",
+"vivienne-uniform"
+],
+"prompt": "New, separate image, unrelated to the last ones. Match the art style of the first attached image exactly: elegant ethereal anime illustration, soft painterly digital art, delicate linework, dreamy luminous light, glowing particles, sparkles and soft bloom light. Rich, multi-color background that fits the scene. Vivienne (silver-white hair, ice-blue eyes, from the reference) sitting up in a luxurious canopy bed at dawn, startled, looking at her own hands. A pale-blue empty holographic panel floats beside the bed. Frost patterns on the window. Wide landscape, 16:9. No text, no letters, no numbers, no watermark. Any floating window is an EMPTY glowing holographic panel with abstract lines only."
+},
+{
+"name": "scene_affinity",
+"refs": [
+"vivienne-playing",
+"roxanne-uniform"
+],
+"prompt": "New, separate image, unrelated to the last ones. Match the art style of the first attached image exactly: elegant ethereal anime illustration, soft painterly digital art, delicate linework, dreamy luminous light, glowing particles, sparkles and soft bloom light. Rich, multi-color background that fits the scene. Roxanne (crimson hair, from the reference) in a navy blazer, arms crossed, scowling and blushing at the viewer in a school corridor; a small glowing pink heart-shaped holographic panel floats above her head. Comedic, cute. Wide landscape, 16:9. No text, no letters, no numbers, no watermark. Any floating window is an EMPTY glowing holographic panel with abstract lines only."
+},
+{
+"name": "scene_lostscore",
+"refs": [
+"vivienne-playing"
+],
+"prompt": "New, separate image, unrelated to the last ones. Match the art style of the first attached image exactly: elegant ethereal anime illustration, soft painterly digital art, delicate linework, dreamy luminous light, glowing particles, sparkles and soft bloom light. Rich, multi-color background that fits the scene. A hidden attic practice room at the top of a stone tower, moonlight through a round window. On an old music stand, a sheet of music glows gold, notes lifting off the paper like fireflies. A student seen from behind, reaching for it. Wide landscape, 16:9. No text, no letters, no numbers, no watermark. Any floating window is an EMPTY glowing holographic panel with abstract lines only."
+},
+{
+"name": "scene_silentcurtain",
+"refs": [
+"vivienne-playing",
+"background-grand-hall"
+],
+"prompt": "New, separate image, unrelated to the last ones. Match the art style of the first attached image exactly: elegant ethereal anime illustration, soft painterly digital art, delicate linework, dreamy luminous light, glowing particles, sparkles and soft bloom light. Rich, multi-color background that fits the scene. The canon bad ending: a grand concert stage at night, the whole audience frozen and gray, colors drained, and above the stage a colossal faint figure of a god made of shattered light and broken strings rising, eyes like empty stars. Awe and dread. Wide landscape, 16:9. No text, no letters, no numbers, no watermark. Any floating window is an EMPTY glowing holographic panel with abstract lines only."
+},
+{
+"name": "scene_redline",
+"refs": [
+"vivienne-playing"
+],
+"prompt": "New, separate image, unrelated to the last ones. Match the art style of the first attached image exactly: elegant ethereal anime illustration, soft painterly digital art, delicate linework, dreamy luminous light, glowing particles, sparkles and soft bloom light. Rich, multi-color background that fits the scene. A torn page of a glowing story script floating in darkness, its lines of light being rewritten by a hand of golden light; fragments of the academy (a violin, a guitar, a stage) reflected in the floating shards. Abstract, symbolic. Wide landscape, 16:9. No text, no letters, no numbers, no watermark. Any floating window is an EMPTY glowing holographic panel with abstract lines only."
+},
+{
+"name": "scene_choirwatch",
+"refs": [
+"vivienne-playing",
+"lucia-portrait"
+],
+"prompt": "New, separate image, unrelated to the last ones. Match the art style of the first attached image exactly: elegant ethereal anime illustration, soft painterly digital art, delicate linework, dreamy luminous light, glowing particles, sparkles and soft bloom light. Rich, multi-color background that fits the scene. Prof. Lucia Rinaldi (from the reference) in a dim cathedral-like choir loft, candlelight, looking down over a balcony with a cold small smile, as if she has just noticed someone who shouldn't exist. Wide landscape, 16:9. No text, no letters, no numbers, no watermark. Any floating window is an EMPTY glowing holographic panel with abstract lines only."
+}
+]
