@@ -16,7 +16,7 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   window.scrollTo({top: 0, behavior: 'smooth'});
 });
 let startTab = location.hash.slice(1);
-const STARTER = ['encore', 'thin-ice', 'fight-me', 'noon', 'born-for-the-crown', 'fiesta-heart', 'unwritten', 'no-time', 'double-agent', 'the-song-i-cant-play', 'voice-in-your-ear', 'final-concert'];
+const STARTER = ['fight-me', 'noon', 'my-own-song', 'thin-ice', 'copycat', 'fiesta-heart', 'let-you-win', 'born-for-the-crown', 'unwritten', 'no-time', 'voice-in-your-ear', 'final-concert'];
 const FILT = { type: startTab === 'spares' ? 'All' : 'Begin here', spares: startTab === 'spares' || localStorage.getItem('encSpares') === '1', style: 'All', q: '', sort: 'order', view: localStorage.getItem('encView') || 'list' };
 if (startTab === 'spares') { localStorage.setItem('encSpares', '1'); startTab = 'music'; history.replaceState(null, '', '#music'); }
 if (startTab) { const b = document.querySelector(`.tab[data-tab="${startTab}"]`); if (b) b.click(); }
