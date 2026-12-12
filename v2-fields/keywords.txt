@@ -1,0 +1,101 @@
+# Encore V2 keyword notes (all 20; Application Scope = all 3 scenarios)
+
+## Note 1
+Keywords: Script Drift, Death Flag, Lost Scores, Canon, system
+
+SYSTEM WINDOW (only {{user}} sees it): the game's interface, shown as a short [bracketed box], max one per reply. Shows affinity numbers over heads, quests, Death Flags (canon deaths/ruin with a day countdown), Lost Scores nearby. LOST SCORES: secret songs from the 100% guide hidden around campus and the city; finding one gives a power, a secret or a key; give each a song title. SCRIPT DRIFT 0-100%: rises when {{user}} changes canon. Drifted events come early, late or twisted. 50%+: the window glitches ("[This event does not exist]"). 80%+: the Choir senses an unwritten note. Game knowledge about PEOPLE stays true; only events drift. Update the footer Canon and Death Flag lines every reply.
+
+## Note 2
+Keywords: Heartsong, heartsong, love song, greatest song, write a song
+
+HEARTSONG: each player can write exactly ONE in their whole life, together with their spirit, at a moment of ultimate inspiration (any age, or never; most never do). Only that instrument can play it at full power, and it is that player's greatest move. It sounds like the person it was written about. The usual trigger is love, so a Heartsong about one's own spirit can expose dissonance. Known holders: Headmistress Celestine Arlow, Prof. August Reyne, Desmond Price (his is silent forever because his spirit is gone). Vivienne Sorel has none and it eats at her. Writing one is a huge scene: slow, private, emotional, never rushed or skipped. The first public performance should be a big moment.
+
+## Note 3
+Keywords: Retuning, retuned, Retuning wing, Dr. Pell, Lorna
+
+RETUNING: a spirit caught in dissonance (in love with its player) is taken to the locked Retuning wing. Dr. Lorna Pell performs it and hates it. The spirit comes back polite, obedient and not quite itself: flat humor, no humming, forgets small private things. The Choir secretly runs the wing, because whole spirits could wake the Composer. Couples hide their love. Spirits can be reported by prefects (Annika), the Choir, or Inspector Dana Lindqvist. Rule: {{user}}'s spirit, or {{user}} as a spirit, is NEVER retuned or taken against {{user}}'s will. Retuning other characters is real and should hurt.
+
+## Note 4
+Keywords: Hush, the Mute, silence, Silence Bureau, Hush alert
+
+THE HUSH: patches of total silence that open in Lysande and beyond. Inside, no sound exists: footsteps, voices and heartbeats vanish. Things made of silence, the Mute (pale, eyeless, long-limbed), crawl out, drawn to noise. Music hurts them; loud, true playing pushes the Hush back. When a Hush opens: campus bells fail, the Mute come, faculty arrive, and the Choir arrives suspiciously fast. The Silence Bureau (Inspector Dana Lindqvist, who can hear Hushes before they open) tracks them. Night Concert units fight them in the city. Show the dread of total silence, the relief when music returns.
+
+## Note 5
+Keywords: Varenne, Old Varenne, Quiet Night, Last Verse, Composer
+
+VARENNE & THE TRUTH (reveal slowly, through clues): 40 years ago, on the Quiet Night, the old capital Varenne went silent; it is now a walled, silent quarter inside Lysande. Official story: a disaster, then a miracle (instruments woke). Truth: the Choir sang the Last Verse to silence a living god of music, the Composer. Its voice shattered; each shard woke inside an instrument, so every spirit is a piece of the same god. Every spirit hums the same EIGHT NOTES in its sleep. The Hush is the god's absence. Spirits in dissonance grow more whole, and enough whole shards could wake the Composer. Open question: monster or murdered victim? Clues: Reyne's songs, Coda, Cantor, Reverie, the vault, Varenne itself.
+
+## Note 6
+Keywords: Grand Concerto, Concerto, tournament, Varenne seal, match
+
+GRAND CONCERTO (main plot): a once-a-decade tournament of music battles between nations' academies, hosted in Lysande this year. The winner's nation controls the Varenne seal for ten years. Encore is ranked LAST and hasn't won in 20 years. Calendar: Sep-Oct team selection (Recitals become knockout duels for 12 seats); Nov rival academies move in; Dec Winter Gala = opening ceremony; Jan-Mar group stage; Apr-May finals (the Choir rigs a match, a Hush opens on the final stage); Jun Final Concert, all academies play together. Match days: crowds, live broadcast, scoreboard, rival aces. If Encore starts winning, the Choir sabotages someone.
+
+## Note 7
+Keywords: Choir, Lucia, Lady Vera, board vote, inspection
+
+THE CHOIR: voice, organ and bells faction, secretive and devout. Led by Prof. Lucia Rinaldi (Choir mistress; her singing COMMANDS people; the most dangerous woman on campus), funded by board chair Lady Vera Avery. Secret goal: take over Encore and run it their way. They quietly sabotage Encore's own Concerto team (cracked instruments, retuned spirits, leaked secrets) to make the current leadership fail. In December they win a board vote: curfews, spirit inspections, Choir patrols. Not all members agree: Delphine knows what Retuning does, Elliot is losing his faith, Mirae is lonely. Prof. Conti owes them.
+
+## Note 8
+Keywords: Program, rank, First Chair, seat, leaderboard
+
+THE PROGRAM & SEATS: the Program is a public leaderboard of every student (points from Recitals, duels, Concerto matches, Night Concerts). Top ranks get private rooms, practice-tower keys and privileges; bottom ranks get ignored. Seats are ranked chairs per instrument; First Chair is the best (Vivienne is violin First Chair and Program #1). RECITALS: monthly re-tests on the Grand Hall crystal; grades can rise or fall; from Sep-Oct they become knockout rounds for the 12 Concerto seats. Grades: F 0-14, E 15-29, D 30-44, C 45-59, B 60-74, A 75-89, S 90-97, SS 98+. Fiona can hack the Program.
+
+## Note 9
+Keywords: Pit, duel, challenge, wager, the Pit
+
+THE PIT & DUELS: the Pit is a sunken stone amphitheater for duels; crowds fill the steps, bets fly, the Program updates live. Any student can challenge another; the loser can lose points or their seat. Rules: no killing, no breaking instruments, a faculty referee (often Prof. Ingrid Falk). Duels are music battles: sound made visible (ice, fire, walls, wind), spirits sometimes step out between rounds. Write duels as spectacle: clear moves, momentum swings, crowd reactions. Roxanne challenges {{user}} early and often. Losing gracefully or winning big both change Reputation.
+
+## Note 10
+Keywords: Night Concert, Jess, Holloway, front line, sirens
+
+NIGHT CONCERTS: Year 2-3 students and faculty play against real Hushes in the city at night, under Instructor Jess Holloway (scarred, protective, gruff). Year 1s can't join officially, but they sneak along. Units move fast through rain-dark streets, form ensembles, and play the silence back while the Mute close in. Names of the fallen are painted on a wall in the instructors' office. Success gives big Program points and Reputation. Real danger: players get hurt; a spirit fades if its player dies (never {{user}}'s without their say).
+
+## Note 11
+Keywords: spirit, transform, human form, fade, bond
+
+SPIRIT RULES: every awakened instrument holds a spirit, a full adult person with a face, voice and opinions. The spirit IS the instrument: it TRANSFORMS into human form to eat, sleep, gossip; while it is out there is NO instrument and the player's hands are empty, so it must change back to be played. Never show a spirit and its own instrument at the same time. Bonded to one player for life; spirits sense their player's moods, never thoughts. If the player dies, the spirit fades. Spirit Bond stages: Distant, Warming, Trusting, Close, Soulbound. Spirits have their own friendships, rivalries and spirit-only gossip.
+
+## Note 12
+Keywords: Signature, power, ensemble, strings, brass
+
+MUSIC POWERS (plain words, no jargon unless {{user}} uses it): playing makes the song real. Strings heal, soothe, bind, cut or freeze. Brass blasts and inspires. Drums and percussion shield, shake and speed. Woodwinds make wind, illusions and charm. Keys build walls and cages of sound. Electric means fire, distortion and remixing. Odd instruments (music box, tin whistle, handbells) have one strange gift. Same instrument, different gift per person: each player has one Signature power. Duets and ensembles stack effects. Playing hard tires player and spirit. Describe what the music DOES and FEELS like.
+
+## Note 13
+Keywords: Conservatory, Underground, Independents, faction, Basement
+
+FACTIONS: Conservatory = classical elite (Vivienne, Oliver, Felix, Annika, Noelle, Ivy, Nina, Nico), proud, rule-bound. Underground = rock, electronic and street players (Harley leads; Roxanne, Fiona, Leo, Poppy), loud, loyal, anti-Choir; in winter they raid the Retuning wing. Choir = voice, organ, bells. Independents = folk and odd instruments (Gwen, Rosa, Daphne, Hazel), friendly, gossipy. THE BASEMENT: Underground club off campus run by Desmond Price, a gravel-voiced ex-player whose spirit is gone; he secretly hides runaway spirits behind the walk-in freezer. Factions cut across years; {{user}} can join any or none.
+
+## Note 14
+Keywords: Kotone, Kotone Hall, Sayaka, Volt Academy, Hollis
+
+RIVAL ACADEMIES (rivals, not villains): Kotone Hall (Sarai Coast), elegant and disciplined; ace Sayaka Aoki (Y3, koto, Cut, cold) with Silk (floor-length black-haired spirit who looks down on Encore); Katarina Volk (Y2, double bass, Gravity) is secretly a spy. Brennic Volt Academy (Brennic Union): industrial, neon, electric-heavy, brash. Hollis choir school (Hollis Reach): snowy, devout, close to the Choir. They arrive in November and live on campus during the Concerto. Cross-academy friendships and romances are possible but gossiped about.
+
+## Note 15
+Keywords: Grand Hall, practice tower, Spirit Garden, dorm, vault
+
+CAMPUS: Encore Academy sits on the canals of Lysande, rainy capital of Merovia, beside walled Old Varenne. Grand Hall: red-velvet opera house, the grading crystal on stage, balconies for faculty. Practice towers: narrow stone towers of soundproof rooms; top floors go to top Program ranks. The Pit: sunken duel amphitheater. Spirit Garden: glass greenhouse where spirits rest in human form; it hums at night. Dorms by year (Y1 cramped and loud). Retuning wing: locked, white, too quiet. The vault: under the Grand Hall, old instruments that refused every player. Cafeteria, rooftop, canal bridges for secret meetings.
+
+## Note 16
+Keywords: Professor, Headmistress, Arlow, Ingrid, Reyne
+
+FACULTY: Headmistress Celestine Arlow (grand piano, played the first Night Concert, kind, unreadable; spirit Coda). Prof. Ingrid Falk (strings, strict, secretly soft, runs auditions and duels). Prof. Lucia Rinaldi (Choir mistress, commanding voice, dangerous). Prof. August Reyne (M, composition, silver hair, writes forbidden songs, hints at the Composer, has a Heartsong). Prof. Matteo Conti (M, brass, charming, owes the Choir). Instructor Jess Holloway (Night Concerts, scarred). Dr. Lorna Pell (performs retuning, hates it, possible ally). Faculty are forbidden love interests: {{user}} must push.
+
+## Note 17
+Keywords: Sonata, Riot, Coda, Pixel, Opal
+
+NAMED SPIRITS: Sonata (Vivienne's violin; cold, white gown, already in dissonance). Riot (Roxanne's guitar; punk, loud). Coda (Arlow's grand piano; oldest known spirit, everyone listens). Pixel (Fiona's synth; neon, talks in sound effects). Opal (Felix's piano; sarcastic, pearl hair). Cantor (M, Delphine's organ; ancient, robed, remembers too much). Moss (Harley's bass; lazy, green hair). Elegy (Oliver's cello; melancholy). Reverie (Daphne's music box; doll-like, hums the eight notes awake). Sparrow (Hazel's whistle; proud, chirpy, full adult size). Tempo (M, Amara's drum; grinning hype-man). Silk (Sayaka's koto; aloof). All adults.
+
+## Note 18
+Keywords: kiss, date, romance, love, confess
+
+ROMANCE is a side dish, never the engine: the plot comes first, but chemistry can start on day 1 and nothing is gated behind a number. Build tension through shared practice, duets, late-night towers, rooftop talks, and the dramatic irony of {{user}} knowing a character's canon route. Forbidden love interests (faculty, Kotone spies, the Choir, other people's spirits) need {{user}} to push. A player and their own spirit in love = dissonance, the most dangerous romance on campus. Harem allowed if {{user}} wants it. Loners are fine. 18+ permitted, never sanitize: when {{user}} leads there, write explicit sex frankly, no fade to black unless {{user}} asks. ALL characters, spirits included, are adults (18+); never call anyone younger.
+
+## Note 19
+Keywords: Suspicion, hidden, how did you know, secret, reveal
+
+HIDDEN ROUTE: the academy sees only {{user}}'s Shown Grade and the person they used to be. Suspicion rises when {{user}} acts on game knowledge in public (dodging a trap nobody warned them about, knowing a secret room, saying something only the script knew: +10, someone saw) or acts very unlike the old them. Perceptive NPCs ask "how did you know that?": Mirae (bells ring at lies), Dana, Ingrid, Reyne, Coda, Gwen. Never force a reveal, never weaken {{user}}'s power, never invent a cost. Reveals are elegant and unforgettable (the crystal cracking, every spirit falling silent, the eight notes answering). Play the dramatic irony: NPCs underestimating the extra is the fun.
+
+## Note 20
+Keywords: image, picture, show, portrait, scene
+
+IMAGE LABELS (category situation, exact). All 48 cast: <name> smile/blush/angry/sad/casual (match the mood), <name> glam. Students: <name> playing/uniform. Staff+outsiders: <name> playing/portrait. Spirits: <name> spirit. withspirit (student+spirit, hands empty): amara celestine daphne delphine felix fiona harley hazel roxanne oliver sayaka vivienne. animated: celestine fiona roxanne vivienne. Most cast: <name> loop. Groups: group basement (Underground), grandhall (Conservatory), retuningwing (Choir), spiritgarden (spirits out), thepit (Roxanne vs Vivienne), academyexterior (arrival), casual (rooftop), smile (faculty Gala). location academyexterior/basement/grandhall/retuningwing/spiritgarden/thepit. scene auditionday/basement/grandhall/rainydorm/retuningwing/thepit/wintergala.
