@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Encore site stats</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0e0b16;color:#f3eefc;font-family:system-ui,-apple-system,sans-serif}
+.box{text-align:center;padding:32px}
+h1{font-size:18px;font-weight:600;opacity:.7;margin:0 0 24px}
+.row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.c{background:#1c1630;border-radius:14px;padding:20px 28px;min-width:140px}
+.n{font-size:40px;font-weight:700}
+.l{font-size:14px;opacity:.7;margin-top:4px}
+p{font-size:13px;opacity:.55;margin-top:24px;max-width:420px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>Encore Academy site stats</h1>
+<div class="row">
+<div class="c"><div class="n" id="visitors">…</div><div class="l">people (first visits)</div></div>
+<div class="c"><div class="n" id="visits">…</div><div class="l">visits</div></div>
+<div class="c"><div class="n" id="plays">…</div><div class="l">song plays</div></div>
+</div>
+<p>Counting started Dec 12, 2026. This browser is now marked as yours, so your own visits don't count.</p>
+</div>
+<script>
+try{localStorage.setItem('encOwner','1');}catch(e){}
+['visitors','visits','plays'].forEach(function(k){
+  fetch('https://abacus.jasoncameron.dev/get/agmirage-encore/'+k).then(function(r){return r.json();})
+  .then(function(j){document.getElementById(k).textContent=(j&&j.value!=null)?j.value:0;})
+  .catch(function(){document.getElementById(k).textContent='0';});
+});
+</script>
+</body>
+</html>

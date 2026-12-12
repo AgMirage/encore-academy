@@ -196,5 +196,19 @@
 <audio id="audio" preload="metadata" crossorigin="anonymous"></audio>
 <footer class="foot">Encore Academy · a story on ooc.ai · music made with Gemini and ChatGPT, art made with Grok and ChatGPT · site built with Claude</footer>
 <script src="js/app.js?v=1796894000"></script>
+<script>
+/* Visitor counter (abacus.jasoncameron.dev, no account). Kaia's own browser is skipped once she opens stats.html. */
+(function(){
+  try{
+    if(localStorage.getItem('encOwner'))return;
+    var B='https://abacus.jasoncameron.dev/hit/agmirage-encore/';
+    var hit=function(k){fetch(B+k).catch(function(){});};
+    if(!sessionStorage.getItem('encVisit')){sessionStorage.setItem('encVisit','1');hit('visits');}
+    if(!localStorage.getItem('encSeen')){localStorage.setItem('encSeen','1');hit('visitors');}
+    var a=document.getElementById('audio'),last='';
+    if(a)a.addEventListener('play',function(){if(a.currentSrc&&a.currentSrc!==last){last=a.currentSrc;hit('plays');}});
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
