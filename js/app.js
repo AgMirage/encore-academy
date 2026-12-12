@@ -16,7 +16,8 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   window.scrollTo({top: 0, behavior: 'smooth'});
 });
 let startTab = location.hash.slice(1);
-const FILT = { type: 'All', spares: startTab === 'spares' || localStorage.getItem('encSpares') === '1', style: 'All', q: '', sort: 'order', view: localStorage.getItem('encView') || 'list' };
+const STARTER = ['encore', 'thin-ice', 'fight-me', 'noon', 'born-for-the-crown', 'fiesta-heart', 'unwritten', 'no-time', 'double-agent', 'the-song-i-cant-play', 'voice-in-your-ear', 'final-concert'];
+const FILT = { type: startTab === 'spares' ? 'All' : 'Begin here', spares: startTab === 'spares' || localStorage.getItem('encSpares') === '1', style: 'All', q: '', sort: 'order', view: localStorage.getItem('encView') || 'list' };
 if (startTab === 'spares') { localStorage.setItem('encSpares', '1'); startTab = 'music'; history.replaceState(null, '', '#music'); }
 if (startTab) { const b = document.querySelector(`.tab[data-tab="${startTab}"]`); if (b) b.click(); }
 
@@ -418,15 +419,16 @@ function buildTracks() {
   const all = SONGS.map((s, i) => ({ s, i })).filter(x => !x.s.after);
   const main = all.filter(x => !x.s.spare), spares = all.filter(x => x.s.spare);
   main.forEach((x, k) => x.n = k + 1); spares.forEach((x, k) => x.n = k + 1);
-  const pool = mine ? favList.map(id => all.find(x => x.s.id === id)).filter(x => x && (sp || !x.s.spare)) : sp ? main.concat(spares) : main;
+  const begin = f.type === 'Begin here' && !norm(f.q);
+  const pool = mine ? favList.map(id => all.find(x => x.s.id === id)).filter(x => x && (sp || !x.s.spare)) : begin ? STARTER.map(id => all.find(x => x.s.id === id)).filter(Boolean) : sp ? main.concat(spares) : main;
   const types = ['All', 'Themes', 'Characters', 'Instrumentals', 'General'].filter(t => t === 'All' || (sp ? main.concat(spares) : main).some(x => songType(x.s) === t));
-  if (!types.includes(f.type) && f.type !== 'My playlist') f.type = 'All';
-  types.push('My playlist');
+  if (!types.includes(f.type) && f.type !== 'My playlist' && f.type !== 'Begin here') f.type = 'All';
+  types.unshift('Begin here'); types.push('My playlist');
   const styles = ['All', ...STYLES.map(([n]) => n)].filter(t => t === 'All' || pool.some(x => songStyles(x.s).includes(t)));
   if (!styles.includes(f.style)) f.style = 'All';
   const chips = (arr, key) => arr.map(t => `<button data-k="${key}" data-v="${t}" class="${f[key] === t ? 'on' : ''}">${t === 'All' ? (key === 'type' ? 'All songs' : 'Any style') : t}</button>`).join('');
   const q = norm(f.q); HITS = {};
-  const shown = pool.filter(x => { const h = searchHit(x.s, q); if (h.lyric) HITS[x.s.id] = h.lyric; return h.ok; }).filter(x => (mine || f.type === 'All' || songType(x.s) === f.type) && (f.style === 'All' || songStyles(x.s).includes(f.style)));
+  const shown = pool.filter(x => { const h = searchHit(x.s, q); if (h.lyric) HITS[x.s.id] = h.lyric; return h.ok; }).filter(x => (mine || f.type === 'Begin here' || f.type === 'All' || songType(x.s) === f.type) && (f.style === 'All' || songStyles(x.s).includes(f.style)));
   if (f.sort === 'az') shown.sort((a, b) => a.s.title.localeCompare(b.s.title));
   else if (f.sort === 'singer') shown.sort((a, b) => a.s.singer.localeCompare(b.s.singer) || a.n - b.n);
   else if (f.sort === 'voice' || f.sort === 'voicem') { const o = f.sort === 'voice' ? { f: 0, m: 1, mix: 2, none: 3 } : { m: 0, f: 1, mix: 2, none: 3 }; shown.sort((a, b) => (o[a.s.voice] ?? 3) - (o[b.s.voice] ?? 3) || a.n - b.n); }
@@ -438,6 +440,7 @@ function buildTracks() {
       <select aria-label="Sort"><option value="order">${mine ? 'My order' : 'Story order'}</option><option value="az">A to Z</option><option value="singer">By singer</option><option value="voice">Female singers first</option><option value="voicem">Male singers first</option></select>
       <span class="viewsw"><button data-k="view" data-v="list" class="${f.view === 'list' ? 'on' : ''}" title="List view">☰ List</button><button data-k="view" data-v="grid" class="${f.view === 'grid' ? 'on' : ''}" title="Grid view">▦ Grid</button></span>
       <span class="count">${shown.length} of ${pool.length} songs${sp ? ` (incl. ${shown.filter(x => x.s.spare).length} spares)` : ''}</span></div>
+    ${begin ? `<div class="drag-hint begin-hint">New here? These ${pool.length} are a good place to start, a mix of the big anthems and the quiet ones. Tap <b>All songs</b> for the full soundtrack (${main.length}).</div>` : ''}
     ${mine && pool.length > 1 ? `<div class="drag-hint">${dragOn ? 'Drag the ⠿ handle on a song to change what plays next.' : 'Set the sort to "My order" and style to "Any style" to drag songs around.'}</div>` : ''}`;
   const sel = box.querySelector('select'); sel.value = f.sort;
   sel.onchange = () => { f.sort = sel.value; buildTracks(); };
@@ -446,7 +449,7 @@ function buildTracks() {
   $('#tracks').classList.toggle('list', f.view === 'list');
   $('#sparesNote').hidden = !sp;
   VIEW = shown.map(x => x.i);
-  $('#tracks').innerHTML = shown.length ? shown.map((x, k) => card(x.s, x.i, mine ? k + 1 : (x.s.spare ? 'S' + String(x.n).padStart(2, '0') : x.n))).join('') : `<div class="empty">${mine && !pool.length ? 'Your playlist is empty. Tap the ☆ on any song to add it here.' : (f.q ? 'No songs match "' + esc(f.q) + '". Try fewer words, or turn on Show spares.' : 'No songs match these filters.')}</div>`;
+  $('#tracks').innerHTML = shown.length ? shown.map((x, k) => card(x.s, x.i, mine || begin ? k + 1 : (x.s.spare ? 'S' + String(x.n).padStart(2, '0') : x.n))).join('') : `<div class="empty">${mine && !pool.length ? 'Your playlist is empty. Tap the ☆ on any song to add it here.' : (f.q ? 'No songs match "' + esc(f.q) + '". Try fewer words, or turn on Show spares.' : 'No songs match these filters.')}</div>`;
   if (dragOn) document.querySelectorAll('#tracks .track .drag').forEach(h => h.addEventListener('pointerdown', startDrag));
   document.querySelectorAll('#tracks .track .fav').forEach(b => b.onclick = e => { e.stopPropagation(); const id = b.dataset.id; FAVS.has(id) ? FAVS.delete(id) : FAVS.add(id); saveFavs(); buildTracks(); syncFavBtn(); });
   document.querySelectorAll('#tracks .track').forEach(t => t.onclick = () => { load(+t.dataset.i, true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
