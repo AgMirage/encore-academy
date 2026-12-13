@@ -32,6 +32,7 @@ p{font-size:13px;opacity:.55;margin-top:24px;max-width:420px}
 <div class="c"><div class="n" id="visits">…</div><div class="l">visits</div></div>
 <div class="c"><div class="n" id="plays">…</div><div class="l">song plays</div></div>
 </div>
+<div id="tabs" style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:14px"></div>
 <table><thead><tr><th>#</th><th>Song</th><th class="r">Started</th><th class="r">Listened to the end</th></tr></thead><tbody id="songs"><tr><td colspan="4" class="sub">Loading songs…</td></tr></tbody></table>
 <button id="more" hidden>Show songs with 0 plays</button>
 <p>Counting started Dec 12, 2026. This browser is now marked as yours, so your own visits don't count.</p>
@@ -44,6 +45,7 @@ try{localStorage.setItem('encOwner','1');}catch(e){}
   .catch(function(){document.getElementById(k).textContent='0';});
 });
 
+(function(){var T=["music", "cast", "world", "endings", "afterhours"],N={"music": "Soundtrack", "cast": "Cast", "world": "The World", "endings": "Endings", "afterhours": "After Hours"};var box=document.getElementById('tabs');box.innerHTML='<div style="width:100%;opacity:.6;font-size:12px;text-transform:uppercase;letter-spacing:.04em">Tab opens (once per visit)</div>'+T.map(function(t){return '<span style="background:#1c1630;border-radius:8px;padding:6px 12px">'+N[t]+' <b id="t-'+t+'">…</b></span>';}).join('');T.forEach(function(t){fetch('https://abacus.jasoncameron.dev/get/agmirage-encore/t-'+t).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){document.getElementById('t-'+t).textContent=(j&&j.value)||0;}).catch(function(){document.getElementById('t-'+t).textContent='0';});});})();
 (async function(){
   var B='https://abacus.jasoncameron.dev/get/agmirage-encore/';
   var get=function(k){return fetch(B+k).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){return (j&&j.value)||0;}).catch(function(){return 0;});};
