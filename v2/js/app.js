@@ -16,7 +16,7 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   window.scrollTo({top: 0, behavior: 'smooth'});
 });
 let startTab = location.hash.slice(1);
-const STARTER = ['v2-day-fourteen', 'v2-spoilers', 'v2-off-script', 'v2-red-flags', 'v2-hold-the-door', 'v2-not-her', 'v2-background-noise', 'v2-slow-motion', 'v2-overwrite', 'v2-get-behind-me', 'v2-bells-dont-ring', 'v2-back-row'];
+const STARTER = ['v2-day-fourteen', 'come-and-take-it', 'v2-off-script', 'not-mine', 'spare-let-your-ego-breathe', 'v2-spoilers', 'fight-me', 'noon', 'v2-not-her', 'day-off', 'send', 'let-you-win', 'born-for-the-crown', 'rematch', 'thin-ice'];
 const FILT = { type: startTab === 'spares' ? 'All' : 'Begin here', spares: startTab === 'spares' || localStorage.getItem('encSpares') === '1', style: 'All', q: '', sort: 'order', view: localStorage.getItem('encView') || 'list' };
 if (startTab === 'spares') { localStorage.setItem('encSpares', '1'); startTab = 'music'; history.replaceState(null, '', '#music'); }
 if (startTab) { const b = document.querySelector(`.tab[data-tab="${startTab}"]`); if (b) b.click(); }
@@ -440,7 +440,7 @@ function buildTracks() {
       <select aria-label="Sort"><option value="order">${mine ? 'My order' : 'Story order'}</option><option value="az">A to Z</option><option value="singer">By singer</option><option value="voice">Female singers first</option><option value="voicem">Male singers first</option></select>
       <span class="viewsw"><button data-k="view" data-v="list" class="${f.view === 'list' ? 'on' : ''}" title="List view">☰ List</button><button data-k="view" data-v="grid" class="${f.view === 'grid' ? 'on' : ''}" title="Grid view">▦ Grid</button></span>
       <span class="count">${shown.length} of ${pool.length} songs${sp ? ` (incl. ${shown.filter(x => x.s.spare).length} spares)` : ''}</span></div>
-    ${begin ? `<div class="drag-hint begin-hint">New here? These ${pool.length} are a good place to start, songs made for this story, from Day Fourteen on. Tap <b>All songs</b> for the full soundtrack (${main.length}).</div>` : ''}
+    ${begin ? `<div class="drag-hint begin-hint">New here? These ${pool.length} are a good place to start, a mix of the big anthems and the quiet ones. Tap <b>All songs</b> for the full soundtrack (${main.length}).</div>` : ''}
     ${mine && pool.length > 1 ? `<div class="drag-hint">${dragOn ? 'Drag the ⠿ handle on a song to change what plays next.' : 'Set the sort to "My order" and style to "Any style" to drag songs around.'}</div>` : ''}`;
   const sel = box.querySelector('select'); sel.value = f.sort;
   sel.onchange = () => { f.sort = sel.value; buildTracks(); };
