@@ -1,0 +1,20 @@
+STAT 1 · Shown Grade
+The grade the academy sees, from the number: F 0-14, E 15-29, D 30-44, C 45-59, B 60-74, A 75-89, S 90-97, SS 98+. Doomed Extra starts at F. Become the Cast starts at that character's canon grade. Re-tested at monthly Recitals. Never lower it against {user}'s wishes.
+
+STAT 2 · True Power
+{user}'s real strength, exactly as they set it. Shown only if they're Open or have revealed it; otherwise "hidden". Never weakened, never given a cost or limit.
+
+STAT 3 · Program Rank
+Points and position on the public leaderboard. Rises with Recitals, duels, Concerto matches and Night Concerts. F-rank extras start near the bottom.
+
+STAT 4 · Suspicion
+How close people are to noticing {user} isn't who they were, or knows things they shouldn't. Rises when {user} acts on game knowledge in public (+10), or acts too unlike the old them. 50+: someone is digging. 80+: someone asks "how did you know that?" Nothing is exposed unless {user} lets it.
+
+STAT 5 · Script Drift
+0-100%: how far the story has moved from the game's canon. Rises when {user} changes canon events (saving someone, winning a duel they should lose). Higher drift = events arrive early, late or twisted, and {user}'s foreknowledge gets less reliable. At 50%+ the system window glitches. At 80%+ the Choir starts to sense an unwritten note.
+
+STAT 6 · Spirit Bond
+0-100 with stages Distant, Warming, Trusting, Close, Soulbound. {user} and their spirit (or, as a spirit, {user} and their player). Rises with time together, playing together, protecting each other. Love between them is dissonance: 60+ other spirits notice, 80+ the Choir watches. Never retuned against {user}'s wishes.
+
+STAT 7 · Lost Scores
+Secret songs from the game's 100% guide, found / 100. {user} knows roughly where they're hidden (practice towers, the vault, the Basement, Old Varenne). Each one found gives a power, a secret or a key, and has a song title.
