@@ -1,0 +1,41 @@
+/* V2 (I Became the Doomed Extra) overrides on top of ../css/style.css */
+body.v2{--gold:#9fe8ff;--accent:#7fd6ff;background:#0f1430}
+.v2 .crest{background:radial-gradient(circle at 35% 30%,#fff7,transparent 60%),conic-gradient(from 0deg,#2a5cff,#4fd6ff,#c9f3ff,#2a5cff);box-shadow:0 0 24px #4fd6ff88}
+.v2 .brand h1{font-size:28px;background:linear-gradient(90deg,#fff,#9fe8ff,#5b8cff,#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text}
+.v2 .top{background:linear-gradient(180deg,rgba(12,18,52,.88),rgba(12,18,52,.35))}
+.v2 .tab.active{background:linear-gradient(135deg,#fff,#9fe8ff);box-shadow:0 0 18px #9fe8ff77;color:#0f1a44}
+.section-title small{font-family:var(--sans);font-size:13px;color:var(--mute);margin-left:8px;letter-spacing:.04em}
+.flag{color:#ff6b7a}
+
+/* story tab */
+.v2-hero{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:24px;align-items:center;background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:10px;backdrop-filter:blur(10px)}
+.v2-cover{width:100%;border-radius:16px;display:block;box-shadow:0 10px 40px #0008}
+.v2-kicker{margin:0;color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.v2-pitch h2{font-family:var(--serif);font-size:34px;line-height:1.15;margin:6px 0 10px}
+.v2-pitch p{color:var(--soft);line-height:1.6;margin:0 0 10px;font-size:16px}
+.v2-pitch b{color:#fff}
+.sysbox{font:600 14px ui-monospace,Menlo,monospace;background:rgba(10,30,70,.7);border:1px solid #4fd6ff88;box-shadow:0 0 18px #4fd6ff33 inset;border-radius:10px;padding:10px 14px;margin:6px 0 12px;color:#bff0ff;display:grid;gap:4px}
+.v2-play{display:inline-block;margin:4px 0 0;padding:9px 18px;border-radius:999px;background:linear-gradient(135deg,#fff,#9fe8ff);color:#0f1a44;font-weight:700}
+a.v2-play{text-decoration:none}
+.v2-three{grid-template-columns:repeat(3,1fr)}
+.v2-four{grid-template-columns:repeat(4,1fr)}
+.v2-four .wcard h3{font-size:22px}
+.v2-four .wcard p{font-size:14px}
+
+/* canon tab */
+.canon-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:20px;align-items:start}
+.canon-wrap>img{width:100%;border-radius:22px;border:1px solid var(--line);position:sticky;top:96px}
+.canon{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.canon li{display:flex;gap:14px;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.canon .ch{flex:0 0 auto;font:700 12px var(--sans);color:#0f1a44;background:#9fe8ff;border-radius:999px;padding:4px 10px;height:fit-content;margin-top:2px}
+.canon b{font-family:var(--serif);font-size:20px}
+.canon small{color:var(--mute)}
+.canon p{margin:2px 0 4px;color:var(--soft);font-size:14px;line-height:1.5}
+.flagtag{display:inline-block;font:700 12px var(--sans);color:#ff8090;background:rgba(255,60,80,.12);border:1px solid #ff6b7a66;border-radius:8px;padding:2px 8px}
+
+@media(max-width:1000px){.v2-four{grid-template-columns:repeat(2,1fr)}.canon-wrap{grid-template-columns:1fr}.canon-wrap>img{position:static}}
+@media(max-width:760px){.v2-hero{grid-template-columns:1fr}.v2-cover{max-width:280px;margin:0 auto}.v2-three,.v2-four{grid-template-columns:1fr}.v2 .brand h1{font-size:20px}}
+.v2-pitch .v2-play{color:#0f1a44}
+.canon li{background:rgba(14,20,52,.62)}
+.flagtag{background:rgba(40,8,20,.55)}
+.v2 .tab{white-space:nowrap}

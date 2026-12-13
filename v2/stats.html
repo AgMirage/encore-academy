@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>V2 · Encore site stats</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0e0b16;color:#f3eefc;font-family:system-ui,-apple-system,sans-serif}
+.box{text-align:center;padding:32px;max-width:760px;width:100%}
+table{width:100%;border-collapse:collapse;margin-top:28px;text-align:left;font-size:15px}
+th{font-size:12px;font-weight:600;opacity:.6;text-transform:uppercase;letter-spacing:.04em;padding:8px 10px;border-bottom:1px solid #2c2446}
+td{padding:9px 10px;border-bottom:1px solid #201a33}
+td.n2{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+th.r{text-align:right}
+.sub{opacity:.55;font-size:13px}
+.tag{font-size:11px;background:#2c2446;border-radius:6px;padding:1px 6px;margin-left:6px;opacity:.8}
+#more{margin-top:14px;background:#2c2446;color:#f3eefc;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+h1{font-size:18px;font-weight:600;opacity:.7;margin:0 0 24px}
+.row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.c{background:#1c1630;border-radius:14px;padding:20px 28px;min-width:140px}
+.n{font-size:40px;font-weight:700}
+.l{font-size:14px;opacity:.7;margin-top:4px}
+p{font-size:13px;opacity:.55;margin-top:24px;max-width:420px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>V2 (Doomed Extra) site stats</h1>
+<div class="row">
+<div class="c"><div class="n" id="visitors">…</div><div class="l">people (first visits)</div></div>
+<div class="c"><div class="n" id="visits">…</div><div class="l">visits</div></div>
+<div class="c"><div class="n" id="plays">…</div><div class="l">song plays</div></div>
+</div>
+<table><thead><tr><th>#</th><th>Song</th><th class="r">Started</th><th class="r">Listened to the end</th></tr></thead><tbody id="songs"><tr><td colspan="4" class="sub">Loading songs…</td></tr></tbody></table>
+<button id="more" hidden>Show songs with 0 plays</button>
+<p>Counting started Dec 12, 2026. This browser is now marked as yours, so your own visits don't count.</p>
+</div>
+<script>
+try{localStorage.setItem('encOwner','1');}catch(e){}
+['visitors','visits','plays'].forEach(function(k){
+  fetch('https://abacus.jasoncameron.dev/get/agmirage-encorev2/'+k).then(function(r){return r.json();})
+  .then(function(j){document.getElementById(k).textContent=(j&&j.value!=null)?j.value:0;})
+  .catch(function(){document.getElementById(k).textContent='0';});
+});
+
+(async function(){
+  var B='https://abacus.jasoncameron.dev/get/agmirage-encorev2/';
+  var get=function(k){return fetch(B+k).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){return (j&&j.value)||0;}).catch(function(){return 0;});};
+  var main=(await (await fetch('../data/site.json',{cache:'no-store'})).json()).songs||[];
+  var sp=[];try{sp=(await (await fetch('../data/spares.json',{cache:'no-store'})).json()).songs||[];}catch(e){}
+  var all=main.map(function(s){return {id:s.id,t:s.title,who:s.singer,spare:false};}).concat(sp.map(function(s){return {id:s.id,t:s.title,who:s.singer,spare:true};}));
+  var i=0;
+  async function worker(){while(i<all.length){var s=all[i++];s.p=await get('p-'+s.id);s.f=await get('f-'+s.id);}}
+  await Promise.all([worker(),worker(),worker(),worker()]);
+  all.sort(function(a,b){return b.p-a.p||b.f-a.f;});
+  var tb=document.getElementById('songs'),esc=function(x){return String(x||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  function draw(showZero){
+    var L=all.filter(function(s){return showZero||s.p>0;});
+    tb.innerHTML=L.length?L.map(function(s,k){return '<tr><td class="sub">'+(k+1)+'</td><td>'+esc(s.t)+(s.spare?'<span class="tag">spare</span>':'')+'<div class="sub">'+esc(s.who)+'</div></td><td class="n2">'+s.p+'</td><td class="n2">'+s.f+'</td></tr>';}).join(''):'<tr><td colspan="4" class="sub">No song plays yet.</td></tr>';
+  }
+  draw(false);
+  var m=document.getElementById('more');m.hidden=false;
+  m.onclick=function(){draw(true);m.hidden=true;};
+})();
+</script>
+</body>
+</html>

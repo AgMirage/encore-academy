@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Became the Doomed Extra at Encore Academy</title>
+<meta name="description" content="I Became the Doomed Extra at Encore Academy: the soundtrack, the cast and the world. You know every route, every secret, every death. Starting with yours.">
+<meta property="og:title" content="I Became the Doomed Extra at Encore Academy">
+<meta property="og:description" content="You know every route, every secret, every death. Starting with yours.">
+<meta property="og:image" content="https://agmirage.github.io/encore-academy/v2/img/cover-title.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=1796894000">
+<link rel="stylesheet" href="css/v2.css?v=1">
+</head>
+<body class="v2">
+<canvas id="sky"></canvas>
+<div id="ambient"></div>
+
+<header class="top">
+  <div class="brand">
+    <div class="crest">♪</div>
+    <div>
+      <h1>I Became the Doomed Extra</h1>
+      <p class="tag">at Encore Academy · You know every death. Even yours.</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="music">Soundtrack</button>
+    <button class="tab" data-tab="story">The Story</button>
+    <button class="tab" data-tab="cast">Cast</button>
+    <button class="tab" data-tab="canon">The Canon</button>
+    <button class="tab" data-tab="world">The World</button>
+  </nav>
+</header>
+
+<main>
+  <!-- SOUNDTRACK -->
+  <section id="music" class="panel active">
+    <div class="listen-note"><b>New here?</b> In the story, these songs are the <b>Lost Scores</b>: secret tracks from the game's 100% guide, hidden all over campus. Read the <a href="#cast" data-go="cast">Cast</a> and <a href="#world" data-go="world">The World</a> first. Every song is sung by a character and hides their secret, so the lyrics won't make sense until you know who they are.</div>
+    <div id="musicPlayerSlot"></div>
+    <div class="player" id="player">
+      <div class="stage-wrap">
+        <div id="stage" class="stage">
+          <img id="stageArt" alt="">
+          <video id="stageVid" muted loop playsinline preload="none"></video>
+          <canvas id="viz"></canvas>
+          <div class="stage-glow"></div>
+          <div id="lyricOverlay" class="lyric-overlay">
+            <div id="ovCur" class="ov-cur"></div>
+            <div id="ovNext" class="ov-next"></div>
+          </div>
+          <button id="lvBtn" class="stage-btn" title="Visualizer with synced lyrics">Visualizer + lyrics</button>
+          <button id="fsBtn" class="stage-btn fs" title="Full screen">⤢</button>
+          <button id="fsPrev" class="stage-btn fs-skip prev" title="Previous song">⏮</button>
+          <button id="fsNext" class="stage-btn fs-skip next" title="Next song">⏭</button>
+          <button id="animBtn" class="stage-btn anim" title="Pause or play the animation">❚❚ Animation</button>
+        </div>
+
+        <div class="now">
+          <div class="now-text">
+            <div id="nowGenre" class="genre"></div>
+            <h2 id="nowTitle">Encore</h2>
+            <div id="nowSinger" class="singer"></div>
+          </div>
+          <button id="secretBtn" class="secret-btn">Reveal the secret</button>
+        </div>
+        <div id="secretBox" class="secret-box"></div>
+
+        <div class="controls">
+          <button id="prevBtn" class="ctl" aria-label="Previous">⏮</button>
+          <button id="playBtn" class="ctl play" aria-label="Play">▶</button>
+          <button id="nextBtn" class="ctl" aria-label="Next">⏭</button>
+          <span id="tCur" class="time">0:00</span>
+          <div id="seek" class="seek"><div id="seekFill" class="seek-fill"></div><div id="seekKnob" class="seek-knob"></div></div>
+          <span id="tDur" class="time">0:00</span>
+          <button id="loopBtn" class="ctl small" title="Repeat: off">↻<span id="loopOne" class="loop-one">1</span></button>
+          <button id="shufBtn" class="ctl small" title="Shuffle">⤮</button>
+          <button id="favBtn" class="ctl small fav-now" title="Add to My playlist">☆</button>
+        </div>
+      </div>
+
+      <div class="lyrics-wrap">
+        <div class="lyrics-head">Lyrics <span id="syncNote" class="sync-note"></span></div>
+        <div id="lyrics" class="lyrics"></div>
+        <p class="lyr-note">The songs are AI-sung and the lyrics are timed automatically, so now and then a word or a line's timing may be a little off.</p>
+      </div>
+    </div>
+
+    <h3 class="section-title">The Playlist</h3>
+    <p class="order-note">Played in order, the soundtrack roughly follows the school year: arrival, settling in, secrets and crushes, things going wrong, the Grand Concerto, and the finale.</p>
+    <div class="song-search"><span class="ico">⌕</span><input id="songSearch" type="search" placeholder="Search songs by title, singer or lyrics" autocomplete="off" aria-label="Search songs"><button id="searchClear" title="Clear search" hidden>✕</button></div>
+    <div class="song-filters" data-for="tracks"></div>
+    <p class="spares-note" id="sparesNote" hidden>Songs that didn't make the main soundtrack: other versions, cut tracks and B-sides. Kept here in case one of them is your favorite. Spares aren't canon, so their lyrics and secrets may not match the story.</p>
+    <div id="tracks" class="tracks"></div>
+  </section>
+
+
+  <!-- CAST -->
+  <section id="cast" class="panel">
+    <div class="intro-card">
+      <h2>The Cast</h2>
+      <p>48 students, faculty, outsiders and spirits. Tap a card to open it.</p>
+      <div class="cast-tools"><div class="song-search cast-search"><span class="ico">⌕</span><input id="castSearch" type="search" placeholder="Search the cast by name, instrument, spirit or song" autocomplete="off" aria-label="Search the cast"><button id="castClear" title="Clear search" hidden>✕</button></div>
+      <select id="castSort" aria-label="Sort the cast"><option value="default">Default order</option><option value="az">A to Z</option><option value="za">Z to A</option><option value="young">Age: youngest first</option><option value="old">Age: oldest first</option><option value="faction">By faction</option></select></div>
+      <div id="castFilters" class="filters"></div>
+    </div>
+    <p id="castNone" class="cast-none" hidden>No one matches that search.</p>
+    <div id="castGrid" class="card-grid"></div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" class="panel">
+    <div class="v2-hero">
+      <img class="v2-cover" src="img/cover-title.jpg" alt="I Became the Doomed Extra at Encore Academy">
+      <div class="v2-pitch">
+        <p class="v2-kicker">An original story on ooc.ai</p>
+        <h2>You know every route, every secret, every death. Starting with yours.</h2>
+        <p>You played <i>Encore Academy</i> a hundred times: the music academy game where instruments wake up as human spirits, the Grand Concerto decides everything, and the smiling Choir quietly takes over. You know how it ends. Badly, for everyone.</p>
+        <p>Now you've woken up inside it. Not as the heroine. As the <b>F-rank nobody with four lines of dialogue</b>, the one fans call <i>the Week 2 corpse</i>, because they burn to death on <b class="flag">Day 14</b>.</p>
+        <div class="sysbox"><div>[ STATUS ] Name: ??? · Grade: F · Role: Background Student</div><div class="flag">[ ⚠ DEATH FLAG ] Day 14 · East wing fire · Survival: 0%</div></div>
+        <p class="v2-play" id="v2Play">Coming soon to ooc.ai</p>
+      </div>
+    </div>
+    <h3 class="section-title">Three ways to play</h3>
+    <div class="world-grid v2-three">
+      <article class="wcard"><img src="img/first-step.jpg" loading="lazy" alt=""><div><h3>The Doomed Extra</h3><p>Survive Day 14, then rewrite the whole game. Hide behind your F and cheat with game knowledge from the shadows, or crack the grading crystal in front of everyone on day one.</p></div></article>
+      <article class="wcard"><img src="img/mc-vault.jpg" loading="lazy" alt=""><div><h3>Reborn as an Instrument</h3><p>Wake up as a spirit. Your player dies in two weeks and has no idea. Or you're the post-game vault secret nobody has ever managed to unlock.</p></div></article>
+      <article class="wcard"><img src="img/become-cast.jpg" loading="lazy" alt=""><div><h3>Become the Cast</h3><p>Wake up as any of the 48 characters, knowing exactly how their story ends, and decide whether it still has to.</p></div></article>
+    </div>
+    <h3 class="section-title">The system window <small>only you can see it</small></h3>
+    <div class="world-grid v2-four">
+      <article class="wcard"><img src="img/mc-system.jpg" loading="lazy" alt=""><div><h3>Affinity</h3><p>Numbers float over everyone's heads. You can watch the ice queen thaw, or watch the heroine start to suspect you.</p></div></article>
+      <article class="wcard"><img src="img/mc-deathflag.jpg" loading="lazy" alt=""><div><h3>Death Flags</h3><p>Red countdowns over the people the game kills. Yours says Day 14. Theirs come later, unless you get there first.</p></div></article>
+      <article class="wcard"><img src="img/mc-lostscore.jpg" loading="lazy" alt=""><div><h3>Lost Scores</h3><p>Secret songs from the 100% guide, hidden all over campus. Every one is a real track on this site's Soundtrack tab.</p></div></article>
+      <article class="wcard"><img src="img/red-score.jpg" loading="lazy" alt=""><div><h3>Script Drift</h3><p>How far the story has moved from the game. The higher it climbs, the less your guide knowledge can be trusted.</p></div></article>
+    </div>
+  </section>
+
+  <!-- CANON -->
+  <section id="canon" class="panel">
+    <div class="canon-wrap">
+      <img src="img/silent-curtain.jpg" alt="" loading="lazy">
+      <div>
+        <div class="intro-card"><h2>The Canon</h2><p>The game's seven chapters, the way they go if nobody interferes. You're the only one who knows. The 100% guide hinted at a True Ending nobody ever reached.</p></div>
+        <ol class="canon"><li><span class="ch">Ch 1</span><div><b>Audition Day</b> <small>Sep 1</small><p>Roxanne blazes the grading crystal. The extra scores an F.</p></div></li><li><span class="ch">Ch 2</span><div><b>Seat Duels</b> <small>Sep</small><p>Knockout duels for twelve Grand Concerto seats. On Day 14 a Hush opens in the east wing.</p><span class="flagtag">⚠ The extra dies in the fire</span></div></li><li><span class="ch">Ch 3</span><div><b>Rivals Arrive</b> <small>Nov</small><p>Kotone Hall moves in, and a spy moves in with them.</p><span class="flagtag">⚠ Amara expelled</span></div></li><li><span class="ch">Ch 4</span><div><b>Winter Gala</b> <small>Dec</small><p>The Choir wins the board vote: curfews and spirit inspections.</p><span class="flagtag">⚠ Sonata retuned</span></div></li><li><span class="ch">Ch 5</span><div><b>Group Stage</b> <small>Jan–Mar</small><p>The Underground raids the Retuning wing, and fails.</p><span class="flagtag">⚠ Moss retuned · Fiona expelled</span></div></li><li><span class="ch">Ch 6</span><div><b>Finals</b> <small>Apr–May</small><p>The Choir rigs a match. A Hush opens on the final stage.</p><span class="flagtag">⚠ Arlow dies · Coda fades</span></div></li><li><span class="ch">Ch 7</span><div><b>Final Concert</b> <small>Jun</small><p>Encore loses, the Choir takes the academy, and something buried wakes up.</p><span class="flagtag">⚠ Silent Curtain</span></div></li></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORLD -->
+  <section id="world" class="panel">
+    <div class="map-grid">
+      <figure class="map"><img src="img/map-world-route.jpg" loading="lazy" alt="World route map"><figcaption>The world, as the game's map screen shows it. Tap a map to see it full size.</figcaption></figure>
+      <figure class="map"><img src="img/map-academy-route.jpg" loading="lazy" alt="Academy route map"><figcaption>Encore Academy, on its hill above Lysande. Note the east wing.</figcaption></figure>
+    </div>
+    <div class="world-grid">
+      <article class="wcard"><img src="../img/background-grand-hall.jpg" loading="lazy" alt=""><div><h3>The Quiet Night</h3><p>Forty years ago the old capital of Varenne went silent in a single night. Within a month, musicians woke up holding instruments that hadn't existed a moment before, each with someone inside.</p></div></article>
+      <article class="wcard"><img src="../img/background-spirit-garden.jpg" loading="lazy" alt=""><div><h3>Living Instruments</h3><p>One in twenty people awaken one. Playing it makes the song real: strings heal and bind, brass blasts, drums shield, woodwinds charm. The spirit inside can step out in human form, and it fades if its player dies.</p></div></article>
+      <article class="wcard"><img src="../img/background-the-pit.jpg" loading="lazy" alt=""><div><h3>The Program</h3><p>A public leaderboard decides who gets private rooms and who gets forgotten. Grades run F to SS. This year Lysande hosts the Grand Concerto, and Encore is ranked dead last.</p></div></article>
+      <article class="wcard"><img src="../img/background-retuning-wing.jpg" loading="lazy" alt=""><div><h3>Dissonance</h3><p>A spirit who falls in love with their player is called dissonant and taken to the Retuning wing. They come back polite. They come back different.</p></div></article>
+      <article class="wcard"><img src="img/choir-watch.jpg" loading="lazy" alt=""><div><h3>The Choir</h3><p>Voices, organ and bells. Smiling, devout, and secretly sabotaging Encore so they can take it over. In the game, they win.</p></div></article>
+      <article class="wcard"><img src="img/east-wing.jpg" loading="lazy" alt=""><div><h3>The East Wing</h3><p>Old practice rooms beside the F-rank canal dorms. In canon, a Hush opens here on Day 14, and it burns.</p></div></article>
+    </div>
+  </section>
+
+  <div id="endGrid" hidden></div>
+</main>
+
+<div id="lightbox" class="lightbox"><img alt=""><button class="lb-close">✕</button><button id="lbPrev" class="lb-nav prev" aria-label="Previous">‹</button><button id="lbNext" class="lb-nav next" aria-label="Next">›</button><span id="lbCount" class="lb-count"></span></div>
+<audio id="audio" preload="metadata" crossorigin="anonymous"></audio>
+<footer class="foot">I Became the Doomed Extra at Encore Academy · a story on ooc.ai by NightQuill · music made with Gemini, art made with Grok and ChatGPT · site built with Claude</footer>
+<script src="js/app.js?v=1"></script>
+<script>
+/* Visitor counter (abacus.jasoncameron.dev, no account). Kaia's own browser is skipped once she opens stats.html. */
+(function(){
+  try{
+    if(localStorage.getItem('encOwner'))return;
+    var B='https://abacus.jasoncameron.dev/hit/agmirage-encorev2/';
+    var hit=function(k){fetch(B+k).catch(function(){});};
+    if(!sessionStorage.getItem('encVisit')){sessionStorage.setItem('encVisit','1');hit('visits');}
+    if(!localStorage.getItem('encSeen')){localStorage.setItem('encSeen','1');hit('visitors');}
+    var a=document.getElementById('audio'),last='',done='';
+    var sid=function(){var m=(a.currentSrc||'').match(/audio\/([^\/?#]+)\.mp3/);return m?decodeURIComponent(m[1]):'';};
+    if(a){
+      a.addEventListener('play',function(){var id=sid();if(id&&id!==last){last=id;done='';hit('plays');hit('p-'+id);}});
+      a.addEventListener('timeupdate',function(){var id=sid();if(id&&id!==done&&a.duration>0&&a.currentTime/a.duration>0.8){done=id;hit('f-'+id);}});
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
