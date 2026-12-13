@@ -519,7 +519,7 @@ function buildEndings(list) {
 }
 
 Promise.all([fetch('data/site.json?v=' + Date.now()).then(r => r.json()), fetch('data/spares.json?v=' + Date.now()).then(r => r.json()).catch(() => ({ songs: [] }))]).then(([d, sp]) => {
-  SONGS = d.songs.filter(s => !s.spare).concat(sp.songs.map(s => Object.assign(s, { spare: true }))); buildTracks(); buildAhSongs(); buildCast(d.cast); buildEndings(d.endings);
+  SONGS = d.songs.filter(s => !s.spare && !s.v2).concat(sp.songs.filter(s => !s.v2).map(s => Object.assign(s, { spare: true }))); /* V2 songs live on the V2 site */ buildTracks(); buildAhSongs(); buildCast(d.cast); buildEndings(d.endings);
   const q = new URLSearchParams(location.search), qi = SONGS.findIndex(s => s.id === q.get('song'));
   const fsp = SONGS.findIndex(x => x.spare);
   load(qi >= 0 ? qi : 0, false);
