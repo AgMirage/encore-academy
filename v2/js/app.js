@@ -210,7 +210,8 @@ $('#fsPrev').onclick = e => { e.stopPropagation(); $('#prevBtn').click(); };
 $('#fsNext').onclick = e => { e.stopPropagation(); $('#nextBtn').click(); };
 function syncFavBtn() { const s = SONGS[cur], b = $('#favBtn'); if (!s || !b) return; const on = FAVS.has(s.id); b.classList.toggle('on', on); b.textContent = on ? '★' : '☆'; b.title = on ? 'Remove from My playlist' : 'Add to My playlist'; }
 $('#favBtn').onclick = () => { const s = SONGS[cur]; if (!s) return; FAVS.has(s.id) ? FAVS.delete(s.id) : FAVS.add(s.id); saveFavs(); syncFavBtn(); buildTracks(); };
-$('#lvBtn').onclick = e => { stage.classList.toggle('lyric-mode'); e.currentTarget.classList.toggle('on'); };
+if (localStorage.getItem('encLvOff') !== '1') { stage.classList.add('lyric-mode'); $('#lvBtn').classList.add('on'); } /* visualizer + lyrics on by default */
+$('#lvBtn').onclick = e => { const on = stage.classList.toggle('lyric-mode'); e.currentTarget.classList.toggle('on', on); localStorage.setItem('encLvOff', on ? '0' : '1'); };
 $('#fsBtn').onclick = () => {
   if (document.fullscreenElement) document.exitFullscreen();
   else { stage.requestFullscreen?.(); stage.classList.add('lyric-mode'); $('#lvBtn').classList.add('on'); }
