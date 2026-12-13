@@ -32,6 +32,7 @@ p{font-size:13px;opacity:.55;margin-top:24px;max-width:420px}
 <div class="c"><div class="n" id="visits">…</div><div class="l">visits</div></div>
 <div class="c"><div class="n" id="plays">…</div><div class="l">song plays</div></div>
 </div>
+<div id="from" style="margin-top:14px;text-align:center;font-size:14px">Loading where visits came from...</div>
 <div id="tabs" style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:14px"></div>
 <table><thead><tr><th>#</th><th>Song</th><th class="r">Started</th><th class="r">Listened to the end</th></tr></thead><tbody id="songs"><tr><td colspan="4" class="sub">Loading songs…</td></tr></tbody></table>
 <button id="more" hidden>Show songs with 0 plays</button>
@@ -47,6 +48,7 @@ function abFetch(u){return new Promise(function(ok,no){__abQ.push({u:u,ok:ok,no:
 </script>
 <script>
 try{localStorage.setItem('encOwner','1');}catch(e){}
+(function(){var F=[['ooc','OOC'],['discord','Discord'],['search','Search'],['other','Other sites'],['direct','No link info']],o=[],n=0;F.forEach(function(f,i){abFetch('https://abacus.jasoncameron.dev/get/agmirage-encore/from-'+f[0]).then(function(r){return r.ok?r.json():{value:0};}).then(function(j){o[i]=f[1]+': <b>'+((j&&j.value)||0)+'</b>';}).catch(function(){o[i]=f[1]+': <b>0</b>';}).then(function(){if(++n===F.length)document.getElementById('from').innerHTML='<span style="opacity:.6;font-size:12px">Where visits came from (since Dec 13)</span><br>'+o.join(' &nbsp;·&nbsp; ');});});})();
 ['visitors','visits','plays'].forEach(function(k){
   abFetch('https://abacus.jasoncameron.dev/get/agmirage-encore/'+k).then(function(r){return r.json();})
   .then(function(j){document.getElementById(k).textContent=(j&&j.value!=null)?j.value:0;})

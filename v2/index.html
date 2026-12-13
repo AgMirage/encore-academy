@@ -179,7 +179,7 @@
     if(localStorage.getItem('encOwner'))return;
     var B='https://abacus.jasoncameron.dev/hit/agmirage-encorev2/';
     var hit=function(k){fetch(B+k).catch(function(){});};
-    if(!sessionStorage.getItem('encV2Visit')){sessionStorage.setItem('encV2Visit','1');hit('visits');}
+    if(!sessionStorage.getItem('encV2Visit')){sessionStorage.setItem('encV2Visit','1');hit('visits');try{var __r=document.referrer||'',__h=__r?new URL(__r).hostname:'';if(!/agmirage\.github\.io$/.test(__h))hit('from-'+(!__h?'direct':/ooc\.ai$/.test(__h)?'ooc':/discord/.test(__h)?'discord':/google|bing|duckduckgo/.test(__h)?'search':'other'));}catch(e){}}
     if(!localStorage.getItem('encV2Seen')){localStorage.setItem('encV2Seen','1');hit('visitors');}
     var tabHit=function(h){var k='encV2T-'+h;if(h&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');hit('t-'+h);}};document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tab[data-tab]');if(b)tabHit(b.dataset.tab);},true);var cur=document.querySelector('.tab.active[data-tab],.tab.on[data-tab]');tabHit(cur?cur.dataset.tab:'music');
     var a=document.getElementById('audio'),last='',done='';
