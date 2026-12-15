@@ -88,7 +88,7 @@
       </div>
     </div>
 
-    <h3 class="section-title">The Playlist</h3>
+    <h3 class="section-title" style="display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap">The Playlist <a class="hub-music" href="https://agmirage.github.io/#music" target="_blank" rel="noopener" style="font-family:inherit;font-size:14px;font-weight:600;color:#fff;text-decoration:none;border:1px solid var(--accent);background:rgba(22,10,40,.42);border-radius:999px;padding:7px 15px;white-space:nowrap">More songs from NightQuill →</a></h3>
     <p class="order-note">Played in order, the soundtrack roughly follows the school year: arrival, settling in, secrets and crushes, things going wrong, the Grand Concerto, and the finale.</p>
     <div class="song-search"><span class="ico">⌕</span><input id="songSearch" type="search" placeholder="Search songs by title, singer or lyrics" autocomplete="off" aria-label="Search songs"><button id="searchClear" title="Clear search" hidden>✕</button></div>
     <div class="song-filters" data-for="tracks"></div>
@@ -178,7 +178,8 @@
   try{
     if(localStorage.getItem('encOwner'))return;
     var B='https://abacus.jasoncameron.dev/hit/agmirage-encorev2/';
-    var hit=function(k){fetch(B+k).catch(function(){});};
+    var hit=function(k){fetch(B+k,{keepalive:true}).catch(function(){});};
+    document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.hub-music'))hit('hub-music');},true);
     if(!sessionStorage.getItem('encV2Visit')){sessionStorage.setItem('encV2Visit','1');hit('visits');try{var __r=document.referrer||'',__h=__r?new URL(__r).hostname:'';if(!/agmirage\.github\.io$/.test(__h))hit('from-'+(!__h?'direct':/ooc\.ai$/.test(__h)?'ooc':/discord/.test(__h)?'discord':/google|bing|duckduckgo/.test(__h)?'search':'other'));}catch(e){}}
     if(!localStorage.getItem('encV2Seen')){localStorage.setItem('encV2Seen','1');hit('visitors');}
     var tabHit=function(h){var k='encV2T-'+h;if(h&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');hit('t-'+h);}};document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tab[data-tab]');if(b)tabHit(b.dataset.tab);},true);var cur=document.querySelector('.tab.active[data-tab],.tab.on[data-tab]');tabHit(cur?cur.dataset.tab:'music');
