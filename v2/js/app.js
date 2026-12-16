@@ -458,11 +458,16 @@ function buildTracks() {
 }
 
 /* ---------- cast / endings ---------- */
+/* chorus previews on cast cards (shared player /js/nq-hook.js); falls back to nothing if it didn't load */
+const NQ = window.NQHook || { add() {}, pill() { return ''; }, label() { return ''; }, setup() {} };
+NQ.setup({ ns: 'agmirage-encorev2', accent: '#ffd89a', full: id => { const i = SONGS.findIndex(x => x.id === id); if (i < 0) return; lb.classList.remove('open'); document.querySelector('.tab[data-tab="music"]').click(); load(i, true); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+{ const st = document.createElement('style'); st.textContent = '.card-grid .cc{display:flex;flex-direction:column;align-items:flex-start}.card-grid .cc .nqh-pill{margin:8px 0 0 6px}#lbSong{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:5}#lbSong .nqh-pill{margin:0;font-size:14px;padding:9px 16px}'; document.head.appendChild(st); }
 const lb = $('#lightbox');
 let lbList = [], lbI = 0;
 function openLB(src, list) { lbList = list || [src]; lbI = Math.max(0, lbList.indexOf(src)); showLB(); lb.classList.add('open'); }
 document.querySelectorAll('.map img').forEach((im, _, all) => im.onclick = () => openLB(im.src, [...all].map(x => x.src)));
-function showLB() { lb.querySelector('img').src = lbList[lbI]; lb.classList.toggle('multi', lbList.length > 1); $('#lbCount').textContent = lbList.length > 1 ? `${lbI + 1} / ${lbList.length}` : ''; }
+const LBS = {};
+function showLB() { { let w = $('#lbSong'); if (!w) { w = document.createElement('div'); w.id = 'lbSong'; lb.appendChild(w); } const id = LBS[lbList[lbI]]; w.innerHTML = id ? NQ.pill(id, NQ.label(id) + ' · chorus preview') : ''; } lb.querySelector('img').src = lbList[lbI]; lb.classList.toggle('multi', lbList.length > 1); $('#lbCount').textContent = lbList.length > 1 ? `${lbI + 1} / ${lbList.length}` : ''; }
 function stepLB(d) { if (lbList.length < 2) return; lbI = (lbI + d + lbList.length) % lbList.length; showLB(); }
 $('#lbPrev').onclick = e => { e.stopPropagation(); stepLB(-1); };
 $('#lbNext').onclick = e => { e.stopPropagation(); stepLB(1); };
@@ -487,6 +492,7 @@ function buildCast(cast) {
     c._i = i;
     const first = nrm(c.name).split(' ')[0];
     const songs = SONGS.filter(s => nrm(s.singer).includes(nrm(c.name)) || nrm(s.singer).split(/[ &,]+/).includes(first)).map(s => s.title);
+    { const fn = nrm(c.name), mine = SONGS.filter(s => !s.spare && !s.general && !/[&,]/.test(s.singer) && (nrm(s.singer) === fn || nrm(s.singer).endsWith(' ' + fn) || nrm(s.singer).split(' ')[0] === first || nrm(s.singer).split(' ').includes(first) && nrm(s.singer).includes(fn.split(' ').slice(-1)[0]))); c._song = mine.length ? mine[0].id : ''; if (c._song) LBS[new URL(`../cards/${c.file}.jpg?v=2`, location.href).href] = c._song; }
     c._txt = nrm([c.name, c.group, c.faction, c.subtitle, c.signature, c.spirit, (c.tags || []).join(' '), c.blurb, songs.join(' ')].join(' '));
   });
   const st = { g: 'All', q: '', sort: 'default' };
@@ -503,7 +509,7 @@ function buildCast(cast) {
     else if (st.sort === 'faction') list.sort((a, b) => FO.indexOf(a.faction) - FO.indexOf(b.faction) || groups.indexOf(a.group) - groups.indexOf(b.group) || byName(a, b));
     else list.sort((a, b) => a._i - b._i);
     let last = null;
-    grid.innerHTML = list.map(c => { let h = ''; if (st.sort === 'faction' && c.faction !== last) { last = c.faction; h = `<h3 class="cast-h">${esc(c.faction || 'Other')}</h3>`; } return h + `<img class="fade" src="../cards/th/${c.file}.jpg?v=2" data-full="../cards/${c.file}.jpg?v=2" onload="this.classList.add('ok')" alt="${c.name}" loading="lazy">`; }).join('');
+    grid.innerHTML = list.map(c => { let h = ''; if (st.sort === 'faction' && c.faction !== last) { last = c.faction; h = `<h3 class="cast-h">${esc(c.faction || 'Other')}</h3>`; } return h + `<div class="cc"><img class="fade" src="../cards/th/${c.file}.jpg?v=2" data-full="../cards/${c.file}.jpg?v=2" onload="this.classList.add('ok')" alt="${c.name}" loading="lazy">${c._song ? NQ.pill(c._song) : ''}</div>`; }).join('');
     none.hidden = list.length > 0;
     const imgs = [...grid.querySelectorAll('img')]; imgs.forEach(im => im.onclick = () => openLB(new URL(im.dataset.full, location.href).href, imgs.map(x => new URL(x.dataset.full, location.href).href)));
   };
@@ -520,7 +526,7 @@ function buildEndings(list) {
 }
 
 Promise.all([fetch('../data/site.json?v=' + Date.now()).then(r => r.json()), fetch('../data/spares.json?v=' + Date.now()).then(r => r.json()).catch(() => ({ songs: [] }))]).then(([d, sp]) => {
-  { const m = d.songs.filter(s => !s.spare && !s.after); SONGS = m.filter(s => s.v2).concat(m.filter(s => !s.v2), sp.songs.filter(s => !s.after).map(s => Object.assign(s, { spare: true }))); } /* new V2 songs first */ buildTracks(); buildAhSongs(); buildCast(d.cast); /* V2: endings not written yet */ 0;
+  { const m = d.songs.filter(s => !s.spare && !s.after); SONGS = m.filter(s => s.v2).concat(m.filter(s => !s.v2), sp.songs.filter(s => !s.after).map(s => Object.assign(s, { spare: true }))); } /* new V2 songs first */ buildTracks(); buildAhSongs(); NQ.add(SONGS.filter(s => !s.spare).map(s => ({ id: s.id, title: s.title, who: s.singer, src: '../audio/' + s.id + '.mp3', lines: s.lines, secret: s.secret, voice: s.voice, art: '../img/th/' + s.art + '.jpg' }))); buildCast(d.cast); /* V2: endings not written yet */ 0;
   const q = new URLSearchParams(location.search), qi = SONGS.findIndex(s => s.id === q.get('song'));
   const fsp = SONGS.findIndex(x => x.spare);
   load(qi >= 0 ? qi : 0, false);
